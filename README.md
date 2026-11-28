@@ -234,7 +234,7 @@ and not on a reveal. They are not generated, and any that a script still lists a
 
 **Sound that never jumps over the voice:** every music track is measured before use and plucky or percussive tracks
 are skipped; sound effects are soft and capped below the narrator; after the mix, `build/audio_check.txt` lists any
-sudden non-voice sound.
+sudden non-voice sound and what the finished sound measures (loudness, and a true peak that is kept under -1 dB).
 
 **Who decides the visuals? Free options only — no paid API anywhere.**
 - **Built-in director** (automatic): recognises animals, depths, numbers, danger and wonder words and short punchy lines, and varies the shots. Good for drafts.
@@ -369,6 +369,9 @@ visual:
 - **Graphics** (`gfx`): `tag`, `stamp`, `line`, `measure`, `title`, `chapter`, `ring`, `count`, `note`, `rows`, `bars`, `dots`,
   `timeline`, `gauge`, `timer`, `versus`, `hud`. An anchor is an animal's named point, a thing, a place on the map
   (`geo: [lon, lat]`) or a spot on the screen.
+- **Words never touch or get cut:** a `tag` fades as its point nears the edge of the picture and keeps its words inside
+  it; a `stamp` leaves just before a `line` that would run into it; on a `timeline` a span's words sit on its bar when
+  they fit, and a mark stands taller than words above a span. Give a `tag` a longer `len` to lift it clear of an animal.
 - **Moments:** `at` (seconds, or a word of the narration) or `u` (a share of the shot). A scene with several shots can cut
   on a word: give the later shots `cut: "word"`.
 - Distances are metres, `y` is up, the sea surface is `y = 0`. The channel's colours live in `remotion/src/stage/gfx.tsx`.

@@ -97,4 +97,18 @@ Two narration styles (`settings.narration`):
 Narrator: Qwen Ryan, natural read (the channel voice; no audio watermark). Check the narration alone before
 rendering: `python -m ytauto voiceover projects/<slug>` → `build/voiceover.mp3`.
 
+## Before handing a video over
+
+A render that finished is not yet a video that is ready. Look at the finished file itself, every time:
+
+1. One frame every 2.5 seconds of the whole video, on labelled sheets (ffmpeg `select='not(mod(n\,75))'`, `tile`), and
+   read them all: words that touch each other, a label cut by the edge of the picture or lying on an animal, a shot
+   that shows the wrong animal, an empty or frozen stretch. Look closer (a larger frame) wherever a sheet leaves doubt.
+2. `build/thumbnail.jpg` must be the designed thumbnail. A warning "DESIGNED THUMBNAIL NOT DRAWN" in the log means it
+   is the plain stand-in: fix the cause, never hand that one over.
+3. `build/audio_check.txt`: no sudden sounds, and the true peak under -1 dB. `build/parallel_report.txt`: every clip
+   present. The description under 5,000 characters, with the thumbnail photo credits.
+4. What is wrong is fixed in the engine when it can happen again (so the next video cannot have it), in the script's
+   direction when it belongs to this one shot, previewed on the changed shots, and the video is rendered again.
+
 Full reference for every template and prop: `agent/SKILL.md`.
