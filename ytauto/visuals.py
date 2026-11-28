@@ -390,7 +390,9 @@ class ClipRenderer:
         log(f"Remotion: rendering {comp} ({duration:.1f}s)")
         if comp == "Shot3D":
             # live 3D is drawn by the browser's own 3D engine; on machines without a graphics card it runs in software.
-            # The faster software mode is tried first, the one every browser build has second.
+            # Which software mode works here is found out once, before the first clip (see _pick_gl); should the chosen
+            # one still fail on a clip, the next one takes over.
+            self._pick_gl(rdir, entry)
             modes = [os.environ["YTAUTO_GL"]] if os.environ.get("YTAUTO_GL") else list(ClipRenderer._gl_modes)
             for i, gl in enumerate(modes):
                 try:
@@ -412,7 +414,67 @@ class ClipRenderer:
         props_file.unlink(missing_ok=True)
 
     _bundle_lock = __import__("threading").Lock()
-    _gl_modes = ["angle-egl", "swangle"]
+    _gl_modes = ["angle-egl", "swangle"]        # fastest first; "swangle" is the one every browser build has
+    _gl_lock = __import__("threading").Lock()
+    _gl_picked = False
+
+    def _pick_gl(self, rdir: Path, entry: str) -> None:
+        """Once per render: which of the browser's 3D drawing modes work on this machine. Each is asked for one small
+        frame of a test shot. A faster mode is used only when its frame shows the same picture as the frame of the mode
+        every machine has, so a mode that cannot start (or draws nothing) costs a few seconds here instead of minutes
+        on the first clips, and never a wrong picture."""
+        with ClipRenderer._gl_lock:
+            if ClipRenderer._gl_picked or os.environ.get("YTAUTO_GL"):
+                return
+            ClipRenderer._gl_picked = True
+            try:
+                import subprocess
+
+                import numpy as np
+                from PIL import Image
+
+                from . import stage3d
+                work = self.cache / "glprobe"
+                shutil.rmtree(work, ignore_errors=True)
+                work.mkdir(parents=True)
+                models = sorted(stage3d.MODEL_DIR.glob("*.glb")) if stage3d.MODEL_DIR.exists() else []
+                cast = [{"id": "a", "model": models[0].stem, "length": 4, "pos": [0, -5, 0], "heading": 20}] if models else []
+                props = stage3d.with_models({
+                    "env": {"kind": "sea"}, "cast": cast,
+                    "camera": [{"u": 0, "pos": [0, -4.4, 9], "look": [0, -5, 0], "fov": 40}],
+                    "gfx": [], "durationInSeconds": 1, "width": 960, "height": 540, "fps": 30})
+                pf = work / "probe.json"
+                pf.write_text(json.dumps(props))
+                chrome = [f"--browser-executable={os.environ['YTAUTO_CHROME']}"] if os.environ.get("YTAUTO_CHROME") else []
+
+                def frame(gl: str):
+                    png = work / f"{gl}.png"
+                    r = subprocess.run(["npx", "remotion", "still", entry, "Shot3D", str(png), f"--props={pf}", "--frame=6",
+                                        f"--gl={gl}", "--timeout=45000", "--log=error", *chrome],
+                                       cwd=rdir, capture_output=True, text=True, timeout=110)
+                    if r.returncode != 0 or not png.exists():
+                        return None, " ".join(((r.stderr or "") + " " + (r.stdout or "")).split())[-200:]
+                    return np.asarray(Image.open(png).convert("RGB").resize((320, 180)), dtype=np.float32), ""
+
+                ref, why = frame("swangle")
+                if ref is None or float(ref.std()) < 4.0:
+                    return                      # nothing to compare with: the modes are tried clip by clip, as before
+                good, said = [], []
+                for gl in [m for m in ClipRenderer._gl_modes if m != "swangle"]:
+                    try:
+                        pic, why = frame(gl)
+                    except subprocess.TimeoutExpired:
+                        pic, why = None, "it did not start within 110 seconds"
+                    if pic is not None and float(np.abs(pic - ref).mean()) < 9.0:
+                        good.append(gl)
+                    else:
+                        said.append(f"{gl} cannot be used here ({why or 'its picture is not the same'})")
+                ClipRenderer._gl_modes = good + ["swangle"]
+                log(f"   3D drawing mode on this machine: {ClipRenderer._gl_modes[0]}" + ("; " + "; ".join(said) if said else ""))
+            except Exception as exc:  # noqa: BLE001 — finding the mode must never stop a render
+                warn(f"3D drawing modes not tested ({str(exc)[:120]}); they are tried clip by clip")
+            finally:
+                shutil.rmtree(self.cache / "glprobe", ignore_errors=True)
 
     def _bundle(self, rdir: Path) -> str:
         """The Remotion templates packed once (kept in the project's cache, named by what is in them)."""
