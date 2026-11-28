@@ -895,7 +895,8 @@ scenes:
         - text: great white shark coast
           accent: true
     cut: This is
-- text: The story starts in a small fishing town called Gansbaai, on the coast southeast of Cape Town. A few kilometres offshore lies
+- chapter: The shark capital
+  text: The story starts in a small fishing town called Gansbaai, on the coast southeast of Cape Town. A few kilometres offshore lies
     Dyer Island, home to a large colony of Cape fur seals. Where there are seals, great whites follow.
   visuals:
   - remotion: Shot3D
@@ -957,6 +958,7 @@ scenes:
           h: 7
         text: Cape Town
         dir: nw
+      enter: dip
   - remotion: Shot3D
     props:
       env:
@@ -1536,7 +1538,8 @@ scenes:
         at: empty
         text: The logbooks began to fill with empty days
         hi: empty days
-- text: The first body came in February. A young female, 2.6 metres long, lay on a beach near Gansbaai. Her body was whole, and nobody
+- chapter: Bodies on the beach
+  text: The first body came in February. A young female, 2.6 metres long, lay on a beach near Gansbaai. Her body was whole, and nobody
     could say what had killed her.
   visual:
     remotion: Shot3D
@@ -1626,6 +1629,7 @@ scenes:
         sub: cause unknown
         dir: ne
       mood: mystery
+      enter: dip
 - text: Then, on the third of May, came the big female from the start of this story. She lay on Franskraal beach. Biologist Alison Towner
     and her team from the Dyer Island Conservation Trust measured her at 4.9 metres, about 16 feet. They put her weight at 1,110 kilograms.
     No larger great white had ever been dissected in South Africa. Boat crews had last logged her alive at Dyer Island almost a year
@@ -2204,7 +2208,8 @@ scenes:
         dir: nw
         len: 350
     cut: She had
-- mood: mystery
+- chapter: Two bent fins
+  mood: mystery
   text: Two years earlier, in False Bay beside Cape Town, divers had a favourite reef. On a good dive they could count up to 70 of these
     sevengill sharks there. Sevengills are smaller sharks that hunt close to the seabed. On the ninth of November 2015, the divers found
     none.
@@ -2267,6 +2272,7 @@ scenes:
           h: 5
         text: The divers' reef
         dir: sw
+      enter: dip
   - remotion: Shot3D
     props:
       env: &id020
@@ -3435,7 +3441,8 @@ scenes:
         - text: the liver?
           accent: true
     cut: The next
-- text: 'The answer starts with how a shark stays afloat. Most fish float using a swim bladder, a small bag of gas inside the body.
+- chapter: Why the liver
+  text: 'The answer starts with how a shark stays afloat. Most fish float using a swim bladder, a small bag of gas inside the body.
     A shark uses something else to stay up: a huge, oily liver. In a great white, that liver makes up between a quarter and a third
     of the whole body weight. Most of it is fat.'
   visuals:
@@ -3488,6 +3495,7 @@ scenes:
         at: afloat-0.5
         text: How does a shark stay afloat?
         hi: afloat
+      enter: dip
   - remotion: Shot3D
     props:
       env: *id018
@@ -4233,7 +4241,8 @@ scenes:
         text: The great whites answered with a move of their own
         hi: move
     cut: The great whites
-- mood: mystery
+- chapter: The empty sea
+  mood: mystery
   text: They left. Towner's team went through five and a half years of boat sightings and signals from tagged sharks. Fourteen tagged
     great whites were tracked leaving Gansbaai when the orcas were near.
   visuals:
@@ -4358,6 +4367,7 @@ scenes:
         size: 230
         kicker: the study
         label: years of boat sightings and tag signals
+      enter: dip
   - remotion: Shot3D
     props:
       env:
@@ -5082,7 +5092,8 @@ scenes:
         - text: '2022'
           accent: true
         kicker: that changed in
-- mood: tension
+- chapter: Caught on camera
+  mood: tension
   text: On the sixteenth of May 2022, drone pilot Christiaan Stopforth was flying over Mossel Bay, further east along the coast. Below
     him, five orcas were chasing a great white shark. One of the five orcas was Starboard.
   visuals:
@@ -5149,6 +5160,7 @@ scenes:
         text: Mossel Bay
         sub: further east
         dir: nw
+      enter: dip
   - remotion: Shot3D
     props:
       env: *id021
@@ -6600,7 +6612,8 @@ scenes:
         at: other
         text: Other animals began to take their place
         hi: take their place
-- text: At Gansbaai, a smaller shark called the bronze whaler moved into the bay. Great whites eat bronze whalers, so for years the
+- chapter: A coast rearranged
+  text: At Gansbaai, a smaller shark called the bronze whaler moved into the bay. Great whites eat bronze whalers, so for years the
     smaller sharks had kept their distance. Today, cage-diving boats show their guests bronze whalers on most trips.
   visuals:
   - remotion: Shot3D
@@ -6770,6 +6783,7 @@ scenes:
         text: Bronze whaler
         sub: a smaller shark
         dir: ne
+      enter: dip
   - remotion: Shot3D
     props:
       env: *id018
@@ -7839,7 +7853,8 @@ scenes:
         - text: suspect
           accent: true
       mood: tension
-- text: In 2023, a team that included Alison Kock and Alison Towner studied great white records from the whole South African coast.
+- chapter: The second suspect
+  text: In 2023, a team that included Alison Kock and Alison Towner studied great white records from the whole South African coast.
     They found that numbers looked steady overall. Sightings had fallen in the west and risen in the east. At Algoa Bay, shore anglers
     caught six great whites in 2013 and 59 in 2019. To that team, it looked as if many sharks had moved east, away from the orcas.
   visuals:
@@ -7897,6 +7912,7 @@ scenes:
         at: steady
         text: Numbers looked steady overall
         hi: steady
+      enter: dip
   - remotion: Shot3D
     props:
       env:
@@ -8756,7 +8772,8 @@ scenes:
           value: Fewer sharks
           sub: left to come back
           at: Years
-- text: Orcas in other oceans have learned the same hunt. In the Gulf of California, a group known as Moctezuma's pod was filmed killing
+- chapter: Other oceans
+  text: Orcas in other oceans have learned the same hunt. In the Gulf of California, a group known as Moctezuma's pod was filmed killing
     young great whites in August 2020, and again in August 2022. Those orcas push a shark to the surface and roll it onto its back.
     A shark held upside down goes limp, a state called tonic immobility. While it lies still, the orcas take the liver.
   visuals:
@@ -8819,6 +8836,7 @@ scenes:
         text: Gulf of California
         sub: Moctezuma's pod · 2020 and 2022
         dir: ne
+      enter: dip
   - remotion: Shot3D
     props:
       env:
@@ -9211,7 +9229,8 @@ scenes:
         - text: '2026'
           accent: true
         sub: news from South Africa
-- mood: wonder
+- chapter: The return
+  mood: wonder
   text: On the twenty-third of September 2026, a tour boat filmed a young great white just north of Seal Island in False Bay. The crew
     said it was the first they had seen there in about eight years. Six weeks later, on the third of November, two great whites swam
     up to a cage-diving boat off Gansbaai. They were the company's first in more than a year.
@@ -9296,6 +9315,7 @@ scenes:
         radius: 55
         height: 4
         stretch: 2.6
+      enter: dip
   - remotion: Shot3D
     props:
       env:

@@ -33,12 +33,17 @@ def P(n: int, shots, chapter: str | None = None, mood: str | None = None, **extr
     text = " ".join(SENT[_pos:_pos + n])
     _pos += n
     sc: dict = {}
+    shots = shots if isinstance(shots, list) else [shots]
+    if not chapter:
+        # a passage that opens with a chapter card is a chapter of the video too (the file's chapter marks and the
+        # timestamps in the description come from here)
+        card = next((g for g in (shots[0].get("props") or {}).get("gfx") or [] if g.get("type") == "chapter"), None)
+        chapter = card["text"] if card else None
     if chapter:
         sc["chapter"] = chapter
     if mood:
         sc["mood"] = mood
     sc["text"] = text
-    shots = shots if isinstance(shots, list) else [shots]
     sc["visuals" if len(shots) > 1 else "visual"] = shots if len(shots) > 1 else shots[0]
     sc.update(extra)
     scenes.append(sc)
