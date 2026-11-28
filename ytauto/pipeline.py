@@ -701,9 +701,25 @@ def render_project(project: Project, preview: bool = False, keep_cache: bool = T
     except (ValueError, KeyError):
         ln = f"loudnorm=I={lufs}:TP=-1.5:LRA=11"
     mixed = work / "mix.m4a"
+    # A last ceiling at -3 dB: the encoder overshoots the sharpest word starts by a decibel or more, and the finished
+    # file must stay under -1 dB true peak. It touches a few peaks in the whole video and nothing else.
     run(["ffmpeg", "-y", "-v", "error", "-i", premix, "-af",
-         f"{ln},aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo", "-ac", "2",
-         "-c:a", "aac", "-b:a", "192k", mixed])
+         f"{ln},alimiter=limit=0.708:attack=4:release=60:level=false,aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo",
+         "-ac", "2", "-c:a", "aac", "-b:a", "192k", mixed])
+    try:  # what the finished sound measures, written beside the audio check
+        summ = run(["ffmpeg", "-v", "info", "-nostats", "-i", mixed, "-af", "ebur128=peak=true", "-f", "null", "-"])
+        summ = summ[summ.rindex("Summary:"):]
+        loud = re.search(r"I:\s*(-?[\d.]+) LUFS", summ)
+        peak = re.search(r"Peak:\s*(-?[\d.]+) dBFS", summ)
+        if loud and peak:
+            line = f"Finished sound: {loud.group(1)} LUFS, true peak {peak.group(1)} dB."
+            log("   " + line[0].lower() + line[1:])
+            with (build / "audio_check.txt").open("a", encoding="utf-8") as fh:
+                fh.write(line + "\n")
+            if float(peak.group(1)) > -0.9:
+                warn(f"the sound peaks at {peak.group(1)} dB true peak (it should stay under -1 dB)")
+    except Exception as exc:  # noqa: BLE001 — a measurement must never stop the render
+        warn(f"sound measurement skipped: {exc}")
 
     # 5) Captions, watermark, chapters, final mux -----------------------------------------
     log("Step 6/6: captions + final encode")
@@ -1079,8 +1095,10 @@ def render_thumbnail(project: Project, design: dict, clips: list[Path], out: Pat
     work = project.cache_dir / "thumb"
     work.mkdir(parents=True, exist_ok=True)
     photo = design.pop("photo_file", None)
-    if (photo or clips) and not design.get("actors") and not design.get("photo"):
-        # a frame of the video (or the project's own picture) behind the words
+    own = design.get("actors") or design.get("photo") or design.get("images") or design.get("look") == "noir"
+    if (photo or clips) and not own:
+        # a frame of the video (or the project's own picture) behind the words; a design that brings its own pictures
+        # (animals, a photo, cut-outs on black) is left exactly as written
         staged = rdir / "public" / "ytauto" / f"thumb_{stable_hash(str(project.root), str(photo))[:10]}.jpg"
         staged.parent.mkdir(parents=True, exist_ok=True)
         if photo:
@@ -1126,7 +1144,9 @@ def make_thumbnail(project: Project, clips: list[Path], build: Path) -> Path | N
         if design:
             return render_thumbnail(project, design, clips, out)
     except Exception as exc:  # noqa: BLE001 — the plain thumbnail below is always possible
-        warn(f"designed thumbnail not drawn ({str(exc)[:160]}); using the plain one")
+        # the reason is at the end of what the renderer printed, so that is the part shown
+        why = " ".join(str(exc).split())
+        warn(f"DESIGNED THUMBNAIL NOT DRAWN, the plain one is used instead: {why[:120]} … {why[-420:] if len(why) > 540 else why[120:]}")
     if not clips and not cfg.get("image"):
         return None
     text = cfg.get("text", project.title)

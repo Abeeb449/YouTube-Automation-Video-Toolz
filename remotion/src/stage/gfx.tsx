@@ -46,6 +46,11 @@ const Rise: React.FC<{p: number; out?: number; delay?: number; children: React.R
 
 const shadow = '0 2px 14px rgba(0,0,0,0.65), 0 0 2px rgba(0,0,0,0.9)';
 
+/** About how wide a line of the heavy capital lettering is, in design pixels (measured on rendered frames: 0.77 of its size a letter). */
+const textWide = (text: unknown, size: number) => String(text ?? '').length * size * 0.77;
+/** The same for the tall condensed headline face. */
+const headWide = (text: unknown, size: number) => String(text ?? '').length * size * 0.46;
+
 /* ------------------------------------------------------------------------------------------------- label */
 const Tag: React.FC<{g: Gfx; c: Ctx}> = ({g, c}) => {
   const {inn, outp, on, t0} = life(g, c);
@@ -62,8 +67,13 @@ const Tag: React.FC<{g: Gfx; c: Ctx}> = ({g, c}) => {
   else if (sx < 0 && a.x - wide < 40 * s && a.x + wide < c.W - 30 * s) sx = 1;
   const sy = dir.includes('n') ? -1 : dir.includes('s') ? 1 : 0;
   const ex = a.x + sx * len * (sy === 0 ? 1 : 0.62);
-  const ey = a.y + sy * len * 0.62;
+  // the words stay inside the picture: near the top or the bottom the line to them flattens instead of the words being cut
+  const half = (g.sub ? 40 : 24) * s;
+  const ey = clamp(a.y + sy * len * 0.62, 30 * s + half, c.H - 30 * s - half);
   const run = (g.run ?? 46) * s;
+  // a label fades as its point nears the edge of the picture, instead of being cut by it
+  const edge = clamp(Math.min(a.x - 20 * s, c.W - 20 * s - a.x, a.y - 20 * s, c.H - 20 * s - a.y) / (70 * s));
+  if (edge <= 0) return null;
   const p1 = ramp(c.t, t0, 0.3, 'out');
   const p2 = ramp(c.t, t0 + 0.12, 0.35, 'out');
   const p3 = ramp(c.t, t0 + 0.3, 0.5, 'expo');
@@ -71,7 +81,7 @@ const Tag: React.FC<{g: Gfx; c: Ctx}> = ({g, c}) => {
   const my = a.y + (ey - a.y) * p2;
   const hx = ex + sx * run * clamp(p2 * 1.6 - 0.6);
   const col = g.color ?? YELLOW;
-  const o = 1 - outp;
+  const o = (1 - outp) * edge;
   const pulse = 0.5 + 0.5 * Math.sin((c.t - t0) * 3.2);
   return (
     <>
@@ -376,6 +386,7 @@ const Timeline: React.FC<{g: Gfx; c: Ctx}> = ({g, c}) => {
   const spans: {from: number; to: number; label?: string; at?: number; u?: number; color?: string}[] = g.spans ?? [];
   const years: number[] = [];
   for (let yr = Math.ceil(a); yr <= b; yr += every) years.push(yr);
+  const spanInside = (sp: {from: number; to: number; label?: string}) => !!sp.label && textWide(sp.label, 20) * s + 24 * s <= X(sp.to) - X(sp.from);
   return (
     <div style={{position: 'absolute', inset: 0, opacity: 1 - outp, fontFamily: BODY, color: PAPER, textShadow: shadow}}>
       {g.title ? <div style={{position: 'absolute', left: x0, top: y - (g.titleUp ?? 250) * s}}><Rise p={ramp(c.t, t0, 0.5, 'expo')}><div style={{fontFamily: HEAD, fontSize: 58 * s, textTransform: 'uppercase'}}>{g.title}</div></Rise>
@@ -393,15 +404,27 @@ const Timeline: React.FC<{g: Gfx; c: Ctx}> = ({g, c}) => {
         if (p <= 0) return null;
         const xa = X(sp.from);
         const w = Math.max(6 * s, (X(sp.to) - xa) * p);
-        return <div key={i} style={{position: 'absolute', left: xa, top: y - 44 * s, width: w, height: 40 * s, background: sp.color ?? GRAD, opacity: 0.92}}>
-          {sp.label ? <div style={{position: 'absolute', left: 0, bottom: 50 * s, fontWeight: 900, fontSize: 22 * s, letterSpacing: '0.1em', textTransform: 'uppercase', whiteSpace: 'nowrap', opacity: clamp(p * 2 - 0.6)}}>{sp.label}</div> : null}
+        // the span's words are written on the bar itself when they fit, and above it when they do not
+        const inside = spanInside(sp);
+        return <div key={i} style={{position: 'absolute', left: xa, top: y - 44 * s, width: w, height: 40 * s, background: sp.color ?? GRAD, opacity: 0.92, overflow: inside ? 'hidden' : 'visible'}}>
+          {sp.label ? <div style={inside
+            ? {position: 'absolute', left: 12 * s, top: 0, lineHeight: `${40 * s}px`, fontWeight: 900, fontSize: 20 * s, letterSpacing: '0.1em', textTransform: 'uppercase', whiteSpace: 'nowrap', color: INK, textShadow: 'none', opacity: clamp(p * 2 - 0.6)}
+            : {position: 'absolute', left: 0, bottom: 50 * s, fontWeight: 900, fontSize: 22 * s, letterSpacing: '0.1em', textTransform: 'uppercase', whiteSpace: 'nowrap', opacity: clamp(p * 2 - 0.6)}}>{sp.label}</div> : null}
         </div>;
       })}
       {marks.map((mk, i) => {
         const p = ramp(c.t, c.time(mk), 0.5, 'expo');
         if (p <= 0) return null;
         const up = mk.up !== false;
-        const h = (up ? 86 + (i % 2) * 54 : 70) * s;
+        // a mark whose words would sit on the words above a span stands taller than them
+        const mx0 = X(mk.year) + 12 * s;
+        const mx1 = mx0 + textWide(mk.label, 24) * s;
+        const over = up && spans.some((sp) => {
+          if (!sp.label || spanInside(sp)) return false;
+          const sx0 = X(sp.from);
+          return mx0 < sx0 + textWide(sp.label, 22) * s + 16 * s && mx1 > sx0 - 16 * s;
+        });
+        const h = (up ? (over ? 124 : 86) + (i % 2) * 54 : 70) * s;
         return <div key={i} style={{position: 'absolute', left: X(mk.year), top: y}}>
           <div style={{position: 'absolute', left: -1.5 * s, top: up ? -h * p : 0, width: 3 * s, height: h * p, background: mk.hot ? YELLOW : PAPER}} />
           <div style={{position: 'absolute', left: -7 * s, top: -7 * s, width: 14 * s, height: 14 * s, borderRadius: '50%', background: mk.hot ? YELLOW : PAPER, transform: `scale(${p})`}} />
@@ -541,10 +564,34 @@ export const GfxLayer: React.FC<{items: Gfx[]; c: Ctx}> = ({items, c}) => {
   // "dim" darkens the picture behind words that need the whole frame
   let dim = 0;
   for (const g of items) if (g.type === 'dim') { const l = life(g, c, g.d ?? 0.8, g.d ?? 0.8); dim = Math.max(dim, (g.to ?? 0.5) * ease('soft', l.inn) * (1 - l.outp)); }
+  // A place-and-date slug steps aside when a key phrase arrives that would run into it: two sets of words never touch.
+  const s = c.s;
+  const until = (g: Gfx) => (typeof g.out === 'number' ? g.out : typeof g.hold === 'number' ? c.time(g) + g.hold : Infinity);
+  const phrases = items.filter((g) => g.type === 'line');
+  const shown = !phrases.length ? items : items.map((g) => {
+    if (g.type !== 'stamp') return g;
+    const t0 = c.time(g);
+    const end = until(g);
+    // the slug's lowest row of words (its small second line, or the big one when it has no second line): how high, how wide
+    const low = g.y ?? 120;
+    const high = low + (g.sub ? 30 : (g.size ?? 76) * 1.05);
+    const wide = (96 + (g.sub ? textWide(g.sub, 22) * 1.16 : headWide(g.text, g.size ?? 76))) * s;
+    let out = end;
+    for (const l of phrases) {
+      const l0 = c.time(l);
+      const lw = Math.min(c.W * 0.8, textWide(l.text, l.size ?? 34) * s);
+      const lowL = l.y ?? 92;
+      const rows = low < lowL + 62 && high > lowL;
+      const cols = g.side === 'right' ? c.W / 2 + lw / 2 > c.W - wide - 36 * s : c.W / 2 - lw / 2 < wide + 36 * s;
+      // (a slug that has only just arrived stays: words that flash past are worse than words that sit close)
+      if (rows && cols && l0 - t0 >= 1.2 && l0 < end && until(l) > t0) out = Math.min(out, l0 - 0.3);
+    }
+    return out < end ? {...g, out} : g;
+  });
   return (
     <AbsoluteFill style={{pointerEvents: 'none'}}>
       {dim > 0 ? <AbsoluteFill style={{background: `rgba(2,6,10,${dim})`}} /> : null}
-      {items.map((g, i) => {
+      {shown.map((g, i) => {
         const K = KINDS[g.type];
         return K ? <K key={i} g={g} c={c} /> : null;
       })}

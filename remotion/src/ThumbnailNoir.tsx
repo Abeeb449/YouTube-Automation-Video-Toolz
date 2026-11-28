@@ -97,7 +97,7 @@ export const ThumbnailNoir: React.FC<NoirProps> = (p) => {
       {p.spot ? (
         <AbsoluteFill style={{background: `radial-gradient(circle ${p.spot.r * W}px at ${p.spot.x * 100}% ${p.spot.y * 100}%, rgba(255,255,255,${p.spot.strength ?? 0.10}) 0%, rgba(255,255,255,0) 100%)`}} />
       ) : null}
-      {p.photo ? (
+      {p.photo && p.photo.image ? (
         <Img src={staticFile(p.photo.image)} style={{position: 'absolute', top: 0, [photoSide]: 0, width: photoW, height: H, objectFit: 'cover',
           filter: `brightness(${p.photo.brightness ?? 0.95}) contrast(1.08)`,
           WebkitMaskImage: `linear-gradient(${photoSide === 'left' ? 90 : 270}deg, #000 0%, #000 52%, rgba(0,0,0,0) 100%)`,

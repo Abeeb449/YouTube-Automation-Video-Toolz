@@ -2195,14 +2195,14 @@ scenes:
         fov: 34
       gfx:
       - type: tag
-        at: different
+        at: before
         anchor:
           actor: s
           point: gills
         text: Broadnose sevengill shark
         sub: a different kind of shark
-        dir: ne
-        len: 170
+        dir: nw
+        len: 350
     cut: She had
 - mood: mystery
   text: Two years earlier, in False Bay beside Cape Town, divers had a favourite reef. On a good dive they could count up to 70 of these
@@ -4409,11 +4409,11 @@ scenes:
         fov: 34
       - u: 1
         over:
-        - 19.75
-        - -34.8
-        dist: 70
-        tilt: 48
-        bearing: 10
+        - 19.62
+        - -34.74
+        dist: 76
+        tilt: 50
+        bearing: 8
         fov: 34
       gfx:
       - type: tag
@@ -9165,14 +9165,11 @@ scenes:
         text: Liver
         sub: gone
         dir: nw
-      - type: note
+        len: 340
+      - type: line
         at: DNA-0.2
-        anchor:
-          actor: x
-          point: chest
         text: Orca DNA in the bite wound
-        dy: -150
-        size: 26
+        hi: orca DNA
     cut: Its liver
 - text: Then, in 2026, there was news from South Africa.
   visual:
@@ -9214,7 +9211,7 @@ scenes:
         - text: '2026'
           accent: true
         sub: news from South Africa
-- mood: hope
+- mood: wonder
   text: On the twenty-third of September 2026, a tour boat filmed a young great white just north of Seal Island in False Bay. The crew
     said it was the first they had seen there in about eight years. Six weeks later, on the third of November, two great whites swam
     up to a cage-diving boat off Gansbaai. They were the company's first in more than a year.

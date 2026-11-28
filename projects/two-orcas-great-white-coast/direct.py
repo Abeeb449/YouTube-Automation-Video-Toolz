@@ -400,7 +400,7 @@ P(2, [
          [line("idea", "She had a good idea who had done it", "who")]),
     shot(STUDIO, [sg("s", 2.4, pos=[0, 0, 0], heading=22, roll=-30, spin=-5, pose="swim", amp=0.5, wound=None)],
          cam((0, [0.9, -0.5, 3.9], [0.15, -0.05, 0], {"fov": 34}), (1, [0.2, -0.35, 2.9], [0.2, -0.05, 0], {"fov": 34})),
-         [tag("different", at("s", "gills"), "Broadnose sevengill shark", "a different kind of shark", "ne", len=170)], cut="She had"),
+         [tag("before", at("s", "gills"), "Broadnose sevengill shark", "a different kind of shark", "nw", len=350)], cut="She had"),
 ], mood="tension")
 
 # ====================================================================================== 4. TWO BENT FINS
@@ -576,7 +576,7 @@ P(3, [
     shot(MAP([[18.3, -35.5], [20.9, -34.0]], pins=[pin(GANSBAAI, 0.2)],
              flows=[{"from": list(DYER), "to": [20.7, -35.0], "via": [[19.9, -34.95]], "at": "tracked", "d": 5.5, "n": 14, "spread": 16},
                     {"from": [18.75, -34.75], "to": list(DYER), "at": 0.4, "d": 4.0, "n": 2, "spread": 2, "color": "#FB9002"}]), [],
-         mcam((0, (19.4, -34.72), 86, 60, 0), (1, (19.75, -34.8), 70, 48, 10)),
+         mcam((0, (19.4, -34.72), 86, 60, 0), (1, (19.62, -34.74), 76, 50, 8)),
          [tag(0.4, geo(GANSBAAI), "Gansbaai", None, "nw"),
           {"type": "count", "at": "Fourteen", "to": 14, "d": 1.0, "x": 0.8, "y": 0.26, "size": 200, "kicker": "tracked leaving", "label": "tagged great whites"},
           line("orcas", "Gone when the orcas were near", "orcas")], cut="Fourteen"),
@@ -957,8 +957,8 @@ P(3, [
     shot({"kind": "beach", "sky": "day", "sun": [0.4, 0.7, 0.55]}, [carcass("x", 0, 2.5, 4.7, 10)],
          cam((0, [4.8, 0.6, 7], [0.4, 0.4, 2.5], {"fov": 34}), (1, [-1.5, 1.2, 8], [0.2, 0.35, 2.5], {"fov": 34})),
          [tape(0.2, 0, 2.5, 4.7, 10, size=70),
-          tag("gone", at("x", "flank"), "Liver", "gone", "nw"),
-          note("DNA-0.2", at("x", "chest"), "Orca DNA in the bite wound", dy=-150, size=26)], cut="Its liver"),
+          tag("gone", at("x", "flank"), "Liver", "gone", "nw", len=340),
+          line("DNA-0.2", "Orca DNA in the bite wound", "orca DNA")], cut="Its liver"),
 ])
 
 P(1, shot(GLOBE(pins=[pin(GANSBAAI, "news-0.6")]), [],
@@ -986,7 +986,7 @@ P(4, [
          [stamp("third", "3 November 2026", "Off Gansbaai", out="first-0.5"),
           line("first-0.2", "The first in more than a year", "more than a year")],
          props=[{"kind": "boat", "id": "boat", "pos": [0, 0, 0], "cage": True}], cut="Six weeks"),
-], mood="hope")
+], mood="wonder")
 
 P(5, [
     shot(COAST, [gw("a", 3.8, across(-5.5, -1, 2, -13, 10, 0.3)), gw("b", 3.3, across(-7, -6, -3, -18, 7, 0.3))],
