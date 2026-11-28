@@ -123,7 +123,10 @@ A render that finished is not yet a video that is ready. Look at the finished fi
 3. `build/audio_check.txt`: no sudden sounds, and the true peak under -1 dB. `build/parallel_report.txt`: every clip
    present. The description under 5,000 characters, with the thumbnail photo credits.
 4. The narration alone (`python -m ytauto narrate <project>` → `build/narration.mp3`): one voice throughout. A change
-   to the voice goes to the owner as an MP3 first, and nothing is rendered again until the owner says so.
+   to the voice goes to the owner as an MP3 first, and nothing is rendered again until the owner says so. When the
+   approved change leaves every scene's length and word timings as they were, put the new sound on the finished
+   picture (`render --picture <the approved video>`) and check the picture packet for packet against the approved
+   file; when timings change, it is a render.
 5. What is wrong is fixed in the engine when it can happen again (so the next video cannot have it), in the script's
    direction when it belongs to this one shot, previewed on the changed shots, and the video is rendered again.
 

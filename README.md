@@ -86,6 +86,7 @@ python -m ytauto new projects/my-video --from-text my-script.txt --visuals stock
 
 python -m ytauto render projects/my-video --preview   # fast 480p check of timing
 python -m ytauto render projects/my-video             # full quality → projects/my-video/build/
+python -m ytauto render projects/my-video --picture finished.mp4   # new sound on a finished picture (see below)
 ```
 
 With `--visuals stock`, ytauto picks keywords from each ~35 words of narration and pulls a matching Pexels/Pixabay clip. Long scripts therefore get fresh B-roll every ~12 seconds.
@@ -231,6 +232,11 @@ and not on a reveal. They are not generated, and any that a script still lists a
 
 **The opening.** Every video starts with music and picture only, then the narrator comes in (4 seconds by default;
 `Intro:` in the script sets it, Shorts start straight away).
+
+**New sound on a finished picture** (`render --picture <video.mp4>`): when only the sound changes (the narration
+re-processed or re-levelled, other music), the finished video's picture is kept frame for frame and only the sound is
+made again, in minutes instead of a full render. It stops if the narration no longer takes exactly the same time,
+because the cuts and labels would then no longer sit on the narrator's words; that needs a render.
 
 **Sound that never jumps over the voice:** every music track is measured before use and plucky or percussive tracks
 are skipped; sound effects are soft and capped below the narrator; after the mix, `build/audio_check.txt` lists any

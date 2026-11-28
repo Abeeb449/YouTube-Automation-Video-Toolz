@@ -386,8 +386,13 @@ def _collect_shards(project: Project, jobs: list, job_scene: list[int], marks: l
 
 
 def render_project(project: Project, preview: bool = False, keep_cache: bool = True,
-                   mode: str | None = None, shard: tuple[int, int] | None = None) -> Path | None:
-    """mode None renders the whole video on this machine. The other modes split the same render over several
+                   mode: str | None = None, shard: tuple[int, int] | None = None,
+                   picture: Path | None = None) -> Path | None:
+    """picture: a finished video of this project whose picture is kept as it is, frame for frame, while its sound is
+    made again (the narration as it is now, the music, the mix). Only when the narration takes exactly the time it
+    took when that picture was made; otherwise the cuts would no longer sit on the words and this stops.
+
+    mode None renders the whole video on this machine. The other modes split the same render over several
     machines without changing a frame of it (only which machine renders which scene):
       "prepare"   collect the b-roll, the narration and the 3D pictures once, for all machines
       "shard"     render this machine's share of the scenes (shard = (k, n): share k of n, counted from 0)
@@ -475,101 +480,111 @@ def render_project(project: Project, preview: bool = False, keep_cache: bool = T
     log(f"   narration ready — video length will be {fmt_ts(total)} ({total:.1f}s)")
 
     # 2) Visual clips -----------------------------------------------------------------------
-    log("Step 3/6: rendering visuals")
-    renderer = ClipRenderer(project)
-    sprite_man = {}
-    if st.get("render3d", True):
-        from .sprites import keep_set, manifest, render_set, restore_set, sprite_ready, SETS, used_sprites
-        for creature, view in sorted(used_sprites(project)):
-            if mode in ("shard", "assemble"):
-                restore_set(creature, view, cache)       # the set the prepare step rendered, not a new one
-            fresh = mode == "prepare" and not sprite_ready(creature, view)
-            try:
-                render_set(creature, view, SETS[creature][view])
-            except YtautoError as exc:
-                warn(f"3D sprite {creature}/{view} unavailable ({exc}); using the drawn version")
-            if fresh:
-                keep_set(creature, view, cache)
-        sprite_man = manifest()
-    jobs = []
-    job_scene: list[int] = []     # which scene each clip belongs to
-    seq = 0
-    for plan in plans:
-        scene = project.scenes[plan.scene_index]
-        offset_frames = 0
-        for vi, (spec, fr) in enumerate(zip(scene.visuals, plan.clip_frames)):
-            # Remotion KineticText with no explicit text uses the narration.
-            # Also inside fallbacks: a stock shot that can't be found falls back to KineticText, which was blank.
-            spec = _with_narration_text(spec, strip_directives(scene.text))
-            # 3D creature sprites (Blender) replace the flat drawings when available.
-            if isinstance(spec, dict) and st.get("render3d", True) and sprite_man:
-                spec = _with_sprites(spec, sprite_man)
-            # Word cues (at: "Hiroshima") → seconds within this clip, in the visual AND in its fallbacks
-            # (a fallback that still held cue words crashed the animation when a stock search failed).
-            # In the scene that carries the opening, timings written in seconds count from the first word, not from
-            # the start of the music (a label "at 0.2" must not pop up before the narrator speaks).
-            if vi == 0 and scene.raw.get("_lead"):
-                spec = _shift_numeric_cues(spec, float(scene.raw["_lead"]))
-            spec = _resolve_spec_cues(spec, plan.audio.words, offset_frames / fps, fr / fps, f"scene {plan.scene_index + 1}")
-            jobs.append((seq, spec, fr / fps, vi == 0, vi == len(scene.visuals) - 1))
-            job_scene.append(plan.scene_index)
-            offset_frames += fr
-            seq += 1
-
-    # Parallel rendering: every machine works out the same list of clips from the same plan, narration and
-    # collected material. The fingerprints prove it: a machine whose list differs stops instead of rendering.
-    todo = jobs
-    if mode:
-        marks_ = [stable_hash("job-v1", s_, round(d_ * fps), fi_, fo_, spec_) for s_, spec_, d_, fi_, fo_ in jobs]
-        digest = stable_hash("plan-v1", marks_, round(total * fps))
-    if mode == "prepare":
-        for s_, spec_, *_rest in jobs:      # ask for every clip's material exactly as the render will
-            try:
-                renderer.collect(spec_, s_)
-            except Exception:  # noqa: BLE001 — what is not found is reported by the collection above
-                pass
-        stock.save_missing(cache)
-        pdir = cache / "parallel"
-        pdir.mkdir(parents=True, exist_ok=True)
-        (pdir / "plan.json").write_text(json.dumps({"plan": digest, "clips": len(jobs), "scenes": len(plans),
-                                                    "seconds": round(total, 3)}, indent=1))
-        log(f"Prepared in {time.time() - t0:.0f}s: {len(jobs)} clips in {len(plans)} scenes, {fmt_ts(total)} of video, "
-            "ready to be rendered on several machines")
-        return None
-    if mode in ("shard", "assemble") and prepared.get("plan") != digest:
-        raise YtautoError("This machine worked out a different list of clips than the prepare step (the plan, the "
-                          "narration or the collected material is not the same here). Nothing was rendered.")
-    if mode == "shard":
-        k, n = shard
-        todo = [j for j in jobs if job_scene[j[0]] % n == k]
-        log(f"   machine {k + 1} of {n}: {len(todo)} of {len(jobs)} clips "
-            f"({len({job_scene[j[0]] for j in todo})} of {len(plans)} scenes)")
-
-    done = [0]
-
-    def do_clip(job):
-        s, spec, d, fi, fo = job
-        try:
-            path = renderer.render(spec, d, s, fi, fo)
-        except YtautoError as exc:
-            raise YtautoError(f"Visual #{s + 1} ({spec!r}): {exc}") from exc
-        done[0] += 1
-        if done[0] % 10 == 0 or done[0] == len(todo):
-            log(f"   clips {done[0]}/{len(todo)}")
-        return path
-
-    if mode == "assemble":
-        clips = _collect_shards(project, jobs, job_scene, marks_, digest)
-        if stock.UNPREPARED:
-            raise YtautoError("The video was not built: this machine needed material the prepare step did not "
-                              "collect:\n - " + "\n - ".join(sorted(set(stock.UNPREPARED))[:20]))
+    if picture is not None:
+        picture = Path(picture).resolve()
+        have, want = _frames_in(picture), round(total * fps)
+        if have != want:
+            raise YtautoError(f"New sound on the finished picture is not possible: the picture is {have} frames long "
+                              f"and the narration as it is now needs {want}, so the cuts and labels would no longer "
+                              "sit on the narrator's words. Render the video instead.")
+        log("Step 3/6: the finished picture is kept as it is (every frame); only the sound is made again")
+        clips: list[Path] = []
     else:
-        with ThreadPoolExecutor(max_workers=_workers(st)) as ex:
-            clips = list(ex.map(do_clip, todo))
-    if mode == "shard":
-        _hand_over(project, shard, todo, clips, job_scene, marks_, digest)
-        log(f"Machine {shard[0] + 1} of {shard[1]} done in {time.time() - t0:.0f}s: {len(clips)} clips handed over")
-        return None
+        log("Step 3/6: rendering visuals")
+        renderer = ClipRenderer(project)
+        sprite_man = {}
+        if st.get("render3d", True):
+            from .sprites import keep_set, manifest, render_set, restore_set, sprite_ready, SETS, used_sprites
+            for creature, view in sorted(used_sprites(project)):
+                if mode in ("shard", "assemble"):
+                    restore_set(creature, view, cache)       # the set the prepare step rendered, not a new one
+                fresh = mode == "prepare" and not sprite_ready(creature, view)
+                try:
+                    render_set(creature, view, SETS[creature][view])
+                except YtautoError as exc:
+                    warn(f"3D sprite {creature}/{view} unavailable ({exc}); using the drawn version")
+                if fresh:
+                    keep_set(creature, view, cache)
+            sprite_man = manifest()
+        jobs = []
+        job_scene: list[int] = []     # which scene each clip belongs to
+        seq = 0
+        for plan in plans:
+            scene = project.scenes[plan.scene_index]
+            offset_frames = 0
+            for vi, (spec, fr) in enumerate(zip(scene.visuals, plan.clip_frames)):
+                # Remotion KineticText with no explicit text uses the narration.
+                # Also inside fallbacks: a stock shot that can't be found falls back to KineticText, which was blank.
+                spec = _with_narration_text(spec, strip_directives(scene.text))
+                # 3D creature sprites (Blender) replace the flat drawings when available.
+                if isinstance(spec, dict) and st.get("render3d", True) and sprite_man:
+                    spec = _with_sprites(spec, sprite_man)
+                # Word cues (at: "Hiroshima") → seconds within this clip, in the visual AND in its fallbacks
+                # (a fallback that still held cue words crashed the animation when a stock search failed).
+                # In the scene that carries the opening, timings written in seconds count from the first word, not from
+                # the start of the music (a label "at 0.2" must not pop up before the narrator speaks).
+                if vi == 0 and scene.raw.get("_lead"):
+                    spec = _shift_numeric_cues(spec, float(scene.raw["_lead"]))
+                spec = _resolve_spec_cues(spec, plan.audio.words, offset_frames / fps, fr / fps, f"scene {plan.scene_index + 1}")
+                jobs.append((seq, spec, fr / fps, vi == 0, vi == len(scene.visuals) - 1))
+                job_scene.append(plan.scene_index)
+                offset_frames += fr
+                seq += 1
+
+        # Parallel rendering: every machine works out the same list of clips from the same plan, narration and
+        # collected material. The fingerprints prove it: a machine whose list differs stops instead of rendering.
+        todo = jobs
+        if mode:
+            marks_ = [stable_hash("job-v1", s_, round(d_ * fps), fi_, fo_, spec_) for s_, spec_, d_, fi_, fo_ in jobs]
+            digest = stable_hash("plan-v1", marks_, round(total * fps))
+        if mode == "prepare":
+            for s_, spec_, *_rest in jobs:      # ask for every clip's material exactly as the render will
+                try:
+                    renderer.collect(spec_, s_)
+                except Exception:  # noqa: BLE001 — what is not found is reported by the collection above
+                    pass
+            stock.save_missing(cache)
+            pdir = cache / "parallel"
+            pdir.mkdir(parents=True, exist_ok=True)
+            (pdir / "plan.json").write_text(json.dumps({"plan": digest, "clips": len(jobs), "scenes": len(plans),
+                                                        "seconds": round(total, 3)}, indent=1))
+            log(f"Prepared in {time.time() - t0:.0f}s: {len(jobs)} clips in {len(plans)} scenes, {fmt_ts(total)} of video, "
+                "ready to be rendered on several machines")
+            return None
+        if mode in ("shard", "assemble") and prepared.get("plan") != digest:
+            raise YtautoError("This machine worked out a different list of clips than the prepare step (the plan, the "
+                              "narration or the collected material is not the same here). Nothing was rendered.")
+        if mode == "shard":
+            k, n = shard
+            todo = [j for j in jobs if job_scene[j[0]] % n == k]
+            log(f"   machine {k + 1} of {n}: {len(todo)} of {len(jobs)} clips "
+                f"({len({job_scene[j[0]] for j in todo})} of {len(plans)} scenes)")
+
+        done = [0]
+
+        def do_clip(job):
+            s, spec, d, fi, fo = job
+            try:
+                path = renderer.render(spec, d, s, fi, fo)
+            except YtautoError as exc:
+                raise YtautoError(f"Visual #{s + 1} ({spec!r}): {exc}") from exc
+            done[0] += 1
+            if done[0] % 10 == 0 or done[0] == len(todo):
+                log(f"   clips {done[0]}/{len(todo)}")
+            return path
+
+        if mode == "assemble":
+            clips = _collect_shards(project, jobs, job_scene, marks_, digest)
+            if stock.UNPREPARED:
+                raise YtautoError("The video was not built: this machine needed material the prepare step did not "
+                                  "collect:\n - " + "\n - ".join(sorted(set(stock.UNPREPARED))[:20]))
+        else:
+            with ThreadPoolExecutor(max_workers=_workers(st)) as ex:
+                clips = list(ex.map(do_clip, todo))
+        if mode == "shard":
+            _hand_over(project, shard, todo, clips, job_scene, marks_, digest)
+            log(f"Machine {shard[0] + 1} of {shard[1]} done in {time.time() - t0:.0f}s: {len(clips)} clips handed over")
+            return None
 
     # 3) Join video + narration ------------------------------------------------------------
     from .verify import shutdown as _verify_shutdown
@@ -577,10 +592,14 @@ def render_project(project: Project, preview: bool = False, keep_cache: bool = T
     log("Step 4/6: joining clips and narration")
     work = cache / "work"
     work.mkdir(parents=True, exist_ok=True)
-    vlist = work / "video_list.txt"
-    vlist.write_text("".join(f"file '{c.resolve()}'\n" for c in clips))
     video = work / "video.mp4"
-    run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", vlist, "-c", "copy", video])
+    if picture is not None:
+        # only its picture stream, so nothing of the old sound or its chapter marks can come along
+        run(["ffmpeg", "-y", "-v", "error", "-i", picture, "-map", "0:v:0", "-c", "copy", "-an", "-map_chapters", "-1", video])
+    else:
+        vlist = work / "video_list.txt"
+        vlist.write_text("".join(f"file '{c.resolve()}'\n" for c in clips))
+        run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", vlist, "-c", "copy", video])
 
     padded = []
     for plan in plans:
@@ -691,7 +710,8 @@ def render_project(project: Project, preview: bool = False, keep_cache: bool = T
             break
         warn(f"audio check: removing music that made sudden sounds ({', '.join(sorted(culprits))}) and rebuilding")
         _ml.BANNED |= culprits
-    # Two-pass, linear loudness normalisation: one fixed gain for the whole video (no pumping or squashing).
+    # Two-pass loudness normalisation. One fixed gain for the whole video when its peaks allow that; when they do
+    # not (narration peaks a few dB under full level usually do not), ffmpeg's loudnorm levels it as it goes instead.
     meas = run(["ffmpeg", "-v", "info", "-i", premix, "-af", f"loudnorm=I={lufs}:TP=-1.5:LRA=11:print_format=json",
                 "-f", "null", "-"])
     try:
@@ -766,8 +786,9 @@ def render_project(project: Project, preview: bool = False, keep_cache: bool = T
                 "-g", str(fps * 2)]
     else:
         cmd += ["-map", "0:v", "-c:v", "copy"]
+    # (a finished picture keeps its very last frame too: nothing is trimmed to the sound's length)
     cmd += ["-map", "1:a", "-c:a", "copy", "-map_metadata", "2", "-map_chapters", "2",
-            "-movflags", "+faststart", "-shortest", str(final.resolve())]
+            "-movflags", "+faststart", *([] if picture is not None else ["-shortest"]), str(final.resolve())]
     run(cmd, cwd=build)
 
     # Description with chapters + metadata for upload ------------------------------------

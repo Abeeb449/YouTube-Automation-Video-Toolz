@@ -161,7 +161,7 @@ def cmd_render(a) -> int:
             print("--shard takes K/N, for example 2/4 (machine 2 of 4)")
             return 2
         mode, shard = "shard", (k - 1, n)
-    render_project(project, preview=a.preview, mode=mode, shard=shard)
+    render_project(project, preview=a.preview, mode=mode, shard=shard, picture=Path(a.picture) if a.picture else None)
     return 0
 
 
@@ -451,6 +451,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("project")
     p.add_argument("--preview", action="store_true", help="fast low-res render (480p) for checking timing")
     p.add_argument("--clean", action="store_true", help="drop caches and re-render everything")
+    p.add_argument("--picture", metavar="VIDEO.mp4", help="new sound on a finished picture: keep every frame of this "
+                   "video of the project and make only its sound again (narration, music, mix); stops if the "
+                   "narration no longer takes the same time")
     p.add_argument("--voice-engine", help="override the TTS engine (kokoro, edge, chatterbox, piper, elevenlabs, espeak)")
     p.add_argument("--music", choices=["incompetech", "openverse", "library", "generate", "none"], help="override the background music source")
     g = p.add_mutually_exclusive_group()
