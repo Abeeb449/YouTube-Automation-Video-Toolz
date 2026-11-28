@@ -4,6 +4,8 @@ Every picture in this video is a live 3D shot built for the sentence it sits und
 place (a beach, the open sea, a kelp reef, the sea from the air, a dark studio for looking inside an animal), animals
 that swim through it, a camera that moves, and graphics pinned to the picture that arrive on the narrator's words.
 Only the animals of this story are in it: great whites, the two orcas, sevengill and bronze whaler sharks.
+This video is 3D only, and stays so: the channel's owner approved it that way. (Later videos use footage wherever
+the script's b-roll is found and 3D wherever it is not; see .claude/skills/animal-documentary.)
 
 The narration is taken from script.txt word for word. P(n, shots) gives the next n sentences, read as one passage,
 their shots; a later shot in the list starts on its `cut` word.

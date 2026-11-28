@@ -14,9 +14,22 @@ leopard-seal project (`projects/sea-lions-fear-leopard-seals`) is only a worked 
 The channel owner's standard, set after the orca video (`projects/two-orcas-great-white-coast`), which is the worked
 example of it:
 
-- **Every shot is a live 3D shot (`Shot3D`, README → "Live 3D shots").** A real place, animals that swim through it, a
-  camera that never stands still, graphics pinned to the picture that land on the narrator's words. No flat cut-outs
-  sliding over a background, no still frames.
+- **Footage where it exists, live 3D where it does not** (the owner's rule for every video after the orca one, which
+  stays 3D only because the owner likes it that way):
+  1. Collect the b-roll the script asks for first (`python -m ytauto broll <project>`, then read
+     `build/broll_report.txt` and look at `build/broll_sheet.jpg`). Only the script's own cues, only material that is
+     free for commercial use and passes the picture check.
+  2. A cue whose footage was found is shown with that footage; a cue with none is a live 3D shot built for the
+     sentence. Found for some cues and not for others: the video mixes the two. Found for none: the whole video is
+     3D, like the orca video.
+  3. Write each cued shot as the footage with its 3D shot as `fallback_visual`, so what is shown is decided by what
+     was really collected, at render time, and a failed download never leaves a hole.
+  4. Footage is never a still frame: clips play, photos get a slow camera move, and both carry the same graphics
+     (`remotion/src/stage/gfx.tsx`, `GfxLayer`) on the narrator's words as the 3D shots do, so the two kinds of shot
+     read as one film. Where a footage template cannot take that graphics layer yet, give it the layer first.
+- **A live 3D shot is `Shot3D` (README → "Live 3D shots").** A real place, animals that swim through it, a camera that
+  never stands still, graphics pinned to the picture that land on the narrator's words. No flat cut-outs sliding over
+  a background, no still frames.
 - **Build each video from its own script.** Read the passage, decide what the viewer should be looking at while it is
   said, and build that shot. Do not reuse another video's sequence of shots, and do not rebuild a reference video's
   structure: references show the level of craft to reach, they are not a template.
@@ -27,7 +40,8 @@ example of it:
   start on their `cut` word. Check the result with test frames of every shot before a full render.
 - **Graphics in the channel's colours** (`agent/BRAND.md`): white, yellow running into orange, on the picture itself.
 - **Narration:** `settings.voice.delivery: told` (README → Voices): a passage in one take, natural rise and fall, the
-  same register and loudness throughout.
+  same register and loudness throughout, and one voice from the first passage to the last (the owner's reference is
+  the opening passage of the orca video). The recordings are never run through anything that changes the voice.
 - When something is replaced (a model, a voice, a direction), delete what it replaces in the same change.
 
 The planner path below still exists for a quick first cut from a bare script.
@@ -108,7 +122,9 @@ A render that finished is not yet a video that is ready. Look at the finished fi
    is the plain stand-in: fix the cause, never hand that one over.
 3. `build/audio_check.txt`: no sudden sounds, and the true peak under -1 dB. `build/parallel_report.txt`: every clip
    present. The description under 5,000 characters, with the thumbnail photo credits.
-4. What is wrong is fixed in the engine when it can happen again (so the next video cannot have it), in the script's
+4. The narration alone (`python -m ytauto narrate <project>` → `build/narration.mp3`): one voice throughout. A change
+   to the voice goes to the owner as an MP3 first, and nothing is rendered again until the owner says so.
+5. What is wrong is fixed in the engine when it can happen again (so the next video cannot have it), in the script's
    direction when it belongs to this one shot, previewed on the changed shots, and the video is rendered again.
 
 Full reference for every template and prop: `agent/SKILL.md`.
