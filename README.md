@@ -396,6 +396,9 @@ Delivery (`settings.voice.delivery`, Qwen voice):
   first passage to the last. A take is recorded again when it lands in another register, goes flat, stalls or says
   other words. Pauses are trimmed to about 0.3 s inside a sentence and 0.7 s between sentences. Measured against two
   well-made documentaries this sits inside their range for pace, pauses, pitch and tone movement.
+  A passage recorded a little high or low is brought to the narrator's home pitch by overlap-add (Praat, through
+  `pip install praat-parselmouth`): only the pitch moves, so the voice stays one voice and the passage keeps its
+  length, pauses and loudness. Without that library the passage is left as recorded.
 - `steady` (default) — one even direction for the whole video; every line recorded against the same short clip.
 - `expressive` — a tone per scene, from the scene's own words.
 

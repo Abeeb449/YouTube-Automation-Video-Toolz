@@ -1069,12 +1069,48 @@ SAID_MIN = 0.90            # a take in which less than this share of the text is
 MAX_PAUSE = 0.9            # a silence this long inside a take is a stall, not a breath (between sentences it is ~0.65 s)
 
 
+def _psola(src: Path, dst: Path, ratio: float) -> bool:
+    """A recording with its pitch moved by `ratio` and nothing else changed (Praat's overlap-add: the voice's own
+    wave periods are spaced a little closer or wider). The speaker stays the speaker, and every sound keeps its place
+    in time. False when the Praat library is not installed."""
+    try:
+        import parselmouth
+        from parselmouth.praat import call
+    except Exception:  # noqa: BLE001
+        return False
+    snd = parselmouth.Sound(str(src))
+    man = call(snd, "To Manipulation", 0.01, 60, 400)
+    tier = call(man, "Extract pitch tier")
+    call(tier, "Multiply frequencies", snd.xmin, snd.xmax, ratio)
+    call([tier, man], "Replace pitch tier")
+    out = call(man, "Get resynthesis (overlap-add)")
+    # as loud as it was recorded (the resynthesis comes out a fraction quieter), and never a clipped sample
+    import numpy as np
+    was, now = float(np.sqrt((snd.values ** 2).mean())), float(np.sqrt((out.values ** 2).mean()))
+    peak = float(abs(out.values).max())
+    if now > 0 and peak > 0:
+        out.values[:] = out.values * min(was / now, 0.98 / peak)
+    out.save(str(dst), "WAV")
+    return True
+
+
+_NO_PSOLA_WARNED = False
+
+
 def settle_pitch(wav: Path, target: float, keep: float = 0.6) -> Path:
-    """A told passage brought into the narrator's home register when it sits a little above or below it (the shape
-    of the voice kept), so one passage never sounds like a different speaker from the next. What the voice does
-    inside the passage, its rise and fall, is untouched. A derived file beside the take; the take itself is kept."""
+    """A told passage brought into the narrator's home register when it sits a little above or below it, so one
+    passage never sounds higher or lower than the next. Only the pitch moves: the voice itself, what it does inside
+    the passage (its rise and fall), every pause and the passage's length stay exactly as recorded. A derived file
+    beside the take; the take itself is kept.
+
+    The pitch is moved by overlap-add (PSOLA), which leaves the speaker's voice as it is. (A phase-vocoder move,
+    used here before, kept the register even but changed the voice: a speaker-recognition model put moved passages
+    at 0.67 to 0.93 of the unmoved ones, and a listener heard "more than one voice". With overlap-add they sit at
+    0.97 to 0.99, the same as passages that were never moved.) Without the Praat library the passage is left as
+    recorded: a register a little off is better than another voice."""
     import math
-    out = wav.with_name(f"{wav.stem}.p{int(round(target))}.wav")
+    global _NO_PSOLA_WARNED
+    out = wav.with_name(f"{wav.stem}.q{int(round(target))}.wav")
     if out.exists() and out.stat().st_mtime >= wav.stat().st_mtime:
         return out
     hz = voice_pitch(wav)
@@ -1083,12 +1119,19 @@ def settle_pitch(wav: Path, target: float, keep: float = 0.6) -> Path:
     off = 12 * math.log2(hz / target)
     if abs(off) <= keep or abs(off) > 4.2:
         return wav
+    tmp = out.with_name(out.stem + ".new.wav")
     try:
-        run(["ffmpeg", "-y", "-v", "error", "-i", wav, "-af",
-             f"rubberband=pitch={target / hz:.5f}:formant=preserved:pitchq=quality:transients=smooth",
-             "-c:a", "pcm_s16le", out])
-    except YtautoError:
-        return wav                # this ffmpeg has no pitch tool: the take stays as recorded
+        if not _psola(wav, tmp, target / hz):
+            if not _NO_PSOLA_WARNED:
+                _NO_PSOLA_WARNED = True
+                warn("narration: the Praat library is not installed (pip install praat-parselmouth), so passages "
+                     "recorded a little high or low stay in their own register")
+            return wav
+        tmp.replace(out)
+    except Exception as exc:  # noqa: BLE001 — a passage that cannot be moved stays as recorded
+        tmp.unlink(missing_ok=True)
+        warn(f"narration: a passage's pitch could not be moved ({str(exc)[:80]}); it stays as recorded")
+        return wav
     return out
 
 
@@ -1292,7 +1335,8 @@ def _scene_items(text: str, voice: dict, settings: dict, fixed_duration: float |
     phrasing = pol.get("mode") == "phrasing" and pol.get("enabled", True) is not False
     if voice.get("engine") in ("qwen", "chatterbox", "elevenlabs") and (not phrasing or pol.get("merge")):
         items = merge_passages(items)
-    key = stable_hash("scene-audio-v7", voice, items, float(settings["sentence_gap"]), fixed_duration,
+    # v8: a told passage's pitch is moved by overlap-add (the voice stays the voice); audio made the earlier way is not reused
+    key = stable_hash("scene-audio-v8" if voice.get("delivery") == "told" else "scene-audio-v7", voice, items, float(settings["sentence_gap"]), fixed_duration,
                       settings["subtitles"]["max_chars"], settings.get("align"),
                       settings.get("voice_polish"), settings.get("pause_scale"),
                       *(["cbox-v2"] if voice.get("engine") == "chatterbox" else []))

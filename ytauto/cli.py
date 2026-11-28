@@ -359,6 +359,7 @@ def cmd_doctor(_a) -> int:
     check("font for text cards", find_font(), "install fonts-dejavu or set YTAUTO_FONT")
     for mod, hint in (("kokoro_onnx", "pip install kokoro-onnx soundfile (best free voice)"), ("edge_tts", "pip install edge-tts"),
                       ("piper", "pip install piper-tts"), ("chatterbox", "optional: pip install chatterbox-tts (GPU recommended)"),
+                      ("parselmouth", "pip install praat-parselmouth (keeps the told narrator in one register without changing the voice)"),
                       ("googleapiclient", "pip install google-api-python-client (YouTube upload)")):
         try:
             __import__(mod)

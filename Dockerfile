@@ -84,6 +84,9 @@ RUN if [ "$INSTALL_CHATTERBOX" = "true" ]; then \
         chatterbox-tts "setuptools<81"; \
     fi
 
+# Praat (overlap-add pitch move for the told narrator). Installed here, late, so the layers above are not rebuilt.
+RUN pip install --no-cache-dir praat-parselmouth
+
 # Pre-download an offline Piper voice so renders work without any TTS network access.
 COPY ytauto/ /opt/ytauto/ytauto/
 RUN mkdir -p /opt/piper && if [ -n "$PIPER_VOICE" ]; then cd /opt/ytauto && \
