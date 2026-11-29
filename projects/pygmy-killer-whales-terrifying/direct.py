@@ -42,7 +42,7 @@ def pilot(i, L=3.8, path=None, **kw):
     return animal("pilotWhale", i, L, path, **kw)
 
 
-def fkw(i, L=5.2, path=None, **kw):
+def fkw(i, L=5.6, path=None, **kw):
     return animal("falseKiller", i, L, path, **kw)
 
 
@@ -177,9 +177,9 @@ SCAR = {"img": [0.565, 0.43]}
 # ====================================================================================== HOOK
 d.P(3, [
     # off Hawaii: the research boat idles while a few pygmy killer whales roll at the surface beside it
-    shot(SURF, [pk(f"w{i}", 2.2 + 0.12 * (i % 3), [(0, [-12 + 3.2 * i, -0.38 - 0.04 * (i % 2), -2.6 - 1.5 * (i % 3)]),
-                                                   (1, [-6 + 3.2 * i, -0.36, -2.2 - 1.5 * (i % 3)])], lo=True, amp=0.55) for i in range(5)],
-         cam((0, [-9, 1.0, 7], [-4, 0.2, -3], {"fov": 38}), (1, [-5.5, 0.9, 6], [-1, 0.2, -3.2], {"fov": 38})),
+    shot(SURF, [pk(f"w{i}", 2.2 + 0.12 * (i % 3), [(0, [-12 + 3.2 * i, -0.3 - 0.03 * (i % 2), -2.6 - 1.5 * (i % 3)]),
+                                                   (1, [-6 + 3.2 * i, -0.28, -2.2 - 1.5 * (i % 3)])], lo=True, amp=0.55) for i in range(5)],
+         cam((0, [-9, 1.5, 7], [-4, 0.1, -3], {"fov": 38}), (1, [-5.5, 1.4, 6], [-1, 0.1, -3.2], {"fov": 38})),
          [tag("boat", P_("boat"), "Research boat", "off Hawaii", "ne"),
           count("twenty", 20, suffix="+", kicker="years following them", label="by boat", x=0.8, y=0.62, size=150)],
          props=[boat(pos=(4, 0, -10), heading=200, crew=2)]),
@@ -242,8 +242,8 @@ d.P(5, [
          [stamp("British", "The British Museum", "London")], props=MUSEUM_PROPS, cut="Both", **OLD),
     shot(STUDIO, MUSEUM_CAST,
          cam((0, [1.0, 1.3, 1.7], [0, 1.18, 0], {"fov": 38}), (1, [-1.0, 1.32, 1.8], [0, 1.18, 0], {"fov": 38})),
-         [note("1827", at("s1", "beak"), "Described 1827", dy=-80),
-          note("1874", at("s2", "beak"), "Described 1874", dy=-80)], props=MUSEUM_PROPS, cut="Scientists", **OLD),
+         [note("1827", at("s1", "braincase"), "Described 1827", dy=-90),
+          note("1874", at("s2", "braincase"), "Described 1874", dy=-90)], props=MUSEUM_PROPS, cut="Scientists", **OLD),
     # the living animal: a shape nobody had seen
     shot(DEEP, [pk("u", 2.4, [(0, [-14, -7.5, -6]), (1, [12, -7.0, -4])], shadow=1)],
          cam((0, [0, -6, 10], [0, -7, 0], {"fov": 40}), (1, [1.5, -5.8, 9], [1.5, -7, 0], {"fov": 40})),
@@ -324,7 +324,8 @@ d.P(2, [
 
 d.P(2, [
     shot(GLOBE(pins=[pin(HAWAII, "Hawaii")]), [],
-         mcam((0, (15, 8), 125, 90, 0), (1, (-150, 18), 118, 90, 0)),
+         mcam((0, (15, 8), 125, 90, 0), (0.25, (-25, 11), 124, 90, 0), (0.5, (-65, 14), 122, 90, 0), (0.75, (-108, 16), 120, 90, 0),
+              (1, (-150, 18), 118, 90, 0)),
          [tag("Africa", geo(AFRICA, 0), "Africa", None, "ne"),
           tag("Hawaii", geo(HAWAII), "Hawaii", None, "ne")]),
     shot(GLOBE(pins=[pin(TAIJI, "Japan"), pin(HAWAII, "Hawaii#2")]), [],
@@ -467,7 +468,7 @@ d.P(2, [
          follow("w", [1.5, 0.5, 5.0], [-1.5, 0.3, 4.6]),
          [chapter(3, "What it is built for"),
           tag("small", at("w", "dorsal"), "A small oceanic dolphin", None, "ne")]),
-    shot(OPEN, [fkw("f", 5.2, [(0, [-11, -7.0, -1]), (1, [7, -6.7, -1])]),
+    shot(OPEN, [fkw("f", 5.6, [(0, [-11, -7.0, -1]), (1, [7, -6.7, -1])]),
                 pilot("p", 4.4, [(0, [-12.5, -4.4, -1]), (1, [5.5, -4.2, -1])]),
                 pk("k", 2.4, [(0, [-13.5, -2.3, -1]), (1, [4.5, -2.1, -1])])],
          cam((0, [-3, -4.4, 12], [-1.5, -4.6, -1], {"fov": 48}), (1, [0, -4.3, 11], [0.5, -4.5, -1], {"fov": 48})),
@@ -485,7 +486,7 @@ d.P(3, [
          cam((0, [0.6, 1.0, 3.6], [0.2, 0.4, 0], {"fov": 38}), (1, [0.9, 0.8, 3.0], [0.3, 0.35, 0.2], {"fov": 38})),
          [tag("newborn", at("c", "dorsal"), "A newborn", None, "ne"),
           tape("80", 0.4, 0.55, 0.8, 0, "a newborn", off=0.35, value=80, unit=" cm", decimals=0)], cut="A newborn"),
-    shot(STUDIO, [fkw("f", 5.2, pos=[0, 3.0, 0], heading=0, pose="swim", amp=0.25),
+    shot(STUDIO, [fkw("f", 5.6, pos=[0, 3.0, 0], heading=0, pose="swim", amp=0.25),
                   pilot("p", 4.4, pos=[-0.4, 1.75, 0], heading=0, pose="swim", amp=0.25),
                   pk("k", 2.5, pos=[-1.3, 0.6, 0], heading=0, pose="swim", amp=0.3)],
          cam((0, [0.5, 1.9, 9.5], [0, 1.8, 0], {"fov": 44}), (1, [-0.5, 1.7, 8.6], [-0.3, 1.7, 0], {"fov": 44})),
@@ -735,8 +736,8 @@ d.P(3, [
 ])
 
 d.P(4, [
-    shot(SURF, [scarred(f"s{i}", 2.3, [(0, [-5 + 3 * i, -0.4, -3 - 1.4 * (i % 2)]), (1, [-2.6 + 3 * i, -0.38, -2.8 - 1.4 * (i % 2)])], amp=0.5) for i in range(3)],
-         cam((0, [-4, 1.0, 5], [0, 0.3, -3], {"fov": 42}), (1, [-3, 0.9, 4.4], [0.6, 0.3, -3], {"fov": 42})),
+    shot(SURF, [scarred(f"s{i}", 2.3, [(0, [-5 + 3 * i, -0.3, -3 - 1.4 * (i % 2)]), (1, [-2.6 + 3 * i, -0.28, -2.8 - 1.4 * (i % 2)])], amp=0.5) for i in range(3)],
+         cam((0, [-4, 1.5, 5], [0, 0.1, -3], {"fov": 42}), (1, [-3, 1.4, 4.4], [0.6, 0.1, -3], {"fov": 42})),
          [stamp("June", "June 2026", "a thesis"),
           count("547", 547, kicker="dorsal fins checked", x=0.28, y=0.58, size=140),
           count("124", 124, kicker="mouths checked", x=0.72, y=0.58, size=140)]),
