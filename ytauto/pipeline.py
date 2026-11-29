@@ -112,6 +112,76 @@ def chapters(project: Project, plans: list[ScenePlan]) -> list[tuple[float, str]
     return marks
 
 
+DESC_LIMIT = 4900       # YouTube allows 5000 characters in a description; a little room is kept
+
+
+@dataclass
+class YoutubeDescription:
+    text: str
+    sources: list[str]      # the full source list, links included ("- Author 2024, Journal: https://…")
+    sources_moved: bool     # the links (or the whole list) are only in build/sources.txt, for a pinned comment
+    credits_fit: bool       # every licence-required photo/clip credit is in the description
+
+
+def _source_name(line: str) -> str:
+    """'- Author 2024, Journal 4:55-60: https://… and https://…' → '- Author 2024, Journal 4:55-60'."""
+    name = re.sub(r"[\s:,;(—–-]+$", "", re.split(r"https?://", line, maxsplit=1)[0])
+    if len(name) > 2:
+        return name
+    link = re.search(r"https?://([^/\s]+)", line)       # the line was only a link: keep the site's name
+    return "- " + (link.group(1).removeprefix("www.") if link else line.strip("- "))
+
+
+def youtube_description(text: str, *, music=(), providers=(), thumb_credits=(), credit_lines=(), required_lines=(),
+                        chapters: str = "") -> YoutubeDescription:
+    """The upload description: the project's text (its 'Sources:' list included), then music, stock sites,
+    thumbnail photos, photo/video credits and chapters, inside YouTube's 5000 characters. When it is too long,
+    in this order: the source links move to the pinned comment (the names stay), optional credits (CC0, public
+    domain) go, then the source names go too. Licence-required credits are cut only if nothing else is left."""
+    head, sep, tail = text.strip().partition("\nSources:\n")
+    lines = tail.split("\n") if sep else []
+    end = next((i for i, ln in enumerate(lines) if not ln.strip()), len(lines))
+    src, after = [ln for ln in lines[:end] if ln.strip()], "\n".join(lines[end:]).rstrip()
+    after = ("\n" + after) if after else ""
+    variants = [("full", "\nSources:\n" + "\n".join(src))] if src else [("full", "")]
+    if any(re.search(r"https?://", ln) for ln in src):
+        variants.append(("names", "\nSources (links to each one are in the pinned comment):\n"
+                         + "\n".join(_source_name(ln) for ln in src)))
+    if src:
+        variants.append(("none", "\nSources: listed in the pinned comment."))
+    extra = ""
+    if music:
+        extra += "\n\nMusic:\n" + "\n".join(music)
+    if providers:
+        extra += "\n\nStock footage and photos: " + ", ".join(providers)
+    if thumb_credits:       # the photos in the thumbnail are credited like the ones in the video
+        extra += "\n\nThumbnail photos:\n" + "\n".join(f"- {c}" for c in thumb_credits)
+
+    def block(cs):
+        return ("\n\nPhoto/video credits:\n" + "\n".join(f"- {c}" for c in cs)) if cs else ""
+
+    tries = [(variants[0], credit_lines)]
+    for v in variants[1:2]:
+        tries += [(v, credit_lines), (v, required_lines)]
+    tries.append((variants[0], required_lines))
+    for v in variants[2:]:
+        tries += [(v, credit_lines), (v, required_lines)]
+    for (mode, sources), cs in tries:
+        out = head + sources + after + extra + block(cs) + chapters
+        if len(out) <= DESC_LIMIT:
+            return YoutubeDescription(out, src, mode != "full", True)
+    # nothing else left to shorten: keep as many licence-required credits as fit
+    mode, sources = variants[-1]
+    base = head + sources + after + extra + chapters
+    keep = []
+    for c in required_lines:
+        if len(base + block([*keep, c])) > DESC_LIMIT:
+            break
+        keep.append(c)
+    return YoutubeDescription(head + sources + after + extra + block(keep) + chapters, src, mode != "full",
+                              len(keep) == len(required_lines))
+
+
 def _with_sprites(spec: dict, man: dict) -> dict:
     """Hand the 3D sprite manifest to templates that draw creatures (including a scene's fallback visual)."""
     if spec.get("remotion") in ("OceanScene", "Anatomy"):
@@ -796,41 +866,18 @@ def render_project(project: Project, preview: bool = False, keep_cache: bool = T
     short = [n for i, (s, n) in enumerate(marks) if (marks[i + 1][0] if i + 1 < len(marks) else total) - s < 10]
     if short:
         warn(f"YouTube ignores chapters when any is under 10s: {', '.join(short)}")
-    if music_credits:
-        desc += "\n\nMusic:\n" + "\n".join(music_credits)
     from .stock import credits, providers_used, write_credits
     chapter_block = ("\n\nChapters:\n" + "\n".join(f"{fmt_ts(s)} {n}" for s, n in marks)) if len(marks) >= 3 else ""
-    # A long source list with links can fill YouTube's 5000 characters on its own. The full list always goes to
-    # build/sources.txt (for a pinned comment); the description keeps the links only while everything fits.
-    src_lines = [ln for ln in desc.split("\n") if ln.startswith("- ")] if "\nSources:\n" in desc else []
-    if src_lines:
-        (build / "sources.txt").write_text("Sources:\n" + "\n".join(src_lines) + "\n", encoding="utf-8")
-        if len(desc) + len(chapter_block) > 4300 and any(re.search(r"https?://", ln) for ln in src_lines):
-            head, _sep, tail = desc.partition("\nSources:\n")
-            names = [re.sub(r"\s+[—–-]\s+https?://\S+$", "", ln) for ln in tail.split("\n")]
-            desc = head + "\nSources (links to each one are in the pinned comment):\n" + "\n".join(names)
-            log("   The source list is long: the description names every source, and build/sources.txt holds the links "
-                "(paste it as a pinned comment).")
-    if providers_used():
-        desc += "\n\nStock footage and photos: " + ", ".join(providers_used())
     thumb_credits = (project.thumbnail or {}).get("credits") if isinstance(project.thumbnail, dict) else None
-    if thumb_credits:       # the photos in the thumbnail are credited like the ones in the video
-        desc += "\n\nThumbnail photos:\n" + "\n".join(f"- {c}" for c in thumb_credits)
-    # Credits: every photo/clip with author, licence and source link. YouTube allows 5000 characters, so if they
-    # don't all fit, the legally required ones (CC BY / BY-SA) stay and optional ones (CC0, public domain) go.
-    for lines in (credits(), credits(required_only=True)):
-        block = ("\nPhoto/video credits:\n" + "\n".join(f"- {c}" for c in lines)) if lines else ""
-        if len(desc + block + chapter_block) <= 4900:
-            break
-    else:
+    yt = youtube_description(desc, music=music_credits, providers=providers_used(), thumb_credits=thumb_credits or (),
+                             credit_lines=credits(), required_lines=credits(required_only=True), chapters=chapter_block)
+    desc = yt.text
+    if yt.sources:          # the full list with links always goes here, ready to paste as a pinned comment
+        (build / "sources.txt").write_text("Sources:\n" + "\n".join(yt.sources) + "\n", encoding="utf-8")
+    if yt.sources_moved:
+        log("   The description is long: build/sources.txt holds the source links (paste it as a pinned comment).")
+    if not yt.credits_fit:
         warn("Not all photo credits fit in the YouTube description (5000 characters); see build/credits.json")
-        keep = []
-        for c in credits(required_only=True):
-            if len(desc + chapter_block) + sum(len(x) + 3 for x in keep) + len(c) + 30 > 4900:
-                break
-            keep.append(c)
-        block = "\nPhoto/video credits:\n" + "\n".join(f"- {c}" for c in keep)
-    desc += block + chapter_block
     write_credits(build / "credits.json")
     (build / "description.txt").write_text(desc + "\n", encoding="utf-8")
     thumb = make_thumbnail(project, clips, build)

@@ -124,4 +124,4 @@ SOURCES
 16. New Zealand Department of Conservation, 2018 stranding: https://doc.govt.nz/news/media-releases/2018/Pygmy-killer-whales-stranded-in-Northland
 17. NZ Herald / Northland Age and Northern Advocate, Nov 2018: https://www.nzherald.co.nz/northland-age/news/whale-strandings-in-kaitaia-stretch-doc-staff-limits/OWGDPCJLUV5LDMJTW6BE6J4UVY and https://nzherald.co.nz/northern-advocate/news/joy-tears-on-rarawa-beach-as-hundreds-fight-to-save-pygmy-whales/ZTREX4KHHDXAVWXI2XKAAFIKPI
 18. OBIS-SEAMAP species page (cites Donohue and Perryman 2002): https://seamap.env.duke.edu/species/180461/html
-19. Wikipedia, Pygmy killer whale (secondary source for items flagged below): https://en.wikipedia.org/wiki/Pygmy_killer_whale
+19. Wikipedia, Pygmy killer whale (secondary source): https://en.wikipedia.org/wiki/Pygmy_killer_whale
