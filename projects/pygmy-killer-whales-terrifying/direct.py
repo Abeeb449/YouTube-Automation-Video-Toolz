@@ -58,6 +58,9 @@ def fish(i, L=0.38, path=None, lo=True, **kw):
     return animal("mackerelLo" if lo else "mackerel", i, L, path, **kw)
 
 
+BONES = {"xray": {"at": 0, "d": 0.01}, "parts": {"skeleton": {"at": 0}}}     # the skin as glass, the bones inside
+
+
 def skull(i, pos, heading, L=0.42, **kw):
     return animal("feresaSkull", i, L, pos=pos, heading=heading, pose="still", **kw)
 
@@ -143,6 +146,7 @@ SAND = {"kind": "beach", "sky": "overcast", "sun": [0.4, 0.7, 0.6]}
 SAND_DUSK = {"kind": "beach", "sky": "dusk", "sun": [-0.78, 0.24, 0.3]}
 MARSH = {"kind": "surface", "sky": "overcast", "water": "murky", "swell": 0.04}
 OLD = {"grade": "archive"}
+NET = "#3e4f48"                   # fishing net, dark green
 # the marsh: reeds standing in the shallow water behind the whales, and a low mud bank with reeds where the angler stands
 MARSH_REEDS = [{"kind": "reeds", "id": "reeds", "n": 90, "x": [-16, 16], "z": [-16, -6.5], "height": 1.7},
                {"kind": "reeds", "id": "bank", "pos": [-3.6, 0, -1.0], "bank": [2.4, 1.8, 0.33], "n": 14, "x": [-2.4, 1.8], "z": [-1.7, -0.7],
@@ -173,12 +177,12 @@ SCAR = {"img": [0.565, 0.43]}
 # ====================================================================================== HOOK
 d.P(3, [
     # off Hawaii: the research boat idles while a few pygmy killer whales roll at the surface beside it
-    shot(SURF, [pk(f"w{i}", 2.2 + 0.12 * (i % 3), [(0, [-11 + 3.3 * i, -0.4 - 0.05 * (i % 2), -3.5 - 1.7 * (i % 3)]),
-                                                   (1, [-4.5 + 3.3 * i, -0.36, -2.8 - 1.7 * (i % 3)])], lo=True, amp=0.55) for i in range(5)],
-         cam((0, [-7, 1.05, 9.5], [0, 0.3, -2], {"fov": 36}), (1, [-2.5, 0.85, 7.8], [3, 0.25, -2.6], {"fov": 36})),
+    shot(SURF, [pk(f"w{i}", 2.2 + 0.12 * (i % 3), [(0, [-12 + 3.2 * i, -0.38 - 0.04 * (i % 2), -2.6 - 1.5 * (i % 3)]),
+                                                   (1, [-6 + 3.2 * i, -0.36, -2.2 - 1.5 * (i % 3)])], lo=True, amp=0.55) for i in range(5)],
+         cam((0, [-9, 1.0, 7], [-4, 0.2, -3], {"fov": 38}), (1, [-5.5, 0.9, 6], [-1, 0.2, -3.2], {"fov": 38})),
          [tag("boat", P_("boat"), "Research boat", "off Hawaii", "ne"),
           count("twenty", 20, suffix="+", kicker="years following them", label="by boat", x=0.8, y=0.62, size=150)],
-         props=[boat(pos=(6, 0, -9), heading=200, crew=2)]),
+         props=[boat(pos=(4, 0, -10), heading=200, crew=2)]),
     # 400 whales, each known by its fin
     shot(OPEN, pod(7, -4.5, length=2.4),
          cam((0, [0, -4, 12], [0, -4.4, 0], {"fov": 42}), (1, [2.5, -3.6, 10], [1, -4.4, 0], {"fov": 42})),
@@ -191,7 +195,7 @@ d.P(3, [
                  *[squid(f"s{i}", 0.45, [(0, [-0.5 + 0.9 * i, -6.3 + 0.35 * (i % 3), 1.2 + 0.4 * (i % 2)]), (1, [-1.2 + 0.9 * i, -6.1 + 0.35 * (i % 3), 1.5 + 0.4 * (i % 2)])])
                    for i in range(5)]],
          cam((0, [-1.5, -5.2, 5.4], [0, -5.8, 0], {"fov": 42}), (1, [1.0, -5.0, 4.8], [1.2, -5.7, 0], {"fov": 42})),
-         [{"type": "rows", "at": "never", "title": "In all that time", "side": "right", "y": 0.22, "w": 620,
+         [{"type": "rows", "at": "never", "title": "In all that time", "side": "left", "y": 0.22, "w": 620,
            "rows": [{"k": "Chasing prey", "v": "never documented", "at": "chasing"},
                     {"k": "Eating a meal", "v": "never documented", "at": "meal", "hot": True}]}], cut="In all"),
 ], chapter="Intro")
@@ -212,7 +216,7 @@ d.P(4, [
          props=[MAN(reachAt="outstretched")], cut="That animal", **OLD),
     # the young pilot whale, dead on the floor of the tank
     shot(TANK, [pilot("pw", 2.7, pos=[-0.6, -3.05, 0.4], heading=30, roll=-80, pose="limp")],
-         cam((0, [3.0, -2.55, 3.4], [-0.5, -2.95, 0.3], {"fov": 42}), (1, [2.0, -2.7, 2.6], [-0.6, -2.95, 0.3], {"fov": 42})),
+         cam((0, [2.6, 2.2, 3.4], [-0.5, -2.9, 0.3], {"fov": 40}), (1, [1.6, 1.7, 2.6], [-0.6, -2.9, 0.3], {"fov": 40})),
          [tag("dead", at("pw", "flank"), "Young pilot whale", "found dead", "ne", out="autopsy"),
           {"type": "ring", "at": "blow", "anchor": at("pw", "melon"), "r": 70},
           tag("blow+0.3", at("pw", "melon"), "A single hard blow to the head", "the autopsy", "nw")], cut="A young", **OLD),
@@ -226,18 +230,18 @@ d.P(4, [
 
 # ====================================================================================== 1. TWO SKULLS
 MUSEUM_PROPS = [{"kind": "plinth", "id": "p1", "pos": [-0.75, 0, 0], "width": 0.9}, {"kind": "plinth", "id": "p2", "pos": [0.75, 0, 0], "width": 0.9}]
-MUSEUM_CAST = [skull("s1", [-0.75, 1.12, 0], 70), skull("s2", [0.75, 1.12, 0], 110, L=0.40)]
+MUSEUM_CAST = [skull("s1", [-0.75, 1.12, 0], 200), skull("s2", [0.75, 1.12, 0], -20, L=0.40)]
 
 d.P(5, [
     shot(STUDIO, MUSEUM_CAST,
-         cam((0, [-2.6, 1.6, 3.4], [0, 1.1, 0], {"fov": 38}), (1, [-0.6, 1.55, 3.0], [0, 1.1, 0], {"fov": 38})),
+         cam((0, [-1.3, 1.42, 2.5], [0, 1.18, 0], {"fov": 36}), (1, [0.3, 1.36, 2.2], [0, 1.18, 0], {"fov": 36})),
          [chapter(1, "Two skulls and a lost animal"),
           tag("skulls", at("s2", "braincase"), "Two skulls", "all that science had", "ne")], props=MUSEUM_PROPS, **OLD),
     shot(STUDIO, MUSEUM_CAST,
-         cam((0, [-1.4, 1.35, 1.6], [-0.75, 1.15, 0], {"fov": 36}), (1, [-0.4, 1.3, 1.35], [-0.75, 1.15, 0], {"fov": 36})),
+         cam((0, [-1.25, 1.3, 1.05], [-0.75, 1.2, 0], {"fov": 34}), (1, [-0.5, 1.26, 0.95], [-0.75, 1.2, 0], {"fov": 34})),
          [stamp("British", "The British Museum", "London")], props=MUSEUM_PROPS, cut="Both", **OLD),
     shot(STUDIO, MUSEUM_CAST,
-         cam((0, [1.9, 1.25, 1.9], [0, 1.12, 0], {"fov": 40}), (1, [-1.6, 1.3, 2.1], [0, 1.12, 0], {"fov": 40})),
+         cam((0, [1.0, 1.3, 1.7], [0, 1.18, 0], {"fov": 38}), (1, [-1.0, 1.32, 1.8], [0, 1.18, 0], {"fov": 38})),
          [note("1827", at("s1", "beak"), "Described 1827", dy=-80),
           note("1874", at("s2", "beak"), "Described 1874", dy=-80)], props=MUSEUM_PROPS, cut="Scientists", **OLD),
     # the living animal: a shape nobody had seen
@@ -263,9 +267,9 @@ d.P(2, [
     shot(MAP(JAPAN_KII, pins=[pin(TAIJI, "Taiji")]), [],
          mcam((0, (136.0, 33.9), 150, 64, 0), (1, (135.95, 33.62), 80, 50, -8)),
          [tag("town", geo(TAIJI), "Taiji", "a town on the coast of Japan", "ne")], cut="near", **OLD),
-    shot(SURF, [], cam((0, [3, 2.6, 9], [-2, 1.8, -4], {"fov": 40}), (1, [0, 2.3, 7.5], [-3, 1.8, -4], {"fov": 40})),
-         [{"type": "rows", "at": "logged", "title": "The catch, as logged", "side": "right", "y": 0.22, "w": 620,
-           "rows": [{"k": "23 Aug 1952", "v": "1 dolphin, died at once"}, {"k": "Logged as", "v": "Risso's dolphin", "at": "Risso's", "hot": True}]}],
+    shot(SURF, [], cam((0, [6, 3.6, 13], [-1, 4.2, -4], {"fov": 40}), (1, [4, 3.3, 11.5], [-2, 4.0, -4], {"fov": 40})),
+         [{"type": "rows", "at": "logged", "title": "The catch, as logged", "side": "right", "y": 0.16, "w": 640,
+           "rows": [{"k": "Caught", "v": "1 dolphin, died at once"}, {"k": "Logged as", "v": "Risso's dolphin", "at": "Risso's", "hot": True}]}],
          props=[{"kind": "boat", "id": "whaler", "whaler": True, "length": 14, "color": "#3d3a36", "crew": 3, "pos": [-4, 0, -4], "heading": 15}],
          cut="The animal", **OLD),
 ])
@@ -273,11 +277,11 @@ d.P(2, [
 d.P(3, [
     # a scientist away for the day, collecting snails on the shore
     shot({"kind": "beach", "sky": "day", "sun": [0.5, 0.7, 0.4]}, [],
-         cam((0, [-4.5, 1.2, 6.5], [0, 0.6, 1], {"fov": 38}), (1, [-2.5, 1.0, 5.2], [0.3, 0.6, 1], {"fov": 38})),
+         cam((0, [-9.5, 1.9, 13], [0, 0.7, 0], {"fov": 36}), (1, [-7.5, 1.7, 11.5], [0.3, 0.7, 0], {"fov": 36})),
          [tag("Yamada", P_("yam", "head"), "Munesato Yamada", "scientist", "ne"),
           line("snails", "Away for the day, collecting snails", "snails")],
          props=[person("yam", (0.3, 0, 1.0), 200, "crouch", jacket="#d8d2c4")], **OLD),
-    shot(SAND_DUSK, [], cam((0, [-3, 1.4, 6], [0, 0.9, 0], {"fov": 40}), (1, [-1.5, 1.3, 5.3], [0, 1.0, -2], {"fov": 40})),
+    shot(SAND_DUSK, [], cam((0, [-6, 1.6, 11], [0, 1.0, -2], {"fov": 40}), (1, [-4.5, 1.5, 10], [0, 1.1, -4], {"fov": 40})),
          [line("evening", "News of the catch, that evening", "that evening")],
          props=[person("yam", (0, 0, 1.2), 180, "stand", jacket="#d8d2c4"),
                 {"kind": "boat", "id": "whaler", "whaler": True, "length": 14, "color": "#3d3a36", "crew": 0, "pos": [-14, 0, -40], "heading": 160}],
@@ -292,16 +296,16 @@ d.P(3, [
 ])
 
 d.P(3, [
-    shot(STUDIO, [pk("b", 2.35, model="pygmyKillerBones", pos=[0, 1.0, 0], heading=0, spin=7, pose="still")],
+    shot(STUDIO, [pk("b", 2.35, model="pygmyKillerBones", pos=[0, 1.0, 0], heading=0, spin=7, pose="still", **BONES)],
          cam((0, [0.5, 1.6, 4.4], [0, 1.0, 0], {"fov": 38}), (1, [-0.6, 1.4, 3.6], [0, 1.0, 0], {"fov": 38})),
          [tag("skeleton", at("b", "spine"), "The skeleton", "studied by Yamada", "ne")], **OLD),
     # the new skull against the museum's: the same kind of animal
-    shot(STUDIO, [skull("a", [-0.75, 1.12, 0], 75), skull("b", [0.75, 1.12, 0], 105, L=0.4)],
-         cam((0, [0, 1.5, 2.9], [0, 1.1, 0], {"fov": 38}), (1, [0.4, 1.35, 2.3], [0, 1.1, 0], {"fov": 38})),
+    shot(STUDIO, [skull("a", [-0.75, 1.12, 0], 200), skull("b", [0.75, 1.12, 0], -20, L=0.4)],
+         cam((0, [0, 1.42, 2.4], [0, 1.18, 0], {"fov": 36}), (1, [0.3, 1.34, 2.0], [0, 1.18, 0], {"fov": 36})),
          [tag("found", at("a", "braincase"), "Taiji, 1952", None, "nw"),
           tag("old", at("b", "braincase"), "British Museum", None, "ne"),
           line("same", "The same kind of animal", "same kind")], props=MUSEUM_PROPS, cut="He found", **OLD),
-    shot(STUDIO, [pk("b", 2.35, model="pygmyKillerBones", pos=[0, 1.0, 0], heading=90, spin=-6, pose="still")],
+    shot(STUDIO, [pk("b", 2.35, model="pygmyKillerBones", pos=[0, 1.0, 0], heading=200, spin=-6, pose="still", **BONES)],
          cam((0, [-2.4, 1.2, 3.0], [0, 1.0, 0], {"fov": 40}), (1, [-1.2, 1.35, 3.4], [0, 1.0, 0], {"fov": 40})),
          [title("complete", ["The first complete specimen", {"text": "and the first from Japan", "accent": True}], size=84, v="bottom")],
          cut="It was", **OLD),
@@ -311,7 +315,7 @@ d.P(2, [
     shot(STUDIO, [pk("f", 2.35, pos=[0, 0.3, 0], heading=0, roll=-6, pose="still")],
          cam((0, [-1.0, 1.5, 4.6], [0, 0.35, 0], {"fov": 38}), (1, [0.6, 1.2, 4.0], [0, 0.35, 0], {"fov": 38})),
          [tag("female", at("f", "dorsal"), "A full-grown female", None, "ne"),
-          tape("2.35", 0, 0, 2.35, 0, "about 2.35 m · nearly 8 ft")], **OLD),
+          tape("2.35", 0, 0, 2.35, 0, "about 2.35 m · nearly 8 ft", decimals=2)], **OLD),
     shot(OPEN, [pk("w", 2.4, [(0, [-12, -4.2, -1]), (1, [12, -3.8, 1])])],
          follow("w", [-2.0, 0.3, 6.5], [1.5, 0.1, 5.8]),
          [stamp("1954", "1954", "Yamada's account"),
@@ -320,8 +324,8 @@ d.P(2, [
 
 d.P(2, [
     shot(GLOBE(pins=[pin(HAWAII, "Hawaii")]), [],
-         mcam((0, (15, 8), 100, 90, 0), (1, (-150, 18), 100, 90, 0)),
-         [tag("Africa", geo(AFRICA, 2), "Africa", None, "ne"),
+         mcam((0, (15, 8), 125, 90, 0), (1, (-150, 18), 118, 90, 0)),
+         [tag("Africa", geo(AFRICA, 0), "Africa", None, "ne"),
           tag("Hawaii", geo(HAWAII), "Hawaii", None, "ne")]),
     shot(GLOBE(pins=[pin(TAIJI, "Japan"), pin(HAWAII, "Hawaii#2")]), [],
          mcam((0, (170, 28), 92, 90, 0), (1, (180, 26), 80, 90, 0)),
@@ -369,7 +373,7 @@ d.P(2, [
     shot(SURF, [pk("n", 2.4, pos=[0.5, -0.35, -1.2], heading=-20, pose="swim", amp=0.7, beat=1.4)],
          cam((0, [-4.5, 1.6, 5.5], [0.5, 0, -1.5], {"fov": 40}), (1, [-2.8, 1.3, 4.6], [0.5, 0, -1.5], {"fov": 40})),
          [tag("netted", at("n", "dorsal"), "Netted", "one adult", "ne")],
-         props=[boat(pos=(3.5, 0, -5), heading=160, length=9, crew=3), {"kind": "seine", "id": "net", "pos": [0.5, 0, -1.2], "radius": 2.4, "depth": 2.2}],
+         props=[boat(pos=(3.5, 0, -5), heading=160, length=9, crew=3), {"kind": "seine", "id": "net", "pos": [0.5, 0, -1.2], "radius": 6, "depth": 5, "scale": 0.4, "color": NET}],
          cut="The team", **OLD),
     # the others stay about thirty metres off, and do not come in
     shot(AIR, [pk("n", 2.4, pos=[0, -0.32, 0], heading=-20, pose="swim", amp=0.6), *ring_of(9, 3.5, cx=28, cz=-4, prefix="o")],
@@ -383,12 +387,12 @@ d.P(2, [
 d.P(3, [
     # snapping at its handlers
     shot(TANK, [gape("g", 2.4, [(0, [1.0, -0.4, -0.8]), (0.35, [2.3, -0.25, -2.6]), (0.6, [1.5, -0.4, -1.4]), (1, [2.5, -0.25, -2.7])])],
-         cam((0, [-1.6, 2.0, 3.6], [2.2, 0, -2.8], {"fov": 42}), (1, [-0.4, 1.6, 2.9], [2.4, 0, -3.0], {"fov": 42})),
+         cam((0, [-3.6, 1.8, -0.6], [2.0, -0.1, -2.3], {"fov": 42}), (1, [-2.8, 1.5, -1.0], [2.3, -0.1, -2.5], {"fov": 42})),
          [tag("snapped", at("g", "mouth"), "Snapped at its handlers", None, "sw")],
          props=[person("h1", (2.6, 0.45, -4.25), -90, "kneel", jacket="#e9ecee")], **OLD),
     # growling: air forced out through the blowhole
-    shot(TANK, [pk("b", 2.4, pos=[0, -0.18, 0], heading=10, pose="swim", amp=0.3, beat=0.6)],
-         cam((0, [0.6, 0.9, 2.6], [0.3, -0.1, 0], {"fov": 38}), (1, [0.1, 0.75, 2.1], [0.3, -0.1, 0], {"fov": 38})),
+    shot(TANK, [pk("b", 2.4, pos=[0, -0.9, 0], heading=10, pose="swim", amp=0.3, beat=0.6)],
+         cam((0, [1.2, -1.15, 2.2], [0.5, -0.75, 0], {"fov": 40}), (1, [0.8, -1.1, 1.8], [0.6, -0.7, 0], {"fov": 40})),
          [tag("blowhole", at("b", "blowhole"), "Growling", "air forced through the blowhole", "ne")],
          props=[{"kind": "bubbles", "id": "air", "on": {"actor": "b", "point": "blowhole"}, "at": "growled", "n": 30, "size": 0.05}],
          cut="growled", **OLD),
@@ -421,7 +425,7 @@ d.P(3, [
          cam((0, [0, 2.8, 6.0], [0, -1.2, 0], {"fov": 46}), (1, [2.0, 2.4, 5.4], [0, -1.2, 0], {"fov": 46})),
          [tag("chased", at("p2", "dorsal"), "The smaller one", "chased", "ne")], cut="It swam", **OLD),
     shot(TANK, [pilot("p2", 2.7, pos=[-0.6, -3.05, 0.4], heading=30, roll=-80, pose="limp")],
-         cam((0, [-2.6, -2.6, 3.2], [-0.4, -2.95, 0.3], {"fov": 42}), (1, [-1.6, -2.75, 2.5], [-0.5, -2.95, 0.3], {"fov": 42})),
+         cam((0, [-2.8, 2.0, 3.0], [-0.5, -2.9, 0.3], {"fov": 40}), (1, [-1.8, 1.6, 2.4], [-0.6, -2.9, 0.3], {"fov": 40})),
          [tag("dead", at("p2", "flank"), "Found dead", "one morning", "ne")], cut="One morning", **OLD),
 ])
 
@@ -429,7 +433,7 @@ d.P(3, [
     shot(TANK, [spotted("d1", 2.0, [(0, [-5, -1.4, 1.5]), (0.5, [-1, -1.0, 2.6]), (1, [5, -1.6, 1.0])]),
                 spotted("d2", 1.9, [(0, [-5.5, -2.0, 0.2]), (0.5, [-1.5, -1.8, 1.4]), (1, [4.5, -2.4, -0.2])]),
                 pk("k", 2.4, [(0, [-6.5, -1.5, -1.5]), (1, [2.5, -1.6, 0.8])])],
-         cam((0, [1, -1.2, 6.4], [0, -1.6, 0], {"fov": 46}), (1, [2.2, -1.1, 5.4], [1, -1.6, 0], {"fov": 46})),
+         cam((0, [1.5, -1.3, 3.5], [-0.5, -1.6, 0], {"fov": 60}), (1, [2.5, -1.2, 3.3], [1, -1.6, 0], {"fov": 60})),
          [tag("Spotted", at("d1", "dorsal"), "Spotted dolphins", None, "ne")], **OLD),
     shot(TANK, [pk("k", 2.4, [(0, [-3, -0.6, 0.5]), (1, [1.5, -0.5, -0.2])]),
                 *[fish(f"m{i}", 0.38, [(0, [0.3 * i - 0.6, 0.9 - 0.1 * i, -0.3 + 0.25 * i]), (1, [0.3 * i - 0.4, -1.6 - 0.2 * i, -0.1 + 0.25 * i])],
@@ -462,11 +466,11 @@ d.P(2, [
     shot(OPEN, [pk("w", 2.4, [(0, [-10, -4, 0]), (1, [10, -3.6, 0.5])])],
          follow("w", [1.5, 0.5, 5.0], [-1.5, 0.3, 4.6]),
          [chapter(3, "What it is built for"),
-          tag("dolphin", at("w", "dorsal"), "A small oceanic dolphin", None, "ne")]),
-    shot(OPEN, [fkw("f", 5.2, [(0, [-16, -6.5, -6]), (1, [10, -6.0, -6])]),
-                pilot("p", 4.4, [(0, [-14, -4.0, -2]), (1, [11, -3.6, -2])]),
-                pk("k", 2.4, [(0, [-12, -2.6, 2]), (1, [12, -2.3, 2])])],
-         cam((0, [-2, -3.6, 13], [0, -4.2, -2], {"fov": 46}), (1, [2, -3.4, 12], [2, -4.0, -2], {"fov": 46})),
+          tag("small", at("w", "dorsal"), "A small oceanic dolphin", None, "ne")]),
+    shot(OPEN, [fkw("f", 5.2, [(0, [-11, -7.0, -1]), (1, [7, -6.7, -1])]),
+                pilot("p", 4.4, [(0, [-12.5, -4.4, -1]), (1, [5.5, -4.2, -1])]),
+                pk("k", 2.4, [(0, [-13.5, -2.3, -1]), (1, [4.5, -2.1, -1])])],
+         cam((0, [-3, -4.4, 12], [-1.5, -4.6, -1], {"fov": 48}), (1, [0, -4.3, 11], [0.5, -4.5, -1], {"fov": 48})),
          [tag("relatives", at("k", "dorsal"), "Pygmy killer whale", None, "ne"),
           tag("false", at("f", "dorsal"), "False killer whale", "a relative", "ne"),
           tag("pilot", at("p", "dorsal"), "Pilot whale", "a relative", "ne")], cut="Among"),
@@ -475,16 +479,16 @@ d.P(2, [
 d.P(3, [
     shot(STUDIO, [pk("a", 2.6, pos=[0, 0.55, 0], heading=0, pose="swim", amp=0.3)],
          cam((0, [-0.6, 1.4, 5.2], [0, 0.55, 0], {"fov": 38}), (1, [0.6, 1.2, 4.6], [0, 0.55, 0], {"fov": 38})),
-         [tape("2.6", 0, 0, 2.6, 0, "up to 2.6 m · 8.5 ft"),
+         [tape("2.6", 0, 0, 2.6, 0, "up to 8.5 ft"),
           count("225", 225, suffix=" kg", kicker="up to about", label="496 pounds", x=0.8, y=0.2, size=130)]),
     shot(STUDIO, [pk("a", 2.5, pos=[-0.3, 0.6, -0.4], heading=0, pose="swim", amp=0.3), pk("c", 0.8, pos=[0.4, 0.3, 0.55], heading=0, pose="swim", amp=0.5)],
          cam((0, [0.6, 1.0, 3.6], [0.2, 0.4, 0], {"fov": 38}), (1, [0.9, 0.8, 3.0], [0.3, 0.35, 0.2], {"fov": 38})),
          [tag("newborn", at("c", "dorsal"), "A newborn", None, "ne"),
-          tape("80", 0.4, 0.55, 0.8, 0, "about 80 cm", off=0.35)], cut="A newborn"),
-    shot(STUDIO, [fkw("f", 5.2, pos=[-3.6, 0.95, -1.5], heading=0, pose="swim", amp=0.25),
-                  pilot("p", 4.4, pos=[1.8, 0.85, -1.2], heading=0, pose="swim", amp=0.25),
-                  pk("k", 2.5, pos=[0.2, 0.5, 1.6], heading=0, pose="swim", amp=0.3)],
-         cam((0, [0, 2.4, 9.5], [0, 0.6, 0], {"fov": 44}), (1, [0.6, 1.9, 8.2], [0.2, 0.6, 0.4], {"fov": 44})),
+          tape("80", 0.4, 0.55, 0.8, 0, "a newborn", off=0.35, value=80, unit=" cm", decimals=0)], cut="A newborn"),
+    shot(STUDIO, [fkw("f", 5.2, pos=[0, 3.0, 0], heading=0, pose="swim", amp=0.25),
+                  pilot("p", 4.4, pos=[-0.4, 1.75, 0], heading=0, pose="swim", amp=0.25),
+                  pk("k", 2.5, pos=[-1.3, 0.6, 0], heading=0, pose="swim", amp=0.3)],
+         cam((0, [0.5, 1.9, 9.5], [0, 1.8, 0], {"fov": 44}), (1, [-0.5, 1.7, 8.6], [-0.3, 1.7, 0], {"fov": 44})),
          [tag("smallest", at("k", "dorsal"), "The smallest 'whale'", "of all the cetaceans called whales", "ne")], cut="It is"),
 ])
 
@@ -494,8 +498,8 @@ d.P(2, [
          [tag("body", at("w", "flank"), "Dark gray to black", None, "se", out="lips"),
           tag("lips", at("w", "lips"), "White lips", None, "sw"),
           tag("fin", at("w", "dorsal"), "A tall dorsal fin", None, "ne")]),
-    shot(STUDIO, [skull("sk", [0, 1.12, 0], 90, L=0.42)],
-         cam((0, [0.55, 1.3, 0.7], [0, 1.1, 0], {"fov": 36}), (1, [0.35, 1.22, 0.55], [0, 1.1, 0], {"fov": 36})),
+    shot(STUDIO, [skull("sk", [0, 1.12, 0], 0, L=0.42)],
+         cam((0, [0.0, 1.26, 0.8], [0.06, 1.14, 0], {"fov": 34}), (1, [0.16, 1.22, 0.62], [0.1, 1.13, 0], {"fov": 34})),
          [tag("fifty", at("sk", "teeth"), "About 50 teeth", "cone-shaped", "ne"),
           note("three", at("sk", "upperTeeth"), "each under 3 cm", dy=-70)],
          props=[{"kind": "plinth", "id": "p", "pos": [0, 0, 0], "width": 0.9}], cut="Close to"),
@@ -519,8 +523,8 @@ d.P(3, [
                    for i in range(4)]],
          cam((0, [0, -5.2, 9], [1, -6, 0], {"fov": 42}), (1, [1.5, -5.0, 8], [2, -6, 0], {"fov": 42})),
          [line("sound", "It finds food with sound", "sound")],
-         props=[{"kind": "clicks", "id": "k", "on": {"actor": "w", "point": "melon"}, "dir": [1, 0, 0], "spread": 50, "at": "finds",
-                 "period": 0.32, "range": 10, "speed": 14}]),
+         props=[{"kind": "clicks", "id": "k", "on": {"actor": "w", "point": "melon"}, "dir": [1, 0, 0], "spread": 40, "at": "finds",
+                 "period": 0.32, "range": 6, "speed": 9, "strength": 0.9}]),
     shot(GLOBE(pins=[pin(INDIAN_N, "northern")]), [],
          mcam((0, (95, 5), 100, 90, 0), (1, (72, 10), 86, 90, 0)),
          [tag("Ocean", geo(INDIAN_N), "Northern Indian Ocean", "wild pods recorded", "ne")], cut="In the northern"),
@@ -528,14 +532,14 @@ d.P(3, [
          cam((0, [-3, -4.4, 11], [1, -6, -3], {"fov": 44}), (1, [0, -4.6, 10], [2, -6, -3], {"fov": 44})),
          [tag("microphones", P_("hy", "h3"), "Underwater microphones", None, "ne")],
          props=[{"kind": "hydrophones", "id": "hy", "depth": 12, "n": 5, "pos": [3, 0, -6]},
-                {"kind": "clicks", "id": "k", "on": {"actor": "w0", "point": "melon"}, "dir": [1, 0, 0], "spread": 60, "at": 0.3,
-                 "period": 0.35, "range": 11, "speed": 14}], cut="with a set"),
+                {"kind": "clicks", "id": "k", "on": {"actor": "w0", "point": "melon"}, "dir": [1, 0, 0], "spread": 40, "at": 0.3,
+                 "period": 0.35, "range": 6, "speed": 9, "strength": 0.9}], cut="with a set"),
     shot(NIGHT, [pk("w", 2.4, [(0, [-6, -6, 1]), (1, [2, -5.8, 0.5])])],
          cam((0, [4, -5.2, 7], [-1, -6, 0], {"fov": 42}), (1, [5, -5.0, 6], [1, -6, 0], {"fov": 42})),
          [dim(0.2, 0.3),
           title("197", [{"text": "197 to 223 dB", "accent": True}], kicker="how loud the clicks were, underwater", size=150)],
-         props=[{"kind": "clicks", "id": "k", "on": {"actor": "w", "point": "melon"}, "dir": [1, 0, 0], "spread": 50, "at": 0.2,
-                 "period": 0.3, "range": 10, "speed": 14}], cut="The clicks"),
+         props=[{"kind": "clicks", "id": "k", "on": {"actor": "w", "point": "melon"}, "dir": [1, 0, 0], "spread": 40, "at": 0.2,
+                 "period": 0.3, "range": 6, "speed": 9, "strength": 0.9}], cut="The clicks"),
 ])
 
 d.P(3, [
@@ -550,21 +554,21 @@ d.P(3, [
          [dim(0.0, 0.3),
           gfx("wave", "click", x=0.5, y=0.42, w=900, label="25 µs", sub="one click: about 25 millionths of a second", measureAt="25")],
          props=[{"kind": "clicks", "id": "k", "on": {"actor": "w", "point": "melon"}, "dir": [1, 0, 0], "spread": 40, "at": 0.1,
-                 "period": 0.4, "range": 8, "speed": 12}], cut="Each click"),
+                 "period": 0.4, "range": 6, "speed": 9, "strength": 0.9}], cut="Each click"),
     shot(NIGHT, [pk("w", 2.4, [(0, [-9, -6, 0]), (1, [-1, -5.8, 0.4])]),
                  *[squid(f"s{i}", 0.45, [(0, [4 + 1.2 * i, -6.4 + 0.5 * (i % 2), -1.5 + i]), (1, [3.4 + 1.2 * i, -6.2 + 0.5 * (i % 2), -1.2 + i])]) for i in range(3)],
                  *[fish(f"f{i}", 0.38, [(0, [5 + 0.8 * i, -5.2 - 0.3 * (i % 2), 1.5 - 0.7 * i]), (1, [7 + 0.8 * i, -5.1 - 0.3 * (i % 2), 1.0 - 0.7 * i])]) for i in range(4)]],
-         cam((0, [-1, -5.0, 9], [2, -5.8, 0], {"fov": 44}), (1, [1, -5.0, 8], [3, -5.8, 0], {"fov": 44})),
+         cam((0, [1.5, -5.3, 5.5], [3, -5.8, 0], {"fov": 44}), (1, [2.5, -5.3, 5.0], [3.8, -5.8, 0], {"fov": 44})),
          [line("finding", "Suited to finding and sorting prey", "finding and sorting")],
-         props=[{"kind": "clicks", "id": "k", "on": {"actor": "w", "point": "melon"}, "dir": [1, 0, 0], "spread": 55, "at": 0.2,
-                 "period": 0.3, "range": 12, "speed": 14}], cut="The researchers"),
+         props=[{"kind": "clicks", "id": "k", "on": {"actor": "w", "point": "melon"}, "dir": [1, 0, 0], "spread": 40, "at": 0.2,
+                 "period": 0.3, "range": 6, "speed": 9, "strength": 0.9}], cut="The researchers"),
 ])
 
 d.P(3, [
     shot(NIGHT, [pk("w", 2.4, [(0, [-10, -5.5, -3]), (1, [9, -5.2, -2])]),
                  *[squid(f"s{i}", 0.45, [(0, [-2 + 1.3 * i, -6.6 + 0.6 * (i % 3), 1.5 + 0.6 * (i % 2)]), (1, [-2.8 + 1.3 * i, -6.4 + 0.6 * (i % 3), 1.8 + 0.6 * (i % 2)])]) for i in range(6)],
                  *[fish(f"f{i}", 0.38, [(0, [3 + 0.7 * i, -4.6 - 0.4 * (i % 3), 2.5]), (1, [5.5 + 0.7 * i, -4.5 - 0.4 * (i % 3), 2.2])]) for i in range(6)]],
-         cam((0, [0, -5.2, 10], [0, -5.6, 0], {"fov": 44}), (1, [1.5, -5.0, 9], [1, -5.6, 0], {"fov": 44})),
+         cam((0, [0.5, -5.4, 6.0], [0.5, -5.8, 0], {"fov": 44}), (1, [1.8, -5.3, 5.4], [1.5, -5.8, 0], {"fov": 44})),
          [tag("squid", at("s2", "mantle"), "Squid", None, "sw", out="night"),
           tag("fish", at("f3", "back"), "Fish", None, "ne", out="night"),
           line("night", "Feeding mainly at night", "at night")]),
@@ -575,9 +579,9 @@ d.P(3, [
     shot(BLUE, [*[spotted(f"d{i}", 1.9, [(0, [-3 + 1.5 * i, -3 - 0.6 * (i % 3), -1 + 0.8 * (i % 2)]), (1, [-1.5 + 1.5 * i, -3.2 - 0.6 * (i % 3), -0.4 + 0.8 * (i % 2)])], lo=True)
                 for i in range(5)],
                 pk("u", 2.4, [(0, [-14, -6, -10]), (1, [4, -5.6, -11])], shadow=0.85)],
-         cam((0, [0, -2.6, 11], [0, -3.4, -1], {"fov": 50}), (1, [1.5, -2.8, 10], [0.5, -3.6, -1], {"fov": 50})),
+         cam((0, [0, -2.8, 15], [0, -3.4, -1], {"fov": 50}), (1, [1.5, -3.0, 14], [0.5, -3.6, -1], {"fov": 50})),
          [line("thin", "The details are thin", "thin")],
-         props=[{"kind": "seine", "id": "s", "pos": [0.5, 0, -1], "radius": 9, "depth": 8}], cut="The details"),
+         props=[{"kind": "seine", "id": "s", "pos": [0.5, 0, -1], "radius": 9, "depth": 8, "color": NET}], cut="The details"),
 ])
 
 d.P(3, [
@@ -586,8 +590,8 @@ d.P(3, [
          cam((0, [0, -9, 4], [0, -1, -1.5], {"fov": 46}), (1, [1.5, -8.6, 3.6], [1.5, -1, -1], {"fov": 46})),
          [line("sharks", "Large sharks hunt them too", "Large sharks")]),
     shot(BLUE, [animal("pygmyKillerBitten", "c", 1.3, [(0, [-4, -2.2, 0]), (1, [3, -2.0, 0.3])]),
-                pk("m", 2.4, [(0, [-5, -2.8, -1.4]), (1, [2.5, -2.6, -1.1])])],
-         follow("c", [0.8, 0.3, 2.6], [-0.5, 0.25, 2.4], fov=38),
+                pk("m", 2.4, [(0, [-5.2, -2.95, -0.1]), (1, [2.3, -2.75, 0.2])])],
+         follow("c", [0.6, -0.1, 3.4], [-0.6, -0.1, 3.1], fov=40),
          [tag("bite", at("c", "bite"), "Shark bite wounds", "a calf off Hawaii", "ne")], cut="A calf"),
     shot(MAP(HAWAII_MAIN, pins=[pin(HAWAII_ISLAND, 0.4), pin(OAHU, 0.7), pin(MAUI, 1.0)]), [],
          mcam((0, (-157.5, 20.6), 170, 66, 0), (1, (-157.2, 20.4), 130, 56, -6)),
@@ -621,7 +625,7 @@ d.P(3, [
          [stamp("resident", "A resident population", "the first evidence anywhere in the world")]),
     shot(SURF, [pk("w", 2.4, [(0, [-6, -0.4, -3]), (1, [3, -0.36, -2.6])], amp=0.5), pk("w2", 2.3, [(0, [-9, -0.42, -6]), (1, [0, -0.4, -5.5])], lo=True)],
          cam((0, [-5, 1.2, 6], [0, 0.3, -3], {"fov": 38}), (1, [-2, 1.0, 5], [1.5, 0.3, -3], {"fov": 38})),
-         [count("thirty", 30, suffix="+", kicker="seen again and again for", label="years", x=0.78, y=0.24, size=170)], cut="Some whales"),
+         [count("thirty", 30, suffix="+", kicker="seen again and again for", label="years", x=0.78, y=0.6, size=170)], cut="Some whales"),
     shot(SURF, [pk("w", 2.4, [(0, [-3, -0.4, -2]), (1, [1.5, -0.37, -1.8])], amp=0.5)],
          cam((0, [-1, 0.7, 2.6], [0, 0.35, -2], {"fov": 36}), (1, [0.3, 0.6, 2.3], [0.8, 0.35, -2], {"fov": 36})),
          [dim("63", 0.36),
@@ -635,8 +639,8 @@ d.P(3, [
          props=[boat(pos=(-6, 0, 2), heading=10, length=8, crew=2)]),
     shot(SURF, [pk("w", 2.3, [(0, [-2, -0.4, -9]), (1, [3, -0.38, -8.5])], lo=True)],
          cam((0, [-8, 2.2, 8], [0, 0.6, -6], {"fov": 40}), (1, [-6, 2.0, 7], [1, 0.6, -6], {"fov": 40})),
-         [title("two", [{"text": "2 or 3", "accent": True}], kicker="encounters a year", size=220)],
-         props=[boat(pos=(-1, 0, -1), heading=60, length=8, crew=2)], cut="The team"),
+         [dim("two", 0.25), title("two", [{"text": "2 or 3", "accent": True}], kicker="encounters a year", size=220, v="bottom")],
+         props=[boat(pos=(5, 0, -3), heading=60, length=8, crew=2)], cut="The team"),
     shot(OPEN, pod(12, -4.0, length=2.3, prefix="g"),
          cam((0, [0, -3.6, 14], [0, -4, 0], {"fov": 46}), (1, [2, -3.4, 12], [1, -4, 0], {"fov": 46})),
          [count("twelve", 12, kicker="a typical group", label="animals", x=0.8, y=0.22, size=170)], cut="A typical"),
@@ -666,7 +670,7 @@ d.P(3, [
          props=[boat(pos=(-6, 0, 2), heading=10, length=8, crew=2)]),
     shot(SURF, [pk(f"w{i}", 2.3, [(0, [-2 + 3 * i, -0.38, -5 - 1.5 * i]), {"at": "dived", "p": [0 + 3 * i, -0.45, -6 - 1.5 * i]}, (1, [1 + 3 * i, -2.8, -7.5 - 1.5 * i])],
                    lo=True) for i in range(3)],
-         cam((0, [-5, 1.3, 6], [1, 0.2, -5], {"fov": 40}), (1, [-3, 1.1, 5], [2, 0, -6], {"fov": 40})),
+         cam((0, [-3.5, 0.9, 1.5], [1, 0.1, -5.5], {"fov": 40}), (1, [-2.5, 0.8, 0.8], [2, 0, -6.5], {"fov": 40})),
          [tag("turned", at("w0", "dorsal"), "Turning slowly", None, "ne", out="dived"), line("dived", "Turning slowly, or diving", "diving")], cut="They turned"),
     # riding the bow wave: the boat rides on an unseen guide that moves it through the water
     shot(BLUE, [pk("guide", 1.0, [(0, [-12, 0, 0]), (1, [12, 0, 0])], at=999, bob=0),
@@ -731,8 +735,8 @@ d.P(3, [
 ])
 
 d.P(4, [
-    shot(SURF, [scarred(f"s{i}", 2.3, [(0, [-6 + 3 * i, -0.4, -3 - 1.4 * (i % 2)]), (1, [-1 + 3 * i, -0.38, -2.6 - 1.4 * (i % 2)])], amp=0.5) for i in range(3)],
-         cam((0, [-5, 1.0, 5], [0, 0.3, -3], {"fov": 38}), (1, [-3, 0.9, 4.4], [1, 0.3, -3], {"fov": 38})),
+    shot(SURF, [scarred(f"s{i}", 2.3, [(0, [-5 + 3 * i, -0.4, -3 - 1.4 * (i % 2)]), (1, [-2.6 + 3 * i, -0.38, -2.8 - 1.4 * (i % 2)])], amp=0.5) for i in range(3)],
+         cam((0, [-4, 1.0, 5], [0, 0.3, -3], {"fov": 42}), (1, [-3, 0.9, 4.4], [0.6, 0.3, -3], {"fov": 42})),
          [stamp("June", "June 2026", "a thesis"),
           count("547", 547, kicker="dorsal fins checked", x=0.28, y=0.58, size=140),
           count("124", 124, kicker="mouths checked", x=0.72, y=0.58, size=140)]),
@@ -775,11 +779,11 @@ d.P(3, [
          cam((0, [0, -1.8, 8], [0, -3, 0], {"fov": 50}), (1, [1, -2.0, 6.5], [0, -3, 0.6], {"fov": 50})),
          [stamp("May", "May 1967", "off Costa Rica"),
           tag("young", at("c", "dorsal"), "A very young male", None, "ne")],
-         props=[{"kind": "seine", "id": "s", "pos": [0, 0, 0], "radius": 7, "depth": 7, "purse": True}], cut="In May"),
+         props=[{"kind": "seine", "id": "s", "pos": [0, 0, 0], "radius": 7, "depth": 7, "purse": True, "color": NET}], cut="In May"),
     shot(BLUE, [pk("m", 2.4, [(0, [8, -4, -4]), (1, [22, -4.4, -8])]), pk("c", 1.25, [(0, [0, -3, 1]), (1, [-0.6, -3.1, 1.6])], amp=0.8)],
          cam((0, [2, -2.8, 10], [6, -3.6, -3], {"fov": 50}), (1, [3, -3, 9], [10, -3.8, -4], {"fov": 50})),
          [tag("escaped", at("m", "dorsal"), "Its mother?", "probably escaped", "ne")],
-         props=[{"kind": "seine", "id": "s", "pos": [0, 0, 0], "radius": 7, "depth": 7, "purse": True}], cut="The scientists"),
+         props=[{"kind": "seine", "id": "s", "pos": [0, 0, 0], "radius": 7, "depth": 7, "purse": True, "color": NET}], cut="The scientists"),
 ])
 
 d.P(3, [
@@ -805,7 +809,7 @@ d.P(3, [
           tag("alive", at("w", "dorsal"), "Alive", None, "ne")]),
     shot(MARSH, [pk("a", 2.3, pos=[0, -0.28, -3], heading=20, pose="swim", amp=0.25, beat=0.4),
                  pk("b", 2.1, pos=[2.4, -0.28, -4.2], heading=-10, pose="swim", amp=0.25, beat=0.4)],
-         cam((0, [-6.5, 1.6, 4.5], [0.5, 0.2, -3.4], {"fov": 42}), (1, [-5.0, 1.4, 3.8], [0.8, 0.2, -3.6], {"fov": 42})),
+         cam((0, [-6.5, 1.7, 4.5], [0.4, 0.1, -3.4], {"fov": 44}), (1, [-6.0, 1.6, 4.0], [1.6, 0.1, -3.6], {"fov": 44})),
          [stamp("September", "Early September 2015", "a marsh near Waveland, Mississippi"),
           tag("angler", P_("angler", "head"), "An angler", None, "ne")],
          props=[*MARSH_REEDS, person("angler", (-3.4, 0.08, -1.2), -30, "stand", jacket="#6b7a52")], cut="In early"),
@@ -819,8 +823,8 @@ d.P(3, [
 d.P(4, [
     shot({**TANK, "pool": [10, 6, 2.2]}, [pk("a", 2.3, loop(0, 0, 2.6, 1.2, -0.7, n=9, turns=0.4)), pk("b", 2.1, loop(0, 0, 2.6, 1.2, -0.9, n=9, turns=0.4, phase=3.1))],
          cam((0, [5.5, 2.4, 4.5], [0, -0.5, 0], {"fov": 44}), (1, [4.5, 2.0, 4.0], [0, -0.5, 0], {"fov": 44})),
-         [count("ten", 10, kicker="cared for", label="months", x=0.8, y=0.22, size=170)],
-         props=[person("r1", (3.0, 0.45, -3.4), 200, "kneel", jacket="#2e6db4"), person("r2", (-2.6, 0.45, -3.5), 160, "stand", jacket="#2e6db4")]),
+         [count("ten", 10, kicker="cared for", label="months", x=0.2, y=0.6, size=170)],
+         props=[person("r1", (1.2, 0.45, -3.25), -90, "kneel", jacket="#2e6db4"), person("r2", (-1.6, 0.45, -3.3), -90, "stand", jacket="#2e6db4")]),
     shot(SURF, [], cam((0, [-30, 6, 34], [10, 3, -10], {"fov": 40}), (1, [-24, 5, 30], [12, 3, -10], {"fov": 40})),
          [stamp("11", "11 July 2016", "more than 60 miles offshore"),
           tag("cutter", P_("cg"), "Coast Guard cutter", None, "ne")],
@@ -865,7 +869,7 @@ d.P(5, [
                 for i in range(3)],
          cam((0, [6, 1.4, 6], [-1, 0, -4], {"fov": 42}), (1, [4.5, 1.2, 5], [-1, 0, -3.5], {"fov": 42})),
          [tag("returned", at("r1", "dorsal"), "Back to the beach", None, "ne")],
-         props=[{"kind": "crowd", "id": "c", "n": 18, "x": [-9, 9], "z": [0.5, 5], "face": [0, -4]}], cut="Several"),
+         props=[{"kind": "crowd", "id": "c", "n": 14, "x": [-12, -5], "z": [-1.5, 1.5], "face": [0, -4]}], cut="Several"),
 ])
 
 d.P(1, [
@@ -873,8 +877,8 @@ d.P(1, [
          cam((0, [4, 1.2, 4.5], [-0.5, 0.2, -2.6], {"fov": 40}), (1, [3, 1.0, 4], [-0.5, 0.2, -3], {"fov": 40})),
          [stamp("2014", "A 2014 study", "New Caledonia")],
          props=[person("p1", (-1.4, 0, -1.4), 160, "crouch", jacket="#c9433a"), person("p2", (0.6, 0, -1.3), 200, "crouch", jacket="#2e6db4")]),
-    shot(SAND_DUSK, [pk("s", 2.3, pos=[0, 0.16, 0.6], heading=95, roll=-14, pose="limp"), pk("h", 2.2, pos=[-1.2, -0.05, -1.4], heading=100, pose="swim", amp=0.25, beat=0.4)],
-         cam((0, [3.2, 1.0, 4.4], [-0.4, 0.2, -0.2], {"fov": 40}), (1, [2.2, 0.9, 3.8], [-0.4, 0.2, -0.2], {"fov": 40})),
+    shot(SAND_DUSK, [pk("s", 2.3, pos=[0.4, 0.16, 0.6], heading=95, roll=-14, pose="limp"), pk("h", 2.2, pos=[-2.6, -0.1, -1.6], heading=60, pose="swim", amp=0.25, beat=0.4)],
+         cam((0, [3.0, 1.1, 5.0], [-0.9, 0.1, -0.4], {"fov": 42}), (1, [2.2, 1.0, 4.4], [-0.9, 0.1, -0.4], {"fov": 42})),
          [tag("sick", at("s", "flank"), "A sick companion", None, "ne"),
           tag("stay", at("h", "dorsal"), "It stays", None, "nw")], cut="and may stay"),
 ])
@@ -889,7 +893,7 @@ d.P(3, [
          [{"type": "rows", "at": "match", "title": "Genetic samples", "side": "right", "y": 0.22, "w": 640,
            "rows": [{"k": "2009 group", "v": "no match to the residents"}, {"k": "2019 group", "v": "no match to the residents", "hot": True}]},
           line("elsewhere", "From somewhere else?", "somewhere else")],
-         props=[{"kind": "dna", "id": "dna", "pos": [-1.5, 0, 0], "n": 24, "spin": 0.4}], cut="Genetic"),
+         props=[{"kind": "dna", "id": "dna", "pos": [-2.6, 0, 0], "n": 16, "spin": 0.4}], cut="Genetic"),
     shot(GLOBE(), [], mcam((0, (-160, 15), 100, 90, 0), (1, (-110, 10), 96, 90, 0)),
          [dim(0.1, 0.3), title("many", ["How many kinds", {"text": "of pygmy killer whale?", "accent": True}], size=120)], cut="Genetic#2"),
 ])
@@ -902,7 +906,7 @@ d.P(3, [
          props=[{"kind": "dna", "id": "dna", "n": 26, "spin": 0.5}]),
     shot(STUDIO, [], cam((0, [2.5, 0.6, 6.5], [0, 0, 0], {"fov": 42}), (1, [1.5, 0.4, 5.5], [0, 0, 0], {"fov": 42})),
          [count("89", 89, kicker="the same stretch of DNA, read in", label="samples from around the world", x=0.75, y=0.3, size=180)],
-         props=[{"kind": "dna", "id": "dna", "n": 26, "spin": 0.5, "pos": [-1.2, 0, 0]}], cut="They read"),
+         props=[{"kind": "dna", "id": "dna", "n": 16, "spin": 0.5, "pos": [-2.4, 0, 0]}], cut="They read"),
     shot(MAP(SULU_BOX, pins=[pin(SULU, "Sulu")]), [],
          mcam((0, (121.0, 8.0), 170, 66, 0), (1, (120.6, 8.3), 120, 54, 6)),
          [tag("Sulu", geo(SULU), "Sulu Sea", "three samples", "ne"),
@@ -970,10 +974,10 @@ d.P(3, [
          props=[boat(pos=(-2, 0, -2), heading=30, length=8, crew=2)]),
     shot(NIGHT, [pk("w", 2.4, [(0, [-9, -5.5, -1]), (1, [6, -5.3, 0])]),
                  *[squid(f"s{i}", 0.45, [(0, [-1 + 1.3 * i, -6.2 + 0.5 * (i % 3), 1.5]), (1, [-1.6 + 1.3 * i, -6.0 + 0.5 * (i % 3), 1.8])]) for i in range(5)]],
-         cam((0, [0, -5, 9], [0, -5.6, 0], {"fov": 44}), (1, [1, -5, 8.5], [1, -5.6, 0], {"fov": 44})),
+         cam((0, [0, -5.3, 6], [0, -5.7, 0], {"fov": 44}), (1, [1, -5.3, 5.5], [1, -5.7, 0], {"fov": 44})),
          [line("night", "Squid and fish, at night", "at night")], cut="feed"),
     shot(SURF, [pk(f"w{i}", 2.3, [(0, [-4 + 3 * i, -0.38, -6 - 1.2 * (i % 2)]), (1, [2 + 3 * i, -0.38, -6.4 - 1.2 * (i % 2)])], lo=True) for i in range(3)],
-         cam((0, [-6, 1.5, 6], [0, 0.4, -6], {"fov": 40}), (1, [-4, 1.4, 5.5], [1.5, 0.4, -6], {"fov": 40})),
+         cam((0, [-11, 2.6, 9], [0, 0.5, -6], {"fov": 40}), (1, [-9.5, 2.4, 8.2], [1.5, 0.5, -6], {"fov": 40})),
          [dim("attack", 0.32),
           icons([{"icon": "noattack", "label": "No attack on a person", "at": "attack", "hot": True}], y=0.58)],
          props=[boat(pos=(-3, 0, -1), heading=40, length=8, crew=2)], cut="The Hawaii"),
@@ -1006,7 +1010,7 @@ d.P(2, [
            "label": "about 45 m"}],
          props=[boat(pos=(-8, 0, 0), heading=0, length=8, crew=2)]),
     shot(SURF, [pk(f"w{i}", 2.3, [(0, [8 + 2.6 * i, -0.38, -9 + 1.4 * (i % 2)]), (1, [-6 + 2.6 * i, -0.38, -6 + 1.4 * (i % 2)])], lo=True) for i in range(3)],
-         cam((0, [-6, 2.2, 6], [2, 0.6, -5], {"fov": 42}), (1, [-5, 2.0, 5], [0, 0.6, -5], {"fov": 42})),
+         cam((0, [-12, 3.0, 10], [1, 0.5, -5], {"fov": 40}), (1, [-11, 2.8, 9], [-1, 0.5, -5], {"fov": 40})),
          [tag("neutral", P_("boat"), "Engine in neutral", None, "ne")],
          props=[boat(pos=(-2, 0, -2), heading=70, length=8, crew=2)], cut="If they"),
 ])
@@ -1022,7 +1026,36 @@ d.P(3, [
          [title("subscribe", ["Subscribe"], kicker="Beast Atlas", size=170)], cut="If you want", exit="fade"),
 ])
 
+# ------------------------------------------------------------------------------------------ thumbnail
+# Real photos of pygmy killer whales, cut out and turned black and white (thumbnail/), on black, with two to four huge
+# words: the look of the owner's reference thumbnails. Each layout in white + red and in the channel's colours.
+# `use` names the one that is drawn; `python -m ytauto thumbnail <project> --all` draws them all.
+_T = "thumbnail/"
+_LAYOUTS = {
+    "pygmy-killer": {"headline": "PYGMY|KILLER", "accent": "KILLER", "text": {"at": "left", "width": 0.42, "y": 0.5},
+                     "images": [{"file": _T + "three-whales.png", "x": 0.72, "y": 0.52, "w": 0.58}],
+                     "spot": {"x": 0.72, "y": 0.5, "r": 0.45, "strength": 0.07}},
+    "terrifying": {"headline": "TERRIFYING?", "accent": "TERRIFYING", "text": {"at": "top", "width": 0.9},
+                   "images": [{"file": _T + "three-whales.png", "x": 0.5, "y": 0.64, "w": 0.8}],
+                   "spot": {"x": 0.5, "y": 0.68, "r": 0.5, "strength": 0.06}},
+    "small-but-fierce": {"headline": "SMALL|BUT|FIERCE?", "accent": "FIERCE", "text": {"at": "left", "width": 0.4, "y": 0.5},
+                         "images": [{"file": _T + "one-whale.png", "x": 0.7, "y": 0.55, "w": 0.62}],
+                         "spot": {"x": 0.72, "y": 0.55, "r": 0.42, "strength": 0.07}},
+}
+THUMBNAIL = {
+    "text": "PYGMY KILLER",
+    "use": "pygmy-killer-red",
+    "designs": {f"{name}-{scheme}": {"look": "noir", "scheme": scheme, **layout} for name, layout in _LAYOUTS.items() for scheme in ("red", "brand")},
+    "credits": [
+        "Three pygmy killer whales off Guam: Adam U, NOAA/NMFS Pacific Islands Fisheries Science Center (public domain), cut out and "
+        "shown in black and white — https://commons.wikimedia.org/wiki/File:Pygmy_killer_whales_(Feresa_attenuata)_off_of_Guam_(anim252384854)_(cropped).jpg",
+        "Pygmy killer whale: Stéphane Lesbats (Ifremer), CC BY 4.0, cut out and shown in black and white — "
+        "https://commons.wikimedia.org/wiki/File:Orques_pygm%C3%A9es_(Feresa_attenuata)_(Ifremer_00574-68627_-_46057).jpg",
+    ],
+}
+
 d.write(
+    thumbnail=THUMBNAIL,
     description=(
         "A pygmy killer whale is a small, dark dolphin with white lips that most people have never heard of, and its name "
         "comes with a fierce reputation. Much of that reputation goes back to one animal in a tank in Hawaii in 1963. "

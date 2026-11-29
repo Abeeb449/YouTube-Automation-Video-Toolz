@@ -758,14 +758,16 @@ const Icons: React.FC<{g: Gfx; c: Ctx}> = ({g, c}) => {
   const items: {icon: string; label: string; at?: number; u?: number; hot?: boolean}[] = g.items ?? [];
   const size = (g.size ?? 120) * s;
   const gap = (g.gap ?? 70) * s;
-  const W = items.length * size + (items.length - 1) * gap;
+  // each column is as wide as its icon or its label, whichever is wider (labels never run into each other)
+  const cols = items.map((it) => Math.max(size, String(it.label ?? '').length * 21 * s * 0.78 + 8 * s));
+  const W = cols.reduce((a, b) => a + b, 0) + (items.length - 1) * gap;
   const x0 = (g.x ?? 0.5) * c.W - W / 2, y0 = (g.y ?? 0.36) * c.H;
   return (
     <div style={{position: 'absolute', left: x0, top: y0, display: 'flex', gap, opacity: 1 - outp, fontFamily: BODY, color: PAPER, textShadow: shadow}}>
       {items.map((it, i) => {
         const p = ramp(c.t, typeof it.at === 'number' || typeof it.u === 'number' ? c.time(it) : t0 + 0.2 + i * 0.45, 0.5, 'expo');
         const col_ = it.hot ? YELLOW : PAPER;
-        return <div key={i} style={{width: size, textAlign: 'center', opacity: p, transform: `translateY(${(1 - p) * 30 * s}px)`}}>
+        return <div key={i} style={{width: cols[i], textAlign: 'center', opacity: p, transform: `translateY(${(1 - p) * 30 * s}px)`}}>
           <svg width={size} height={size} viewBox="0 0 1 1" style={{overflow: 'visible', filter: 'drop-shadow(0 2px 8px rgba(0,0,0,0.6))'}}>
             <circle cx={0.5} cy={0.5} r={0.5} fill="rgba(5,10,16,0.55)" stroke={col_} strokeWidth={0.025} />
             <g transform="translate(0.18 0.18) scale(0.64)"><path d={ICON[it.icon] ?? ''} fill="none" stroke={col_} strokeWidth={0.07} strokeLinecap="round" strokeLinejoin="round" /></g>

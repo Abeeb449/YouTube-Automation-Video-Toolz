@@ -547,9 +547,10 @@ const clicks = (s: PropSpec, env: Env, dur: number): Prop => {
   for (let i = 0; i < n; i++) {
     const mat = new THREE.ShaderMaterial({
       transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, fog: false,
-      uniforms: {uA: {value: 0}, uColor: {value: new THREE.Color(s.color ?? '#9fe8ff')}},
-      vertexShader: `varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`,
-      fragmentShader: `uniform float uA; uniform vec3 uColor; varying vec3 vN; varying vec3 vV; void main(){ float rim = pow(1.0 - abs(dot(vN, vV)), 3.0); gl_FragColor = vec4(uColor, uA * (0.04 + 0.96 * rim));
+      uniforms: {uA: {value: 0}, uColor: {value: new THREE.Color(s.color ?? '#9fe8ff')}, uCos: {value: Math.cos(spread / 2)}, uBeam: {value: s.dir ? 1 : 0}},
+      vertexShader: `varying vec3 vN; varying vec3 vV; varying float vY; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); vY = normalize(position).y; gl_Position = projectionMatrix * mv; }`,
+      // a wavefront, not a lens: bright where it is seen edge-on, fading out toward the open rim of a forward beam
+      fragmentShader: `uniform float uA; uniform vec3 uColor; uniform float uCos; uniform float uBeam; varying vec3 vN; varying vec3 vV; varying float vY; void main(){ float rim = pow(1.0 - abs(dot(vN, vV)), 4.0); float edge = mix(1.0, smoothstep(uCos, mix(uCos, 1.0, 0.55), vY), uBeam); gl_FragColor = vec4(uColor, uA * (0.02 + 0.98 * rim) * edge);
 #include <colorspace_fragment>
  }`,
     });
