@@ -137,8 +137,8 @@ def shot(env, cast, camera, gfx=None, cut=None, props=None, **kw) -> dict:
 
 def animal(model: str, ident: str, length: float, path=None, **kw) -> dict:
     a = {"id": ident, "model": model, "length": length, **kw}
-    if path:
-        a["path"] = [{"u": u, "p": p} for u, p in path]
+    if path:   # (u, point) pairs, or {"at": "word", "p": point} for a turn that comes on a word of the narration
+        a["path"] = [k if isinstance(k, dict) else {"u": k[0], "p": k[1]} for k in path]
     return a
 
 

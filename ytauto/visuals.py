@@ -273,6 +273,8 @@ class ClipRenderer:
                 path = self.p.resolve(spec[k])
                 if not path.exists():
                     raise YtautoError(f"Visual file not found: {path}")
+                from .stock import register_file
+                register_file(path)      # credited in the description when its licence record is beside it
                 spec[k] = str(path)
         return spec
 
@@ -575,6 +577,11 @@ class ClipRenderer:
                         out["credit"] = cr
                 else:
                     src = self.p.resolve(v)
+                    if src.exists():     # a photo kept in the project, with its licence record beside it
+                        from .stock import register_file
+                        cr = register_file(src)
+                        if cr and not obj.get("credit"):
+                            out["credit"] = cr
                 if not src.exists():
                     raise YtautoError(f"photo file not found: {src}")
                 out[k] = self._publish(src, rdir)

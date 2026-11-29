@@ -1,6 +1,6 @@
 /**
  * Things other than animals in a live 3D shot, built from simple shapes: a cage-diving boat, a rocky island, a shark
- * net, a bed of shark-skin scales, a row of orca teeth, a burst of spray. Each has an id, so labels can be pinned
+ * net, a bed of shark-skin scales, a row of orca teeth, a burst of spray, people, nets and hooks, marsh reeds. Each has an id, so labels can be pinned
  * to it, and moves by a formula of time.
  */
 import * as THREE from 'three';
@@ -9,7 +9,7 @@ import type {Env} from './world';
 
 export type PropSpec = {
   kind: 'boat' | 'island' | 'net' | 'denticles' | 'teeth' | 'spray' | 'longline' | 'person' | 'crowd' | 'hook' | 'seine'
-    | 'hydrophones' | 'clicks' | 'tag' | 'bubbles' | 'plinth' | 'dna';
+    | 'hydrophones' | 'clicks' | 'tag' | 'bubbles' | 'plinth' | 'dna' | 'reeds';
   id: string;
   pos?: V3;
   heading?: number;
@@ -425,7 +425,10 @@ const figure = (pose: string, jacket: string, skin = '#c9a58a', dur = 10, s: Pro
     const out = ramp(t, t0, 0.8, 'inOut') * (1 - ramp(t, t1, 0.35, 'out'));
     right.rotation.z = 0.08 + 1.45 * out;               // the arm swings forward and up to the horizontal
     body.rotation.z = -0.25 * out;
-    g.position.x = (s.pos?.[0] ?? 0) - 0.35 * ramp(t, t1, 0.35, 'out') * Math.cos((s.heading ?? 0) * DEG);
+    // stepping back: away from the way the figure faces (its local +x)
+    const back = 0.35 * ramp(t, t1, 0.35, 'out');
+    g.position.x = (s.pos?.[0] ?? 0) - back * Math.cos((s.heading ?? 0) * DEG);
+    g.position.z = (s.pos?.[2] ?? 0) + back * Math.sin((s.heading ?? 0) * DEG);
   };
   return {g, update, hand: (): V3 => [0.7, body.position.y + 0.22, 0.2]};
 };
@@ -695,12 +698,69 @@ const dna = (s: PropSpec, _env: Env, dur: number): Prop => {
   }};
 };
 
+/** Marsh grass: clumps of tall thin blades standing in shallow water, swaying a little, and with `bank: [rx, rz, h]` a
+ *  low mud bank at the prop's origin to stand on. Clumps are scattered over `x: [from, to]`, `z: [from, to]`. */
+const reeds = (s: PropSpec): Prop => {
+  const g = new THREE.Group();
+  const [x0, x1] = (s.x as [number, number]) ?? [-12, 12];
+  const [z0, z1] = (s.z as [number, number]) ?? [-12, -2];
+  const n = s.n ?? 60;
+  const H = s.height ?? 1.5;
+  const per = 11;
+  const blade = new THREE.ConeGeometry(0.022, 1, 3, 1, true);
+  blade.translate(0, 0.5, 0);
+  const uTime = {value: 0};
+  const mat = new THREE.MeshStandardMaterial({roughness: 0.9, side: THREE.DoubleSide});
+  mat.onBeforeCompile = (sh) => {        // the tips sway in the wind, the base stays put
+    sh.uniforms.uTime = uTime;
+    sh.vertexShader = 'uniform float uTime;\n' + sh.vertexShader.replace('#include <begin_vertex>',
+      `#include <begin_vertex>
+       vec4 wp = instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);
+       float sway = sin(uTime * 1.3 + wp.x * 0.7 + wp.z * 0.5) * 0.06 + sin(uTime * 2.3 + wp.x * 1.9) * 0.025;
+       transformed.x += sway * position.y * position.y;`);
+  };
+  const mesh = new THREE.InstancedMesh(blade, mat, n * per);
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), sc = new THREE.Vector3(), pp = new THREE.Vector3();
+  const colA = new THREE.Color(s.color ?? '#9a9356'), colB = new THREE.Color('#5d6834'), cc = new THREE.Color();
+  let k = 0;
+  for (let i = 0; i < n; i++) {
+    const cx = x0 + (x1 - x0) * rnd(i * 2 + 1), cz = z0 + (z1 - z0) * rnd(i * 2 + 2);
+    for (let j = 0; j < per; j++) {
+      const a = rnd(i * 31 + j * 7 + 3) * Math.PI * 2, r = 0.22 * rnd(i * 17 + j * 5 + 9);
+      pp.set(cx + Math.cos(a) * r, s.y ?? -0.15, cz + Math.sin(a) * r);
+      e.set((rnd(i * 7 + j * 11 + 1) - 0.5) * 0.4, a, (rnd(i * 5 + j * 13 + 2) - 0.5) * 0.4);
+      q.setFromEuler(e);
+      sc.set(1 + rnd(i * 3 + j * 19) * 0.8, H * (0.5 + 0.65 * rnd(i * 13 + j * 3 + 5)), 1);
+      m.compose(pp, q, sc);
+      mesh.setMatrixAt(k, m);
+      cc.lerpColors(colA, colB, rnd(i * 3 + j * 23 + 4));
+      mesh.setColorAt(k, cc);
+      k++;
+    }
+  }
+  g.add(mesh);
+  if (s.bank) {
+    const [rx, rz, bh] = s.bank as [number, number, number];
+    const geo = new THREE.SphereGeometry(1, 48, 12, 0, Math.PI * 2, 0, Math.PI / 2);
+    const bp = geo.attributes.position;
+    for (let i = 0; i < bp.count; i++) {
+      const x = bp.getX(i), z = bp.getZ(i);
+      const wob = 1 + 0.12 * Math.sin(Math.atan2(z, x) * 3 + 1.1) + 0.07 * Math.sin(Math.atan2(z, x) * 7);
+      bp.setXYZ(i, x * rx * wob, Math.pow(Math.max(0, bp.getY(i)), 0.45) * bh - 0.25, z * rz * wob);
+    }
+    geo.computeVertexNormals();
+    g.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({color: new THREE.Color(s.mud ?? '#4f4130'), roughness: 1})));
+  }
+  return {group: g, points: {top: [0, (s.bank as number[] | undefined)?.[2] ?? 0, 0]}, update: (t) => { uTime.value = t; }};
+};
+
 export const buildProp = (s: PropSpec, env: Env, dur: number): Prop => {
   const p = s.kind === 'boat' ? boat(s) : s.kind === 'island' ? island(s, env) : s.kind === 'net' ? net(s, env) : s.kind === 'denticles' ? denticles(s)
     : s.kind === 'teeth' ? teeth(s, env, dur) : s.kind === 'longline' ? longline(s) : s.kind === 'person' ? person(s, env, dur)
     : s.kind === 'crowd' ? crowd(s, env, dur) : s.kind === 'hook' ? hook(s, env) : s.kind === 'seine' ? seine(s, env)
     : s.kind === 'hydrophones' ? hydrophones(s) : s.kind === 'clicks' ? clicks(s, env, dur) : s.kind === 'tag' ? tag(s, env, dur)
-    : s.kind === 'bubbles' ? bubbles(s, env, dur) : s.kind === 'plinth' ? plinth(s) : s.kind === 'dna' ? dna(s, env, dur) : spray(s, env, dur);
+    : s.kind === 'bubbles' ? bubbles(s, env, dur) : s.kind === 'plinth' ? plinth(s) : s.kind === 'dna' ? dna(s, env, dur)
+    : s.kind === 'reeds' ? reeds(s) : spray(s, env, dur);
   if (s.pos) p.group.position.set(s.pos[0], s.pos[1], s.pos[2]);
   if (s.heading) p.group.rotation.y = s.heading * DEG;
   if (s.tilt) p.group.rotation.x = s.tilt * DEG;

@@ -303,6 +303,7 @@ scenes:
 | 3D animals | automatic inside `OceanScene` | Blender-rendered sprite loops for leopard seal / sea lion / pup (`ytauto sprites`) |
 | Motion graphics | `{remotion: Anatomy}` · `PhotoStory` · `ClipCard` · `DateStamp` | 3D close-ups with callouts, animated photos (parallax, 3D tilt, pen circles), highlighted source clippings, typed date cards |
 | Free photos / clips | `stock:leopard seal` (no key) | Openverse, Wikimedia Commons, NASA; credits added to the description |
+| One chosen free photo | `stock:File:Name of the file.jpg` · `assets/photo.jpg` + `assets/photo.credit.json` | A Wikimedia Commons file picked by eye (licence checked, credited), or a photo kept in the project with its licence record beside it (title, author, license, url, provider), credited the same way |
 
 **Remotion templates** live in `remotion/src/`. Each one adapts to the scene length and the project's colours:
 
@@ -365,15 +366,23 @@ visual:
     gfx:    [{type: tag, at: "enemies", anchor: {actor: shark, point: dorsal}, text: "Great white"}]
 ```
 
-- **Places:** `sea` (open water; `depth`, `water: blue|teal|green`, `floor`, `kelp`), `surface`, `beach` (`sky: dawn|overcast|dusk|day`),
+- **Places:** `sea` (open water; `depth`, `water: blue|teal|green|night|murky`, `floor`, `kelp`), `surface`, `beach` (`sky: dawn|overcast|dusk|day`),
   `aerial` (a drone's view down into the water), `studio` (a dark space for looking at or inside one animal),
+  `pool` (a tiled tank, `pool: [length, width, depth]`, seen from above or below the water),
   `map` (a stretch of real coastline as a table-top model with pins, routes, zones and streams of dots) and `globe`.
+  `grade: archive` turns any shot into old film (warm monochrome, grain, flicker) for events of long ago.
+- **Footage in the same film:** `photo: {photo: "stock:File:….jpg" or "assets/x.jpg", focus: [x, y], zoom: [from, to]}`
+  makes the shot a real photo instead of a place: the camera pushes in toward `focus` and drifts, the credit sits in the
+  corner, and the same graphics land on the narrator's words, pinned to the picture with `{img: [x, y]}` (shares of the
+  photo's width and height). Give it the 3D shot as `fallback_visual`, so a photo that cannot be used leaves no hole.
 - **Animals** are 3D files in `remotion/public/models/`, exported from the hand-built Blender models with their painted
   skin (`python -m ytauto models3d`). They bend their own bodies to swim, lean into turns, and can be made glass to show
   an organ (`xray`, `parts`). A shot loads only the animals it names, so nothing from another video can appear in it.
-- **Things:** `props: [{kind: boat | island | net | longline | denticles | teeth | spray, id: …}]`.
+- **Things:** `props: [{kind: boat | island | net | longline | denticles | teeth | spray | person | crowd | hook | seine |
+  hydrophones | clicks | tag | bubbles | plinth | dna | reeds, id: …}]`. A thing can ride on an animal
+  (`on: {actor, point}`: a tag on a fin, clicks from a head) and come and go on words (`showAt`, `hideAt`).
 - **Graphics** (`gfx`): `tag`, `stamp`, `line`, `measure`, `title`, `chapter`, `ring`, `count`, `note`, `rows`, `bars`, `dots`,
-  `timeline`, `gauge`, `timer`, `versus`, `hud`. An anchor is an animal's named point, a thing, a place on the map
+  `timeline`, `gauge`, `timer`, `versus`, `hud`, `quote`, `sequence`, `depth`, `wave`, `catalog`, `range`, `icons`. An anchor is an animal's named point, a thing, a place on the map
   (`geo: [lon, lat]`) or a spot on the screen.
 - **Words never touch or get cut:** a `tag` fades as its point nears the edge of the picture and keeps its words inside
   it; a `stamp` leaves just before a `line` that would run into it; on a `timeline` a span's words sit on its bar when

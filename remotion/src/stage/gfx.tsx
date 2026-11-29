@@ -17,6 +17,8 @@ export const HEAD = 'Anton, "Arial Narrow", Impact, sans-serif';
 export const BODY = 'Montserrat, Inter, "DejaVu Sans", Arial, sans-serif';
 
 export type Anchor = {actor?: string; point?: string | [number, number, number]; world?: [number, number, number]; screen?: [number, number];
+  /** a spot on the photo of a photo shot, in shares of its width and height */
+  img?: [number, number];
   /** a place on a map or globe shot: [longitude, latitude] (and a height above it) */
   geo?: [number, number]; h?: number;
   /** a thing in the shot (boat, island …) by id, optionally one of its named points */

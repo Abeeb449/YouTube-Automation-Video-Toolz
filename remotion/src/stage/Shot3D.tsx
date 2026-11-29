@@ -10,6 +10,10 @@
  *
  * Distances are metres; y is up and the sea surface is y = 0. Moments are `at` (seconds, or a word of the narration)
  * or `u` (a share of the shot, 0..1). ytauto fills in `models` (the 3D files of the animals named in `cast`).
+ *
+ * The same shot can be a real photo instead of a 3D place: `photo: {photo: "stock:File:… .jpg", focus: [x, y]}`.
+ * The camera moves over it (a slow push toward `focus` with a drift), and the graphics are the same ones, pinned to
+ * the picture with `{img: [x, y]}` (shares of the photo's width and height). Its credit is shown in the corner.
  */
 import React, {useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {AbsoluteFill, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
@@ -50,6 +54,21 @@ export type Shot3DProps = BaseProps & {
   bars?: boolean;
   /** the look of the picture: archive (old film: warm monochrome, grain, a faint flicker) for events of long ago */
   grade?: 'archive';
+  /** a real photo in place of the 3D place (footage the script asked for); the camera moves over it */
+  photo?: PhotoShotSpec;
+};
+
+export type PhotoShotSpec = {
+  photo: string;
+  credit?: string;
+  /** the point the camera pushes toward, in shares of the photo's width and height */
+  focus?: [number, number];
+  /** how far in the camera is at the start and at the end (1 = the whole frame filled) */
+  zoom?: [number, number];
+  /** which way it drifts sideways (1 right, -1 left, 0 none) */
+  pan?: number;
+  /** black and white, blooming into colour at `colorAt` */
+  mono?: boolean; colorAt?: number | string;
 };
 
 const FONTS: [string, string, string, string][] = [
@@ -60,7 +79,98 @@ const FONTS: [string, string, string, string][] = [
 
 type World = {env: Env; actors: Record<string, Actor>; things: Record<string, Prop>; specs: Record<string, PropSpec>; camera: THREE.PerspectiveCamera; renderer: THREE.WebGLRenderer};
 
-export const Shot3D: React.FC<Shot3DProps> = (props) => {
+export const Shot3D: React.FC<Shot3DProps> = (props) => (props.photo ? <PhotoShot {...props} /> : <Stage3D {...props} />);
+
+const loadFonts = () => Promise.all(FONTS.map(([fam, wt, st, file]) => new FontFace(fam, `url(${staticFile(file)})`, {weight: wt, style: st}).load()
+  .then((f) => (document as any).fonts.add(f)).catch(() => undefined)));
+
+/** What every shot ends with: the lens, the graphics, letterbox bars and the way in and out. */
+const Finish: React.FC<{props: Shot3DProps; ctx: Ctx | null; t: number; dur: number; s: number; under?: boolean}> = ({props, ctx, t, dur, s, under}) => {
+  const enter = props.enter ?? 'cut';
+  const exit = props.exit ?? 'cut';
+  let black = 0;
+  if (enter !== 'cut') black = Math.max(black, 1 - ramp(t, 0, enter === 'dip' ? 0.5 : 0.7, 'soft'));
+  if (exit !== 'cut') black = Math.max(black, ramp(t, dur - (exit === 'dip' ? 0.45 : 0.7), exit === 'dip' ? 0.45 : 0.7, 'soft'));
+  return (<>
+    {/* the lens: darker corners, and under water a little veil of depth */}
+    <AbsoluteFill style={{pointerEvents: 'none', background: `radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 52%, rgba(0,4,10,${under ? 0.5 : 0.4}) 100%)`}} />
+    {ctx && props.gfx?.length ? <GfxLayer items={props.gfx} c={ctx} /> : null}
+    {props.bars ? (<>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 62 * s, background: '#000'}} />
+      <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 62 * s, background: '#000'}} />
+    </>) : null}
+    {black > 0 ? <AbsoluteFill style={{background: enter === 'dip' || exit === 'dip' ? `rgba(2,10,18,${ease('soft', clamp(black))})` : `rgba(0,0,0,${clamp(black)})`}} /> : null}
+  </>);
+};
+
+const Grain: React.FC<{frame: number; width: number; height: number}> = ({frame, width, height}) => (<>
+  {/* film grain that changes every frame, and the darker, softer corners of an old lens */}
+  <svg width={width} height={height} style={{position: 'absolute', left: 0, top: 0, mixBlendMode: 'overlay', opacity: 0.32}}>
+    <filter id={`grain${frame % 24}`}><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves={2} seed={frame % 97} stitchTiles="stitch" /><feColorMatrix type="saturate" values="0" /></filter>
+    <rect width="100%" height="100%" filter={`url(#grain${frame % 24})`} />
+  </svg>
+  <AbsoluteFill style={{pointerEvents: 'none', background: 'radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 45%, rgba(20,12,4,0.55) 100%)'}} />
+</>);
+
+/** A real photo with a camera that moves over it, carrying the same graphics as the 3D shots. */
+const PhotoShot: React.FC<Shot3DProps> = (props) => {
+  const frame = useCurrentFrame();
+  const {width, height, fps, durationInFrames} = useVideoConfig();
+  const dur = durationInFrames / fps;
+  const t = frame / fps;
+  const s = width / 1920;
+  const ph = props.photo!;
+  const url = ph.photo.startsWith('http') ? ph.photo : staticFile(ph.photo);
+  const [size, setSize] = useState<[number, number] | null>(null);
+  const [handle] = useState(() => delayRender('photo shot', {timeoutInMilliseconds: 60000}));
+  useEffect(() => {
+    const img = new Image();
+    img.onload = () => { loadFonts().then(() => { setSize([img.naturalWidth, img.naturalHeight]); continueRender(handle); }); };
+    img.onerror = () => { throw new Error(`photo shot: cannot load ${ph.photo}`); };
+    img.src = url;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  // the photo fills the frame (cover); the camera pushes in about the focus point and drifts, never showing an edge
+  const [iw, ih] = size ?? [width, height];
+  const cover = Math.max(width / iw, height / ih);
+  const dw = iw * cover, dh = ih * cover;
+  const ox = (width - dw) / 2, oy = (height - dh) / 2;
+  const k = ease('inOut', clamp(t / Math.max(0.1, dur)));
+  const [z0, z1] = ph.zoom ?? [1.06, 1.24];
+  const z = z0 + (z1 - z0) * k;
+  const [fx, fy] = ph.focus ?? [0.5, 0.5];
+  const fX = ox + fx * dw, fY = oy + fy * dh;
+  const sh = props.shake ?? 1;
+  let tx = (width / 2 - fX) * (z - 1) + (width / 2 - fX) * 0.35 * k + (ph.pan ?? 1) * (k - 0.5) * 0.045 * width + noise1(t * 0.35, 1) * 2.2 * s * sh;
+  let ty = (height / 2 - fY) * (z - 1) + (height / 2 - fY) * 0.35 * k + noise1(t * 0.42, 2) * 1.8 * s * sh;
+  const X = (px: number) => width / 2 + (ox + px * dw - width / 2) * z + tx;
+  const Y = (py: number) => height / 2 + (oy + py * dh - height / 2) * z + ty;
+  tx -= Math.max(0, X(0)) + Math.min(0, X(1) - width);
+  ty -= Math.max(0, Y(0)) + Math.min(0, Y(1) - height);
+  const ctx: Ctx | null = size ? {t, dur, s, W: width, H: height, time: (g) => keyTime(g, dur, 0),
+    at: (a) => {
+      if (!a) return {x: width / 2, y: height / 2, ok: true};
+      if (a.img) return {x: X(a.img[0]), y: Y(a.img[1]), ok: true};
+      if (a.screen) return {x: a.screen[0] * width, y: a.screen[1] * height, ok: true};
+      return {x: 0, y: 0, ok: false};
+    }} : null;
+  const archive = props.grade === 'archive';
+  const flicker = archive ? 1 + 0.035 * noise1(t * 9, 11) : 1;
+  const bloom = ph.mono ? (ph.colorAt !== undefined ? ramp(t, keyTime({at: ph.colorAt as number}, dur, 0), 1.2, 'soft') : 0) : 1;
+  const filter = archive ? `sepia(0.62) saturate(0.7) contrast(1.12) brightness(${(0.94 * flicker).toFixed(3)})`
+    : bloom < 1 ? `grayscale(${(1 - bloom).toFixed(3)}) contrast(${(1.12 - 0.1 * bloom).toFixed(3)})` : undefined;
+  const credit = ph.credit ? [{type: 'credit', at: 0.4, text: ph.credit} as Gfx] : [];
+  return (
+    <AbsoluteFill style={{background: '#02060a', overflow: 'hidden'}}>
+      {size ? <img src={url} style={{position: 'absolute', left: X(0), top: Y(0), width: dw * z, height: dh * z, filter}} /> : null}
+      {archive ? <Grain frame={frame} width={width} height={height} /> : null}
+      {ctx && credit.length ? <GfxLayer items={credit} c={ctx} /> : null}
+      <Finish props={props} ctx={ctx} t={t} dur={dur} s={s} />
+    </AbsoluteFill>
+  );
+};
+
+const Stage3D: React.FC<Shot3DProps> = (props) => {
   const frame = useCurrentFrame();
   const {width, height, fps, durationInFrames} = useVideoConfig();
   const dur = durationInFrames / fps;
@@ -73,7 +183,7 @@ export const Shot3D: React.FC<Shot3DProps> = (props) => {
   useEffect(() => {
     let dead = false;
     (async () => {
-      const fonts = Promise.all(FONTS.map(([fam, wt, st, file]) => new FontFace(fam, `url(${staticFile(file)})`, {weight: wt, style: st}).load().then((f) => (document as any).fonts.add(f)).catch(() => undefined)));
+      const fonts = loadFonts();
       const renderer = new THREE.WebGLRenderer({canvas: canvas.current!, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance'});
       renderer.setPixelRatio(1);
       renderer.setSize(width, height, false);
@@ -188,11 +298,6 @@ export const Shot3D: React.FC<Shot3DProps> = (props) => {
     if (!released.current) { released.current = true; continueRender(handle); }
   }, [world, ctx, handle]);
 
-  const enter = props.enter ?? 'cut';
-  const exit = props.exit ?? 'cut';
-  let black = 0;
-  if (enter !== 'cut') black = Math.max(black, 1 - ramp(t, 0, enter === 'dip' ? 0.5 : 0.7, 'soft'));
-  if (exit !== 'cut') black = Math.max(black, ramp(t, dur - (exit === 'dip' ? 0.45 : 0.7), exit === 'dip' ? 0.45 : 0.7, 'soft'));
   const s = width / 1920;
   const under = world?.env.underwater;
   const archive = props.grade === 'archive';
@@ -201,22 +306,8 @@ export const Shot3D: React.FC<Shot3DProps> = (props) => {
     <AbsoluteFill style={{background: '#02060a'}}>
       <canvas ref={canvas} width={width} height={height} style={{position: 'absolute', width: '100%', height: '100%',
         filter: archive ? `sepia(0.62) saturate(0.7) contrast(1.12) brightness(${(0.94 * flicker).toFixed(3)})` : undefined}} />
-      {archive ? (<>
-        {/* film grain that changes every frame, and the darker, softer corners of an old lens */}
-        <svg width={width} height={height} style={{position: 'absolute', left: 0, top: 0, mixBlendMode: 'overlay', opacity: 0.32}}>
-          <filter id={`grain${frame % 24}`}><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves={2} seed={frame % 97} stitchTiles="stitch" /><feColorMatrix type="saturate" values="0" /></filter>
-          <rect width="100%" height="100%" filter={`url(#grain${frame % 24})`} />
-        </svg>
-        <AbsoluteFill style={{pointerEvents: 'none', background: 'radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 45%, rgba(20,12,4,0.55) 100%)'}} />
-      </>) : null}
-      {/* the lens: darker corners, and under water a little veil of depth */}
-      <AbsoluteFill style={{pointerEvents: 'none', background: `radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 52%, rgba(0,4,10,${under ? 0.5 : 0.4}) 100%)`}} />
-      {ctx && props.gfx?.length ? <GfxLayer items={props.gfx} c={ctx} /> : null}
-      {props.bars ? (<>
-        <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 62 * s, background: '#000'}} />
-        <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 62 * s, background: '#000'}} />
-      </>) : null}
-      {black > 0 ? <AbsoluteFill style={{background: enter === 'dip' || exit === 'dip' ? `rgba(2,10,18,${ease('soft', clamp(black))})` : `rgba(0,0,0,${clamp(black)})`}} /> : null}
+      {archive ? <Grain frame={frame} width={width} height={height} /> : null}
+      <Finish props={props} ctx={ctx} t={t} dur={dur} s={s} under={under} />
     </AbsoluteFill>
   );
 };

@@ -263,6 +263,28 @@ def credit_for(path: Path) -> str | None:
     return " · ".join(x for x in (r["author"], r["license"] if r["provider"] not in ("unsplash", "pexels", "pixabay") else "", where) if x)
 
 
+def register_file(path: Path) -> str | None:
+    """A photo or clip kept in the project (say assets/whale.jpg) with its licence record beside it
+    (assets/whale.credit.json: title, author, license, url, provider): its credit goes into the description like
+    a downloaded one's, and the short on-screen credit is returned. No record beside it: nothing to credit."""
+    side = path.with_name(path.stem + ".credit.json")
+    if not side.exists():
+        return None
+    r = json.loads(side.read_text(encoding="utf-8"))
+    code = r.get("code") or license_code(r.get("license", ""))
+    if not _license_ok(code):
+        raise YtautoError(f"{path.name}: its licence ({r.get('license') or 'unknown'}) is not free for commercial use")
+    cid = r.get("id") or f"local-{stable_hash(path.name)}"
+    _credit(cid, r.get("provider", "local"), r.get("title", ""), r.get("author", ""), code, r.get("license", ""),
+            r.get("url", ""), r.get("license_url", "") or _cc_url(code))
+    with _lock:
+        _path_ids[str(path)] = cid
+        _used.add(cid)
+    if getattr(_tl, "ids", None) is not None:
+        _tl.ids.append(cid)
+    return credit_for(path)
+
+
 # ------------------------------------------------------------------------------------------------ providers
 def _inat_get(url: str) -> dict:
     import time
@@ -434,8 +456,42 @@ def _commons(query: str, kind: str, width: int) -> list[tuple[str, str]]:
     return out
 
 
+def _commons_file(title: str, kind: str, width: int) -> tuple[str, str]:
+    """One named Wikimedia Commons file ("File:Name.jpg"), pinned after the b-roll was looked at by eye: its licence
+    is checked like any search result and its credit recorded; there is nothing to choose, so no picture check."""
+    meta_keys = "LicenseShortName|LicenseUrl|Artist|ObjectName"
+    q = urllib.parse.urlencode({
+        "action": "query", "format": "json", "titles": title, "prop": "imageinfo|videoinfo",
+        "iiprop": "url|extmetadata|size", "viprop": "url|derivatives|extmetadata|size",
+        "iiextmetadatafilter": meta_keys, "viextmetadatafilter": meta_keys})
+    data = _retry_json(f"https://commons.wikimedia.org/w/api.php?{q}")
+    pages = list(((data.get("query") or {}).get("pages") or {}).values())
+    if not pages or "missing" in pages[0]:
+        raise YtautoError(f"Commons has no file called {title!r}")
+    pg = pages[0]
+    info = (pg.get("videoinfo") or pg.get("imageinfo") or [{}])[0]
+    meta = info.get("extmetadata") or {}
+    lic = (meta.get("LicenseShortName") or {}).get("value", "")
+    code = license_code(lic)
+    if not _license_ok(code):
+        raise YtautoError(f"{title}: its licence ({lic or 'unknown'}) is not free for commercial use")
+    if kind == "video":
+        ders = [d for d in info.get("derivatives", []) if "webm" in d.get("type", "") or "mp4" in d.get("type", "")]
+        ders.sort(key=lambda d: abs(int(d.get("height") or 0) - 1080))
+        url = ders[0]["src"] if ders else info.get("url")
+    else:
+        url = _wm_thumb(info.get("url") or "", info.get("width") or width) or info.get("url")
+    cid = f"commons-{pg['pageid']}"
+    page = "https://commons.wikimedia.org/wiki/" + urllib.parse.quote(pg["title"].replace(" ", "_"))
+    _credit(cid, "commons", pg["title"].removeprefix("File:").rsplit(".", 1)[0],
+            (meta.get("Artist") or {}).get("value", "unknown"), code, lic, page,
+            (meta.get("LicenseUrl") or {}).get("value", "") or _cc_url(code))
+    return cid, url
+
+
 def _wm_thumb(original: str, width: int) -> str | None:
     """A thumbnail in one of Wikimedia's standard widths (others are refused or rate-limited): 1920, else 1280."""
+    original = original.split("?", 1)[0]      # the API adds tracking parameters (?utm_source=…) to file links
     m = re.match(r"(https://upload\.wikimedia\.org/wikipedia/commons)/(\w/\w\w)/([^/]+)$", original)
     if not m:
         return None
@@ -805,6 +861,10 @@ def _fetch_stock_one(query: str, kind: str, cache: Path, width: int, nth: int = 
     commercial-use licences, download the best unused result, CHECK THAT IT SHOWS THE SUBJECT (ytauto/verify.py)
     and record its credit. `wanted` = a more exact description to check against ("sea lions on a rocky beach")."""
     from . import verify
+    if query.startswith("File:"):        # one Commons file picked by name: fetch exactly that one
+        cid, url = _commons_file(query, kind, width)
+        path = _fetch(cid, url, kind, query, cache)
+        return (_good_part(path) if kind == "video" else path), kind
     errors = []
     later: list[tuple[str, list]] = []   # species photos when the query also asks for a detail ("seal teeth")
 
