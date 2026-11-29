@@ -385,6 +385,43 @@ def cmd_doctor(_a) -> int:
     return 0 if ok else 1
 
 
+def _on_black(rgb, mask, halo: float = 1.0):
+    """The subject in black and white that sits naturally on a black thumbnail: the animal from its mask, plus only
+    the bright surroundings right next to it (splash, sheen, wet sand) fading into black, so it comes out of the dark
+    instead of floating on it like a sticker. Returns an RGBA image (over black it looks exactly like the preview),
+    trimmed to what is visible. `halo` scales how far the surroundings reach (0 = none)."""
+    import numpy as np
+    from PIL import Image, ImageFilter
+
+    im = np.asarray(rgb).astype(np.float32) / 255
+    m = np.asarray(mask.filter(ImageFilter.GaussianBlur(1.2))).astype(np.float32) / 255
+    m = np.clip((m - 0.08) / 0.84, 0, 1)
+    # black and white weighted against the background's colour: blue water or green grass goes dark, the animal keeps
+    # its tones
+    bg = im[m < 0.05].mean(axis=0) if (m < 0.05).any() else np.full(3, 0.5, np.float32)
+    w = np.clip(1 - bg, 0.05, 1)
+    mono = im @ (w / w.sum())
+    # the animal: local contrast and a gentle S-curve
+    s = Image.fromarray((mono * 255).astype(np.uint8)).filter(ImageFilter.UnsharpMask(radius=24, percent=55, threshold=0))
+    s = np.clip((np.asarray(s).astype(np.float32) / 255 - 0.04) / 0.86, 0, 1)
+    s = np.clip(s * s * (3 - 2 * s) * 0.55 + s * 0.45, 0, 1) ** 0.86
+    # the surroundings: only what is bright survives, and only near the animal, fading out
+    px = max(0, round(40 * halo * max(rgb.size) / 1920))
+    water = np.zeros_like(m)
+    if px:
+        grow = mask.filter(ImageFilter.MaxFilter(2 * (px // 3) + 1)).filter(ImageFilter.GaussianBlur(px))
+        near = np.clip(np.asarray(grow).astype(np.float32) / 255 / 0.9, 0, 1) ** 1.6
+        water = near * (0.85 * np.clip((mono - 0.42) / 0.5, 0, 1) ** 1.4 + 0.05 * mono)
+    lum = np.clip(m * s + (1 - m) * water, 0, 1)
+    alpha = np.clip(np.maximum.reduce([m, lum * 4, lum]), 1e-4, 1)
+    grey = (np.clip(lum / alpha, 0, 1) * 255).astype(np.uint8)
+    a8 = (alpha * 255).astype(np.uint8)
+    a8[alpha < 0.004] = 0
+    out = Image.fromarray(np.dstack([grey, grey, grey, a8]), "RGBA")
+    box = Image.fromarray(a8).point(lambda v: 255 if v > 6 else 0).getbbox()
+    return out.crop(box) if box else out
+
+
 def cmd_cutout(a) -> int:
     """Remove the background from photos/AI images so they can be animated as `image:` actors."""
     try:
@@ -397,6 +434,14 @@ def cmd_cutout(a) -> int:
         src = Path(src)
         out = Path(a.out) / f"{src.stem}.png" if a.out else src.with_name(f"{src.stem}-cutout.png")
         out.parent.mkdir(parents=True, exist_ok=True)
+        if a.on_black:
+            rgb = Image.open(src).convert("RGB")
+            im = _on_black(rgb, remove(rgb, session=session, only_mask=True), a.halo)
+            if a.flip:
+                im = im.transpose(Image.FLIP_LEFT_RIGHT)
+            im.save(out)
+            log(f"cut-out on black → {out}")
+            continue
         im = remove(Image.open(src).convert("RGB"), session=session)
         bbox = im.getchannel("A").point(lambda v: 255 if v > 20 else 0).getbbox()
         if bbox:  # trim empty space so `scale` in scripts behaves predictably
@@ -541,6 +586,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--model", default="isnet-general-use", help="rembg model (isnet-general-use, u2net, birefnet-general…)")
     p.add_argument("--outline", type=int, default=0, help="add a light sticker outline N px wide")
     p.add_argument("--flip", action="store_true", help="mirror horizontally (creatures should face right)")
+    p.add_argument("--on-black", action="store_true",
+                   help="for noir thumbnails: black and white, keeping the bright water/ground right around the animal "
+                        "fading into black, so it sits naturally on the black frame (use with \"rim\": 0)")
+    p.add_argument("--halo", type=float, default=1.0, help="with --on-black: how far the surroundings reach (0 = none)")
     p.set_defaults(fn=cmd_cutout)
 
     p = sp.add_parser("upload", help="upload a rendered project to YouTube")

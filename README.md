@@ -509,7 +509,10 @@ Run `python -m ytauto doctor` to see what's installed. The Docker image includes
 - `<title>.mp4`: H.264 + AAC, `+faststart`, chapters embedded
 - `thumbnail.jpg`: 1280×720. With `thumbnail.designs` in script.yaml: real photos cut out in black and white on a
   black frame with two to four huge words (`remotion/src/ThumbnailNoir.tsx`); `ytauto thumbnail <project> --all`
-  draws every design to choose from. Without a design one is made from the video itself.
+  draws every design to choose from. Without a design one is made from the video itself. For an animal photo
+  that should sit naturally on the black (whales at the surface, a cat in grass), make the picture with
+  `python -m ytauto cutout photo.jpg --on-black --out projects/<name>/thumbnail` and give it `"rim": 0` in the
+  design: black and white, with only the bright water or ground right around the animal fading into the black.
 - `captions.srt`: upload to YouTube for accessibility and SEO (done automatically when uploading)
 - `description.txt`: your description plus a `0:00 Intro …` chapter list
 - `manifest.json`: everything the uploader needs

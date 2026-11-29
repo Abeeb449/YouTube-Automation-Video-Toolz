@@ -1028,30 +1028,28 @@ d.P(3, [
 ])
 
 # ------------------------------------------------------------------------------------------ thumbnail
-# Real photos of pygmy killer whales, cut out and turned black and white (thumbnail/), on black, with two to four huge
-# words: the look of the owner's reference thumbnails. Each layout in white + red and in the channel's colours.
+# One real photo of three pygmy killer whales off Guam, in black and white, cut out with the bright water right around
+# them (splash, sheen) so they surface out of the black instead of floating on it, and three huge words that ask a
+# question: the look of the owner's reference thumbnails. Each layout in white + red and in the channel's colours.
 # `use` names the one that is drawn; `python -m ytauto thumbnail <project> --all` draws them all.
 _T = "thumbnail/"
+_WHALES = {"file": _T + "three-whales.png", "rim": 0}
 _LAYOUTS = {
-    "pygmy-killer": {"headline": "PYGMY|KILLER", "accent": "KILLER", "text": {"at": "left", "width": 0.42, "y": 0.5},
-                     "images": [{"file": _T + "three-whales.png", "x": 0.72, "y": 0.52, "w": 0.58}],
-                     "spot": {"x": 0.72, "y": 0.5, "r": 0.45, "strength": 0.07}},
-    "terrifying": {"headline": "TERRIFYING?", "accent": "TERRIFYING", "text": {"at": "top", "width": 0.9},
-                   "images": [{"file": _T + "three-whales.png", "x": 0.5, "y": 0.64, "w": 0.8}],
-                   "spot": {"x": 0.5, "y": 0.68, "r": 0.5, "strength": 0.06}},
-    "small-but-fierce": {"headline": "SMALL|BUT|FIERCE?", "accent": "FIERCE", "text": {"at": "left", "width": 0.4, "y": 0.5},
-                         "images": [{"file": _T + "one-whale.png", "x": 0.7, "y": 0.55, "w": 0.62}],
-                         "spot": {"x": 0.72, "y": 0.55, "r": 0.42, "strength": 0.07}},
+    "killer-or-victim": {"headline": "KILLER|OR|VICTIM?", "accent": "KILLER", "text": {"at": "left", "width": 0.40, "y": 0.5},
+                         "images": [{**_WHALES, "x": 0.72, "y": 0.53, "w": 0.68}]},
+    "why-so-feared": {"headline": "WHY SO|FEARED?", "accent": "FEARED", "text": {"at": "left", "width": 0.40, "y": 0.5},
+                      "images": [{**_WHALES, "x": 0.71, "y": 0.53, "w": 0.66}]},
+    "small-but-deadly": {"headline": "SMALL BUT|DEADLY?", "accent": "DEADLY", "text": {"at": "top", "width": 0.86},
+                         "images": [{**_WHALES, "x": 0.52, "y": 0.66, "w": 0.76}]},
 }
 THUMBNAIL = {
-    "text": "PYGMY KILLER",
-    "use": "pygmy-killer-red",
-    "designs": {f"{name}-{scheme}": {"look": "noir", "scheme": scheme, **layout} for name, layout in _LAYOUTS.items() for scheme in ("red", "brand")},
+    "text": "KILLER OR VICTIM?",
+    "use": "killer-or-victim-red",
+    "designs": {f"{name}-{scheme}": {"look": "noir", "scheme": scheme, "dust": False, **layout}
+                for name, layout in _LAYOUTS.items() for scheme in ("red", "brand")},
     "credits": [
         "Three pygmy killer whales off Guam: Adam U, NOAA/NMFS Pacific Islands Fisheries Science Center (public domain), cut out and "
         "shown in black and white — https://commons.wikimedia.org/wiki/File:Pygmy_killer_whales_(Feresa_attenuata)_off_of_Guam_(anim252384854)_(cropped).jpg",
-        "Pygmy killer whale: Stéphane Lesbats (Ifremer), CC BY 4.0, cut out and shown in black and white — "
-        "https://commons.wikimedia.org/wiki/File:Orques_pygm%C3%A9es_(Feresa_attenuata)_(Ifremer_00574-68627_-_46057).jpg",
     ],
 }
 

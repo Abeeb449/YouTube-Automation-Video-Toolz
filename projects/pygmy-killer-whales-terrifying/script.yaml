@@ -46,93 +46,83 @@ sources:
 - 'OBIS-SEAMAP species page (cites Donohue and Perryman 2002): https://seamap.env.duke.edu/species/180461/html'
 - 'Wikipedia, Pygmy killer whale (secondary source for items flagged below): https://en.wikipedia.org/wiki/Pygmy_killer_whale'
 thumbnail:
-  text: PYGMY KILLER
-  use: pygmy-killer-red
+  text: KILLER OR VICTIM?
+  use: killer-or-victim-red
   designs:
-    pygmy-killer-red:
+    killer-or-victim-red:
       look: noir
       scheme: red
-      headline: PYGMY|KILLER
+      dust: false
+      headline: KILLER|OR|VICTIM?
       accent: KILLER
       text: &id001
         at: left
-        width: 0.42
+        width: 0.4
         y: 0.5
       images: &id002
       - file: thumbnail/three-whales.png
+        rim: 0
         x: 0.72
-        y: 0.52
-        w: 0.58
-      spot: &id003
-        x: 0.72
-        y: 0.5
-        r: 0.45
-        strength: 0.07
-    pygmy-killer-brand:
+        y: 0.53
+        w: 0.68
+    killer-or-victim-brand:
       look: noir
       scheme: brand
-      headline: PYGMY|KILLER
+      dust: false
+      headline: KILLER|OR|VICTIM?
       accent: KILLER
       text: *id001
       images: *id002
-      spot: *id003
-    terrifying-red:
+    why-so-feared-red:
       look: noir
       scheme: red
-      headline: TERRIFYING?
-      accent: TERRIFYING
-      text: &id004
-        at: top
-        width: 0.9
-      images: &id005
-      - file: thumbnail/three-whales.png
-        x: 0.5
-        y: 0.64
-        w: 0.8
-      spot: &id006
-        x: 0.5
-        y: 0.68
-        r: 0.5
-        strength: 0.06
-    terrifying-brand:
-      look: noir
-      scheme: brand
-      headline: TERRIFYING?
-      accent: TERRIFYING
-      text: *id004
-      images: *id005
-      spot: *id006
-    small-but-fierce-red:
-      look: noir
-      scheme: red
-      headline: SMALL|BUT|FIERCE?
-      accent: FIERCE
-      text: &id007
+      dust: false
+      headline: WHY SO|FEARED?
+      accent: FEARED
+      text: &id003
         at: left
         width: 0.4
         y: 0.5
-      images: &id008
-      - file: thumbnail/one-whale.png
-        x: 0.7
-        y: 0.55
-        w: 0.62
-      spot: &id009
-        x: 0.72
-        y: 0.55
-        r: 0.42
-        strength: 0.07
-    small-but-fierce-brand:
+      images: &id004
+      - file: thumbnail/three-whales.png
+        rim: 0
+        x: 0.71
+        y: 0.53
+        w: 0.66
+    why-so-feared-brand:
       look: noir
       scheme: brand
-      headline: SMALL|BUT|FIERCE?
-      accent: FIERCE
-      text: *id007
-      images: *id008
-      spot: *id009
+      dust: false
+      headline: WHY SO|FEARED?
+      accent: FEARED
+      text: *id003
+      images: *id004
+    small-but-deadly-red:
+      look: noir
+      scheme: red
+      dust: false
+      headline: SMALL BUT|DEADLY?
+      accent: DEADLY
+      text: &id005
+        at: top
+        width: 0.86
+      images: &id006
+      - file: thumbnail/three-whales.png
+        rim: 0
+        x: 0.52
+        y: 0.66
+        w: 0.76
+    small-but-deadly-brand:
+      look: noir
+      scheme: brand
+      dust: false
+      headline: SMALL BUT|DEADLY?
+      accent: DEADLY
+      text: *id005
+      images: *id006
   credits:
   - 'Three pygmy killer whales off Guam: Adam U, NOAA/NMFS Pacific Islands Fisheries Science Center (public domain), cut out and shown
     in black and white — https://commons.wikimedia.org/wiki/File:Pygmy_killer_whales_(Feresa_attenuata)_off_of_Guam_(anim252384854)_(cropped).jpg'
-  - 'Pygmy killer whale: Stéphane Lesbats (Ifremer), CC BY 4.0, cut out and shown in black and white — https://commons.wikimedia.org/wiki/File:Orques_pygm%C3%A9es_(Feresa_attenuata)_(Ifremer_00574-68627_-_46057).jpg'
 youtube:
   privacy: private
   category_id: 15
@@ -149,7 +139,7 @@ scenes:
   visuals:
   - remotion: Shot3D
     props:
-      env: &id016
+      env: &id013
         kind: surface
         sky: day
         swell: 0.25
@@ -279,7 +269,7 @@ scenes:
         crew: 2
   - remotion: Shot3D
     props:
-      env: &id011
+      env: &id008
         kind: sea
         depth: 0.3
       cast:
@@ -465,7 +455,7 @@ scenes:
     cut: They
   - remotion: Shot3D
     props:
-      env: &id019
+      env: &id016
         kind: sea
         depth: 0.55
         water: night
@@ -597,7 +587,7 @@ scenes:
   visuals:
   - remotion: Shot3D
     props:
-      env: &id015
+      env: &id012
         kind: sea
         depth: 0.7
       cast:
@@ -648,7 +638,7 @@ scenes:
         hi: fierce
   - remotion: Shot3D
     props:
-      env: &id010
+      env: &id007
         kind: pool
         pool:
         - 14
@@ -734,7 +724,7 @@ scenes:
     cut: much
   - remotion: Shot3D
     props:
-      env: *id010
+      env: *id007
       cast:
       - id: g
         model: pygmyKillerGape
@@ -794,7 +784,7 @@ scenes:
     cut: That animal
   - remotion: Shot3D
     props:
-      env: *id010
+      env: *id007
       cast:
       - id: pw
         model: pilotWhale
@@ -855,7 +845,7 @@ scenes:
     cut: A young
   - remotion: Shot3D
     props:
-      env: *id011
+      env: *id008
       cast:
       - id: w
         model: pygmyKiller
@@ -916,9 +906,9 @@ scenes:
   visuals:
   - remotion: Shot3D
     props:
-      env: &id012
+      env: &id009
         kind: studio
-      cast: &id013
+      cast: &id010
       - id: s1
         model: feresaSkull
         length: 0.42
@@ -971,7 +961,7 @@ scenes:
         text: Two skulls
         sub: all that science had
         dir: ne
-      props: &id014
+      props: &id011
       - kind: plinth
         id: p1
         pos:
@@ -990,8 +980,8 @@ scenes:
       enter: dip
   - remotion: Shot3D
     props:
-      env: *id012
-      cast: *id013
+      env: *id009
+      cast: *id010
       camera:
       - u: 0
         pos:
@@ -1018,13 +1008,13 @@ scenes:
         at: British
         text: The British Museum
         sub: London
-      props: *id014
+      props: *id011
       grade: archive
     cut: Both
   - remotion: Shot3D
     props:
-      env: *id012
-      cast: *id013
+      env: *id009
+      cast: *id010
       camera:
       - u: 0
         pos:
@@ -1061,12 +1051,12 @@ scenes:
           point: braincase
         text: Described 1874
         dy: -90
-      props: *id014
+      props: *id011
       grade: archive
     cut: Scientists
   - remotion: Shot3D
     props:
-      env: *id015
+      env: *id012
       cast:
       - id: u
         model: pygmyKiller
@@ -1112,7 +1102,7 @@ scenes:
     cut: Nobody
   - remotion: Shot3D
     props:
-      env: *id015
+      env: *id012
       cast:
       - id: u
         model: pygmyKiller
@@ -1185,7 +1175,7 @@ scenes:
   visuals:
   - remotion: Shot3D
     props:
-      env: *id016
+      env: *id013
       cast: []
       camera:
       - u: 0
@@ -1281,7 +1271,7 @@ scenes:
     cut: near
   - remotion: Shot3D
     props:
-      env: *id016
+      env: *id013
       cast: []
       camera:
       - u: 0
@@ -1392,7 +1382,7 @@ scenes:
       grade: archive
   - remotion: Shot3D
     props:
-      env: &id028
+      env: &id025
         kind: beach
         sky: dusk
         sun:
@@ -1451,7 +1441,7 @@ scenes:
     cut: He heard
   - remotion: Shot3D
     props:
-      env: *id012
+      env: *id009
       cast:
       - id: f
         model: pygmyKiller
@@ -1523,7 +1513,7 @@ scenes:
   visuals:
   - remotion: Shot3D
     props:
-      env: *id012
+      env: *id009
       cast:
       - id: b
         model: pygmyKillerBones
@@ -1535,10 +1525,10 @@ scenes:
         heading: 0
         spin: 7
         pose: still
-        xray: &id017
+        xray: &id014
           at: 0
           d: 0.01
-        parts: &id018
+        parts: &id015
           skeleton:
             at: 0
       camera:
@@ -1574,7 +1564,7 @@ scenes:
       grade: archive
   - remotion: Shot3D
     props:
-      env: *id012
+      env: *id009
       cast:
       - id: a
         model: feresaSkull
@@ -1634,12 +1624,12 @@ scenes:
         at: same
         text: The same kind of animal
         hi: same kind
-      props: *id014
+      props: *id011
       grade: archive
     cut: He found
   - remotion: Shot3D
     props:
-      env: *id012
+      env: *id009
       cast:
       - id: b
         model: pygmyKillerBones
@@ -1651,8 +1641,8 @@ scenes:
         heading: 200
         spin: -6
         pose: still
-        xray: *id017
-        parts: *id018
+        xray: *id014
+        parts: *id015
       camera:
       - u: 0
         pos:
@@ -1690,7 +1680,7 @@ scenes:
   visuals:
   - remotion: Shot3D
     props:
-      env: *id012
+      env: *id009
       cast:
       - id: f
         model: pygmyKiller
@@ -1751,7 +1741,7 @@ scenes:
       grade: archive
   - remotion: Shot3D
     props:
-      env: *id011
+      env: *id008
       cast:
       - id: w
         model: pygmyKiller
@@ -1932,7 +1922,7 @@ scenes:
   visuals:
   - remotion: Shot3D
     props:
-      env: *id019
+      env: *id016
       cast: []
       camera:
       - u: 0
@@ -1978,7 +1968,7 @@ scenes:
       enter: dip
   - remotion: Shot3D
     props:
-      env: *id010
+      env: *id007
       cast: []
       camera:
       - u: 0
@@ -2010,7 +2000,7 @@ scenes:
     cut: The records
   - remotion: Shot3D
     props:
-      env: *id010
+      env: *id007
       cast:
       - id: h
         model: pygmyKiller
@@ -2137,7 +2127,7 @@ scenes:
       grade: archive
   - remotion: Shot3D
     props:
-      env: *id016
+      env: *id013
       cast: []
       camera:
       - u: 0
@@ -2182,7 +2172,7 @@ scenes:
     cut: Taylor
   - remotion: Shot3D
     props:
-      env: &id020
+      env: &id017
         kind: aerial
         water: blue
       cast:
@@ -2672,7 +2662,7 @@ scenes:
     cut: found
   - remotion: Shot3D
     props:
-      env: *id016
+      env: *id013
       cast:
       - id: w0
         model: pygmyKillerLo
@@ -2804,7 +2794,7 @@ scenes:
   visuals:
   - remotion: Shot3D
     props:
-      env: *id016
+      env: *id013
       cast:
       - id: n
         model: pygmyKiller
@@ -2871,7 +2861,7 @@ scenes:
     cut: The team
   - remotion: Shot3D
     props:
-      env: *id020
+      env: *id017
       cast:
       - id: n
         model: pygmyKiller
@@ -3096,7 +3086,7 @@ scenes:
   visuals:
   - remotion: Shot3D
     props:
-      env: *id010
+      env: *id007
       cast:
       - id: g
         model: pygmyKillerGape
@@ -3164,7 +3154,7 @@ scenes:
       grade: archive
   - remotion: Shot3D
     props:
-      env: *id010
+      env: *id007
       cast:
       - id: b
         model: pygmyKiller
@@ -3220,7 +3210,7 @@ scenes:
     cut: growled
   - remotion: Shot3D
     props:
-      env: *id010
+      env: *id007
       cast:
       - id: g
         model: pygmyKillerGape
@@ -3280,7 +3270,7 @@ scenes:
     cut: When a man
   - remotion: Shot3D
     props:
-      env: *id010
+      env: *id007
       cast:
       - id: g
         model: pygmyKillerGape
@@ -3384,7 +3374,7 @@ scenes:
   visuals:
   - remotion: Shot3D
     props:
-      env: *id010
+      env: *id007
       cast:
       - id: p1
         model: pilotWhale
@@ -3569,7 +3559,7 @@ scenes:
       grade: archive
   - remotion: Shot3D
     props:
-      env: *id010
+      env: *id007
       cast:
       - id: p2
         model: pilotWhale
@@ -3723,7 +3713,7 @@ scenes:
     cut: It swam
   - remotion: Shot3D
     props:
-      env: *id010
+      env: *id007
       cast:
       - id: p2
         model: pilotWhale
@@ -3772,7 +3762,7 @@ scenes:
   visuals:
   - remotion: Shot3D
     props:
-      env: *id010
+      env: *id007
       cast:
       - id: d1
         model: spottedDolphin
@@ -3858,7 +3848,7 @@ scenes:
       grade: archive
   - remotion: Shot3D
     props:
-      env: *id010
+      env: *id007
       cast:
       - id: k
         model: pygmyKiller
@@ -3969,7 +3959,7 @@ scenes:
     cut: It readily
   - remotion: Shot3D
     props:
-      env: *id010
+      env: *id007
       cast:
       - id: k
         model: pygmyKiller
@@ -4023,7 +4013,7 @@ scenes:
   visuals:
   - remotion: Shot3D
     props:
-      env: *id010
+      env: *id007
       cast:
       - id: k
         model: pygmyKiller
@@ -4115,7 +4105,7 @@ scenes:
       grade: archive
   - remotion: Shot3D
     props:
-      env: *id010
+      env: *id007
       cast:
       - id: k
         model: pygmyKiller
@@ -4200,7 +4190,7 @@ scenes:
     cut: One animal
   - remotion: Shot3D
     props:
-      env: *id011
+      env: *id008
       cast:
       - id: w
         model: pygmyKiller
@@ -4258,7 +4248,7 @@ scenes:
   visuals:
   - remotion: Shot3D
     props:
-      env: *id011
+      env: *id008
       cast:
       - id: w
         model: pygmyKiller
@@ -4306,7 +4296,7 @@ scenes:
       enter: dip
   - remotion: Shot3D
     props:
-      env: *id011
+      env: *id008
       cast:
       - id: f
         model: falseKiller
@@ -4401,7 +4391,7 @@ scenes:
   visuals:
   - remotion: Shot3D
     props:
-      env: *id012
+      env: *id009
       cast:
       - id: a
         model: pygmyKiller
@@ -4462,7 +4452,7 @@ scenes:
         size: 130
   - remotion: Shot3D
     props:
-      env: *id012
+      env: *id009
       cast:
       - id: a
         model: pygmyKiller
@@ -4533,7 +4523,7 @@ scenes:
     cut: A newborn
   - remotion: Shot3D
     props:
-      env: *id012
+      env: *id009
       cast:
       - id: f
         model: falseKiller
@@ -4601,7 +4591,7 @@ scenes:
   visuals:
   - remotion: Shot3D
     props:
-      env: *id011
+      env: *id008
       cast:
       - id: w
         model: pygmyKiller
@@ -4662,7 +4652,7 @@ scenes:
         dir: ne
   - remotion: Shot3D
     props:
-      env: *id012
+      env: *id009
       cast:
       - id: sk
         model: feresaSkull
@@ -4724,7 +4714,7 @@ scenes:
   visuals:
   - remotion: Shot3D
     props:
-      env: *id015
+      env: *id012
       cast:
       - id: p0
         model: pygmyKillerLo
@@ -4811,7 +4801,7 @@ scenes:
         hi: deep water
   - remotion: Shot3D
     props:
-      env: *id015
+      env: *id012
       cast:
       - id: q0
         model: pygmyKillerLo
@@ -4942,7 +4932,7 @@ scenes:
   visuals:
   - remotion: Shot3D
     props:
-      env: *id019
+      env: *id016
       cast:
       - id: w
         model: pygmyKiller
@@ -5097,7 +5087,7 @@ scenes:
     cut: In the northern
   - remotion: Shot3D
     props:
-      env: *id011
+      env: *id008
       cast:
       - id: w0
         model: pygmyKiller
@@ -5197,7 +5187,7 @@ scenes:
     cut: with a set
   - remotion: Shot3D
     props:
-      env: *id019
+      env: *id016
       cast:
       - id: w
         model: pygmyKiller
@@ -5267,7 +5257,7 @@ scenes:
   visuals:
   - remotion: Shot3D
     props:
-      env: *id019
+      env: *id016
       cast:
       - id: w
         model: pygmyKiller
@@ -5326,7 +5316,7 @@ scenes:
         hi: Not comparable
   - remotion: Shot3D
     props:
-      env: *id019
+      env: *id016
       cast:
       - id: w
         model: pygmyKiller
@@ -5394,7 +5384,7 @@ scenes:
     cut: Each click
   - remotion: Shot3D
     props:
-      env: *id019
+      env: *id016
       cast:
       - id: w
         model: pygmyKiller
@@ -5557,7 +5547,7 @@ scenes:
   visuals:
   - remotion: Shot3D
     props:
-      env: *id019
+      env: *id016
       cast:
       - id: w
         model: pygmyKiller
@@ -5834,7 +5824,7 @@ scenes:
     cut: One reference
   - remotion: Shot3D
     props:
-      env: &id021
+      env: &id018
         kind: sea
         depth: 0.18
       cast:
@@ -5965,7 +5955,7 @@ scenes:
   visuals:
   - remotion: Shot3D
     props:
-      env: *id011
+      env: *id008
       cast:
       - id: m
         model: pygmyKiller
@@ -6023,7 +6013,7 @@ scenes:
         hi: Large sharks
   - remotion: Shot3D
     props:
-      env: *id021
+      env: *id018
       cast:
       - id: c
         model: pygmyKillerBitten
@@ -6085,7 +6075,7 @@ scenes:
       env:
         kind: map
         map:
-          bbox: &id022
+          bbox: &id019
           - - -160.4
             - 18.6
           - - -154.6
@@ -6130,7 +6120,7 @@ scenes:
   visuals:
   - remotion: Shot3D
     props:
-      env: *id016
+      env: *id013
       cast:
       - id: w0
         model: pygmyKillerLo
@@ -6238,7 +6228,7 @@ scenes:
       enter: dip
   - remotion: Shot3D
     props:
-      env: *id020
+      env: *id017
       cast:
       - id: r0
         model: pygmyKillerLo
@@ -6449,7 +6439,7 @@ scenes:
     cut: From 2000
   - remotion: Shot3D
     props:
-      env: *id016
+      env: *id013
       cast:
       - id: f
         model: pygmyKiller
@@ -6512,7 +6502,7 @@ scenes:
       env:
         kind: map
         map:
-          bbox: *id022
+          bbox: *id019
           pins:
           - lon: -155.5
             lat: 19.6
@@ -6554,7 +6544,7 @@ scenes:
         sub: the first evidence anywhere in the world
   - remotion: Shot3D
     props:
-      env: *id016
+      env: *id013
       cast:
       - id: w
         model: pygmyKiller
@@ -6619,7 +6609,7 @@ scenes:
     cut: Some whales
   - remotion: Shot3D
     props:
-      env: *id016
+      env: *id013
       cast:
       - id: w
         model: pygmyKiller
@@ -6680,7 +6670,7 @@ scenes:
   visuals:
   - remotion: Shot3D
     props:
-      env: *id020
+      env: *id017
       cast: []
       camera:
       - u: 0
@@ -6720,7 +6710,7 @@ scenes:
         crew: 2
   - remotion: Shot3D
     props:
-      env: *id016
+      env: *id013
       cast:
       - id: w
         model: pygmyKillerLo
@@ -6782,7 +6772,7 @@ scenes:
     cut: The team
   - remotion: Shot3D
     props:
-      env: *id011
+      env: *id008
       cast:
       - id: g0
         model: pygmyKillerLo
@@ -7048,7 +7038,7 @@ scenes:
   visuals:
   - remotion: Shot3D
     props:
-      env: *id011
+      env: *id008
       cast:
       - id: m0
         model: pygmyKillerLo
@@ -7230,7 +7220,7 @@ scenes:
         hi: move slowly
   - remotion: Shot3D
     props:
-      env: *id020
+      env: *id017
       cast:
       - id: l0
         model: pygmyKillerLo
@@ -7434,7 +7424,7 @@ scenes:
     cut: Sometimes
   - remotion: Shot3D
     props:
-      env: *id011
+      env: *id008
       cast:
       - id: m
         model: pygmyKiller
@@ -7528,7 +7518,7 @@ scenes:
       env:
         kind: map
         map:
-          bbox: *id022
+          bbox: *id019
           flows:
           - from:
             - -158.0
@@ -7573,7 +7563,7 @@ scenes:
   visuals:
   - remotion: Shot3D
     props:
-      env: *id020
+      env: *id017
       cast:
       - id: w0
         model: pygmyKillerLo
@@ -7714,7 +7704,7 @@ scenes:
         crew: 2
   - remotion: Shot3D
     props:
-      env: *id016
+      env: *id013
       cast:
       - id: w0
         model: pygmyKillerLo
@@ -7810,7 +7800,7 @@ scenes:
     cut: They turned
   - remotion: Shot3D
     props:
-      env: *id021
+      env: *id018
       cast:
       - id: guide
         model: pygmyKiller
@@ -7903,7 +7893,7 @@ scenes:
   visuals:
   - remotion: Shot3D
     props:
-      env: *id021
+      env: *id018
       cast:
       - id: t
         model: pygmyKiller
@@ -7954,7 +7944,7 @@ scenes:
         size: 1.2
   - remotion: Shot3D
     props:
-      env: *id021
+      env: *id018
       cast:
       - id: t
         model: pygmyKiller
@@ -8033,7 +8023,7 @@ scenes:
     cut: Other whales
   - remotion: Shot3D
     props:
-      env: *id021
+      env: *id018
       cast:
       - id: t
         model: pygmyKillerLo
@@ -8095,7 +8085,7 @@ scenes:
   visuals:
   - remotion: Shot3D
     props:
-      env: *id016
+      env: *id013
       cast:
       - id: w0
         model: pygmyKillerLo
@@ -8191,7 +8181,7 @@ scenes:
         crew: 2
   - remotion: Shot3D
     props:
-      env: *id010
+      env: *id007
       cast:
       - id: k
         model: pygmyKiller
@@ -8283,7 +8273,7 @@ scenes:
     cut: A whale
   - remotion: Shot3D
     props:
-      env: *id021
+      env: *id018
       cast:
       - id: s
         model: pygmyKillerScarred
@@ -8361,7 +8351,7 @@ scenes:
     fallback_visual:
       remotion: Shot3D
       props:
-        env: *id021
+        env: *id018
         cast:
         - id: s
           model: pygmyKillerScarred
@@ -8412,7 +8402,7 @@ scenes:
           dir: ne
   - remotion: Shot3D
     props:
-      env: *id021
+      env: *id018
       cast:
       - id: s
         model: pygmyKillerScarred
@@ -8486,7 +8476,7 @@ scenes:
   visuals:
   - remotion: Shot3D
     props:
-      env: *id016
+      env: *id013
       cast:
       - id: s0
         model: pygmyKillerScarred
@@ -8575,7 +8565,7 @@ scenes:
         size: 140
   - remotion: Shot3D
     props:
-      env: *id021
+      env: *id018
       cast:
       - id: s
         model: pygmyKillerScarred
@@ -8645,7 +8635,7 @@ scenes:
     cut: About 19
   - remotion: Shot3D
     props:
-      env: *id020
+      env: *id017
       cast:
       - id: a0
         model: pygmyKillerLo
@@ -8934,7 +8924,7 @@ scenes:
   visuals:
   - remotion: Shot3D
     props:
-      env: *id021
+      env: *id018
       cast:
       - id: s
         model: pygmyKillerScarred
@@ -8991,7 +8981,7 @@ scenes:
         bait: true
   - remotion: Shot3D
     props:
-      env: &id023
+      env: &id020
         kind: beach
         sky: overcast
         sun:
@@ -9046,7 +9036,7 @@ scenes:
     cut: One whale
   - remotion: Shot3D
     props:
-      env: *id016
+      env: *id013
       cast:
       - id: w
         model: pygmyKillerScarred
@@ -9156,7 +9146,7 @@ scenes:
           d: 0.8
   - remotion: Shot3D
     props:
-      env: *id021
+      env: *id018
       cast:
       - id: c
         model: pygmyKiller
@@ -9226,7 +9216,7 @@ scenes:
     cut: In May
   - remotion: Shot3D
     props:
-      env: *id021
+      env: *id018
       cast:
       - id: m
         model: pygmyKiller
@@ -9304,7 +9294,7 @@ scenes:
   visuals:
   - remotion: Shot3D
     props:
-      env: *id021
+      env: *id018
       cast:
       - id: s
         model: pygmyKillerScarred
@@ -9355,7 +9345,7 @@ scenes:
         size: 90
   - remotion: Shot3D
     props:
-      env: *id016
+      env: *id013
       cast:
       - id: s
         model: pygmyKillerScarred
@@ -9413,7 +9403,7 @@ scenes:
     cut: Fishing
   - remotion: Shot3D
     props:
-      env: *id023
+      env: *id020
       cast:
       - id: w
         model: pygmyKiller
@@ -9464,7 +9454,7 @@ scenes:
   visuals:
   - remotion: Shot3D
     props:
-      env: *id023
+      env: *id020
       cast:
       - id: w
         model: pygmyKiller
@@ -9518,7 +9508,7 @@ scenes:
       enter: dip
   - remotion: Shot3D
     props:
-      env: &id024
+      env: &id021
         kind: surface
         sky: overcast
         water: murky
@@ -9580,7 +9570,7 @@ scenes:
         text: An angler
         dir: ne
       props:
-      - &id025
+      - &id022
         kind: reeds
         id: reeds
         n: 90
@@ -9591,7 +9581,7 @@ scenes:
         - -16
         - -6.5
         height: 1.7
-      - &id026
+      - &id023
         kind: reeds
         id: bank
         pos:
@@ -9623,7 +9613,7 @@ scenes:
     cut: In early
   - remotion: Shot3D
     props:
-      env: *id024
+      env: *id021
       cast:
       - id: a
         model: pygmyKiller
@@ -9686,8 +9676,8 @@ scenes:
         sub: 247 lb
         dir: ne
       props:
-      - *id025
-      - *id026
+      - *id022
+      - *id023
     cut: They weighed
 - text: Rescuers treated them for shock and cared for them for ten months. On 11 July 2016, a Coast Guard cutter carried them more than
     60 miles offshore and released them with satellite tags. One whale was tracked for at least 88 days. The other tag could not show
@@ -9851,7 +9841,7 @@ scenes:
         jacket: '#2e6db4'
   - remotion: Shot3D
     props:
-      env: *id016
+      env: *id013
       cast: []
       camera:
       - u: 0
@@ -9899,7 +9889,7 @@ scenes:
     cut: On 11
   - remotion: Shot3D
     props:
-      env: *id021
+      env: *id018
       cast:
       - id: a
         model: pygmyKiller
@@ -9974,7 +9964,7 @@ scenes:
     cut: released
   - remotion: Shot3D
     props:
-      env: *id021
+      env: *id018
       cast:
       - id: a
         model: pygmyKiller
@@ -10035,7 +10025,7 @@ scenes:
     cut: One whale
   - remotion: Shot3D
     props:
-      env: *id015
+      env: *id012
       cast:
       - id: b
         model: pygmyKiller
@@ -10092,8 +10082,8 @@ scenes:
   visuals:
   - remotion: Shot3D
     props:
-      env: *id023
-      cast: &id027
+      env: *id020
+      cast: &id024
       - id: s0
         model: pygmyKiller
         length: 2.15
@@ -10268,8 +10258,8 @@ scenes:
     cut: In November
   - remotion: Shot3D
     props:
-      env: *id023
-      cast: *id027
+      env: *id020
+      cast: *id024
       camera:
       - u: 0
         pos:
@@ -10303,8 +10293,8 @@ scenes:
     cut: Reports
   - remotion: Shot3D
     props:
-      env: *id023
-      cast: *id027
+      env: *id020
+      cast: *id024
       camera:
       - u: 0
         pos:
@@ -10352,7 +10342,7 @@ scenes:
     cut: More than
   - remotion: Shot3D
     props:
-      env: *id023
+      env: *id020
       cast:
       - id: r0
         model: pygmyKiller
@@ -10465,7 +10455,7 @@ scenes:
   visuals:
   - remotion: Shot3D
     props:
-      env: *id028
+      env: *id025
       cast:
       - id: h
         model: pygmyKiller
@@ -10530,7 +10520,7 @@ scenes:
         jacket: '#2e6db4'
   - remotion: Shot3D
     props:
-      env: *id028
+      env: *id025
       cast:
       - id: s
         model: pygmyKiller
@@ -10652,7 +10642,7 @@ scenes:
           hot: true
   - remotion: Shot3D
     props:
-      env: *id012
+      env: *id009
       cast: []
       camera:
       - u: 0
@@ -10744,7 +10734,7 @@ scenes:
   visuals:
   - remotion: Shot3D
     props:
-      env: *id012
+      env: *id009
       cast: []
       camera:
       - u: 0
@@ -10784,7 +10774,7 @@ scenes:
       enter: dip
   - remotion: Shot3D
     props:
-      env: *id012
+      env: *id009
       cast: []
       camera:
       - u: 0
@@ -10898,7 +10888,7 @@ scenes:
   visuals:
   - remotion: Shot3D
     props:
-      env: *id019
+      env: *id016
       cast: []
       camera:
       - u: 0
@@ -10943,7 +10933,7 @@ scenes:
         oddLabel: Sulu Sea
   - remotion: Shot3D
     props:
-      env: *id015
+      env: *id012
       cast:
       - id: w
         model: pygmyKillerLo
@@ -11011,7 +11001,7 @@ scenes:
   visuals:
   - remotion: Shot3D
     props:
-      env: *id015
+      env: *id012
       cast:
       - id: u
         model: pygmyKiller
@@ -11059,7 +11049,7 @@ scenes:
         dir: ne
   - remotion: Shot3D
     props:
-      env: *id015
+      env: *id012
       cast:
       - id: u
         model: pygmyKiller
@@ -11126,7 +11116,7 @@ scenes:
   visuals:
   - remotion: Shot3D
     props:
-      env: *id011
+      env: *id008
       cast:
       - id: g0
         model: pygmyKillerLo
@@ -11270,7 +11260,7 @@ scenes:
         sub: the IUCN Red List
   - remotion: Shot3D
     props:
-      env: *id016
+      env: *id013
       cast: []
       camera:
       - u: 0
@@ -11315,7 +11305,7 @@ scenes:
     cut: Researchers
   - remotion: Shot3D
     props:
-      env: *id020
+      env: *id017
       cast:
       - id: a0
         model: pygmyKillerLo
@@ -11491,7 +11481,7 @@ scenes:
   visuals:
   - remotion: Shot3D
     props:
-      env: *id015
+      env: *id012
       cast:
       - id: w
         model: pygmyKiller
@@ -11542,7 +11532,7 @@ scenes:
       enter: dip
   - remotion: Shot3D
     props:
-      env: *id010
+      env: *id007
       cast:
       - id: g
         model: pygmyKillerGape
@@ -11603,7 +11593,7 @@ scenes:
   visuals:
   - remotion: Shot3D
     props:
-      env: *id016
+      env: *id013
       cast:
       - id: w0
         model: pygmyKillerLo
@@ -11699,7 +11689,7 @@ scenes:
         crew: 2
   - remotion: Shot3D
     props:
-      env: *id019
+      env: *id016
       cast:
       - id: w
         model: pygmyKiller
@@ -11814,7 +11804,7 @@ scenes:
     cut: feed
   - remotion: Shot3D
     props:
-      env: *id016
+      env: *id013
       cast:
       - id: w0
         model: pygmyKillerLo
@@ -11904,7 +11894,7 @@ scenes:
     cut: The Hawaii
   - remotion: Shot3D
     props:
-      env: *id021
+      env: *id018
       cast:
       - id: s
         model: pygmyKillerScarred
@@ -11969,7 +11959,7 @@ scenes:
   visuals:
   - remotion: Shot3D
     props:
-      env: *id011
+      env: *id008
       cast:
       - id: w
         model: pygmyKiller
@@ -12013,7 +12003,7 @@ scenes:
         size: 150
   - remotion: Shot3D
     props:
-      env: *id010
+      env: *id007
       cast:
       - id: k
         model: pygmyKiller
@@ -12098,7 +12088,7 @@ scenes:
     cut: One captive
   - remotion: Shot3D
     props:
-      env: *id015
+      env: *id012
       cast:
       - id: w0
         model: pygmyKillerLo
@@ -12192,7 +12182,7 @@ scenes:
   visuals:
   - remotion: Shot3D
     props:
-      env: *id020
+      env: *id017
       cast:
       - id: g0
         model: pygmyKillerLo
@@ -12367,7 +12357,7 @@ scenes:
         crew: 2
   - remotion: Shot3D
     props:
-      env: *id016
+      env: *id013
       cast:
       - id: w0
         model: pygmyKillerLo
@@ -12455,7 +12445,7 @@ scenes:
   visuals:
   - remotion: Shot3D
     props:
-      env: *id011
+      env: *id008
       cast:
       - id: g0
         model: pygmyKillerLo
@@ -12628,7 +12618,7 @@ scenes:
         hi: comments
   - remotion: Shot3D
     props:
-      env: *id021
+      env: *id018
       cast:
       - id: w0
         model: pygmyKiller
