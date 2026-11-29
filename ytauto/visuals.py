@@ -382,6 +382,8 @@ class ClipRenderer:
         # A live 3D shot needs nothing staged per clip (its models and fonts are part of the templates), so the
         # templates are packed once for the whole render instead of once for every clip.
         entry = self._bundle(rdir) if comp == "Shot3D" else "src/index.ts"
+        if comp == "Shot3D":
+            self._into_bundle(props, rdir, Path(entry))
         cmd = ["npx", "remotion", "render", entry, comp, str(raw), f"--props={props_file}",
                "--log=error", "--codec=h264", "--crf=10"]
         chrome = os.environ.get("YTAUTO_CHROME")
@@ -400,8 +402,13 @@ class ClipRenderer:
                 try:
                     run([*cmd, f"--gl={gl}", "--timeout=180000"], cwd=rdir)
                     break
-                except YtautoError:
+                except YtautoError as exc:
                     if i == len(modes) - 1:
+                        fb = spec.get("fallback_visual")
+                        if isinstance(fb, dict) and "remotion" in fb:     # e.g. the 3D version of a photo shot
+                            warn(f"{comp}: {str(exc)[-200:]}. Using the fallback visual instead.")
+                            props_file.unlink(missing_ok=True)
+                            return self._remotion(fb, duration, out, fade_in, fade_out)
                         raise
                     warn(f"3D drawing mode {gl} did not work on this machine; using {modes[i + 1]} from here on")
                     ClipRenderer._gl_modes = [m for m in ClipRenderer._gl_modes if m != gl] or ["swangle"]   # not tried again
@@ -491,6 +498,29 @@ class ClipRenderer:
                 log("Remotion: packing the templates once for this render")
                 run(["npx", "remotion", "bundle", "src/index.ts", f"--out-dir={out}", "--log=error"], cwd=rdir)
         return str(out)
+
+    @staticmethod
+    def _into_bundle(props: Any, rdir: Path, bundle: Path) -> None:
+        """A 3D shot that shows a real photo (or any other staged file) renders from the packed templates, which
+        only hold what was in public/ when they were packed, often on another machine. Copy each file the shot uses
+        into the pack, so it is there however the render was split."""
+        names: set[str] = set()
+
+        def walk(v: Any) -> None:
+            if isinstance(v, dict):
+                for x in v.values():
+                    walk(x)
+            elif isinstance(v, list):
+                for x in v:
+                    walk(x)
+            elif isinstance(v, str) and v.startswith("ytauto/") and ".." not in v:
+                names.add(v)
+        walk(props)
+        for name in names:
+            src, dst = rdir / "public" / name, bundle / "public" / name
+            if src.is_file() and not dst.exists():
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(src, dst)
 
     def _publish(self, src: Path, rdir: Path) -> str:
         pub = rdir / "public" / "ytauto"
