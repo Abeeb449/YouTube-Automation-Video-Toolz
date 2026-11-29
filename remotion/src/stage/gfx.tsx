@@ -5,7 +5,7 @@
  */
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
-import {clamp, ease, ramp} from './math';
+import {clamp, ease, ramp, rnd} from './math';
 
 export const INK = '#0a0a0a';
 export const PAPER = '#F7F7F8';
@@ -25,7 +25,8 @@ export type Spot = {x: number; y: number; ok: boolean};
 export type Ctx = {t: number; dur: number; s: number; W: number; H: number; at: (a: Anchor | undefined) => Spot; time: (g: {at?: number; u?: number}) => number};
 
 export type Gfx = {
-  type: 'tag' | 'stamp' | 'line' | 'measure' | 'title' | 'chapter' | 'ring' | 'count' | 'note' | 'rows' | 'bars' | 'dim' | 'dots' | 'timeline' | 'gauge' | 'timer' | 'versus' | 'quote' | 'credit' | 'hud';
+  type: 'tag' | 'stamp' | 'line' | 'measure' | 'title' | 'chapter' | 'ring' | 'count' | 'note' | 'rows' | 'bars' | 'dim' | 'dots' | 'timeline' | 'gauge' | 'timer' | 'versus' | 'quote' | 'credit' | 'hud'
+    | 'sequence' | 'depth' | 'wave' | 'catalog' | 'range' | 'icons';
   at?: number; u?: number; out?: number; hold?: number;
   [k: string]: any;
 };
@@ -557,8 +558,226 @@ const Hud: React.FC<{g: Gfx; c: Ctx}> = ({g, c}) => {
   );
 };
 
+/* --------------------------------------------------------------------------------------------- sequence */
+/** Rows of genetic code read from different animals, aligned letter by letter. `odd` rows differ from all the others at
+ * the `diffs` columns (lit at `diffAt`) and miss a letter at `gap` (at `gapAt`). */
+const Sequence: React.FC<{g: Gfx; c: Ctx}> = ({g, c}) => {
+  const {outp, on, t0} = life(g, c);
+  if (!on) return null;
+  const s = c.s;
+  const rows: number = g.rows ?? 10;
+  const cols: number = g.cols ?? 30;
+  const odd: number[] = g.odd ?? [];
+  const diffs: number[] = g.diffs ?? [];
+  const gap: number | undefined = g.gap;
+  const letters = 'ACGT';
+  const base = Array.from({length: cols}, (_, k) => letters[Math.floor(rnd(k * 3.7 + (g.seed ?? 1)) * 4)]);
+  const td = typeof g.diffAt === 'number' ? g.diffAt : 1e9;
+  const tg = typeof g.gapAt === 'number' ? g.gapAt : 1e9;
+  const cw = (g.cell ?? 30) * s;
+  const W = cols * cw;
+  const x0 = (g.x ?? 0.5) * c.W - W / 2;
+  const y0 = (g.y ?? 0.26) * c.H;
+  return (
+    <div style={{position: 'absolute', left: x0, top: y0, width: W + 260 * s, opacity: 1 - outp, fontFamily: BODY, color: PAPER, textShadow: shadow}}>
+      {g.title ? <Rise p={ramp(c.t, t0, 0.5, 'expo')}><div style={{fontFamily: HEAD, fontSize: 54 * s, textTransform: 'uppercase', marginBottom: 6 * s}}>{g.title}</div></Rise> : null}
+      {g.sub ? <Rise p={ramp(c.t, t0 + 0.12, 0.5, 'expo')}><div style={{fontWeight: 800, fontSize: 20 * s, letterSpacing: '0.2em', textTransform: 'uppercase', color: YELLOW, marginBottom: 18 * s}}>{g.sub}</div></Rise> : null}
+      {Array.from({length: rows}).map((_, r) => {
+        const isOdd = odd.includes(r);
+        const show = ramp(c.t, t0 + 0.2 + r * 0.06, 0.4, 'out');
+        return (
+          <div key={r} style={{display: 'flex', alignItems: 'center', height: cw * 1.05, opacity: show * (isOdd ? 1 : 0.55 + 0.45 * (1 - ramp(c.t, td, 0.6, 'out')))}}>
+            {base.map((ch, k) => {
+              const d = isOdd && diffs.includes(k);
+              const gp = isOdd && k === gap;
+              const lit = d ? ramp(c.t, td + diffs.indexOf(k) * 0.15, 0.35, 'out') : gp ? ramp(c.t, tg, 0.35, 'out') : 0;
+              const shown = d ? letters[(letters.indexOf(ch) + 1 + (k % 3)) % 4] : ch;
+              const txt = gp && lit > 0.5 ? '–' : (d && lit > 0.5 ? shown : ch);
+              return <div key={k} style={{width: cw, textAlign: 'center', fontFamily: '"DejaVu Sans Mono", monospace', fontWeight: 700, fontSize: cw * 0.62,
+                color: lit > 0.05 ? (gp ? ORANGE : INK) : 'rgba(247,247,248,0.9)', background: lit > 0.05 ? (gp ? 'rgba(251,144,2,0.18)' : YELLOW) : 'transparent',
+                borderRadius: 3 * s, textShadow: lit > 0.05 ? 'none' : shadow, transform: `scale(${1 + 0.15 * lit * (1 - lit) * 4})`}}>{txt}</div>;
+            })}
+            {isOdd && g.oddLabel ? <div style={{marginLeft: 18 * s, fontWeight: 900, fontSize: 20 * s, letterSpacing: '0.16em', textTransform: 'uppercase', color: YELLOW, opacity: ramp(c.t, td, 0.5, 'out'), whiteSpace: 'nowrap'}}>{g.oddLabel}</div> : null}
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+/* ---------------------------------------------------------------------------------------------- depth */
+/** A depth scale down one side of the picture, with marks (seafloor depths, a median) that drop in on their words. */
+const Depth: React.FC<{g: Gfx; c: Ctx}> = ({g, c}) => {
+  const {outp, on, t0} = life(g, c);
+  if (!on) return null;
+  const s = c.s;
+  const max: number = g.max ?? 5000;
+  const H = (g.h ?? 0.72) * c.H;
+  const x = (g.x ?? 0.84) * c.W;
+  const y0 = (g.y ?? 0.14) * c.H;
+  const draw = ramp(c.t, t0, 1.0, 'inOut');
+  const ticks = g.ticks ?? [0, 1000, 2000, 3000, 4000, 5000];
+  const marks: {v: number; label: string; sub?: string; at?: number; u?: number; hot?: boolean}[] = g.marks ?? [];
+  const Y = (v: number) => y0 + (v / max) * H;
+  return (
+    <div style={{position: 'absolute', inset: 0, opacity: 1 - outp, fontFamily: BODY, color: PAPER, textShadow: shadow}}>
+      {g.title ? <div style={{position: 'absolute', left: x + 30 * s, top: y0 - 118 * s, transform: 'translateX(-100%)', textAlign: 'right'}}><Rise p={ramp(c.t, t0, 0.5, 'expo')}><div style={{fontFamily: HEAD, fontSize: 46 * s, textTransform: 'uppercase', whiteSpace: 'nowrap'}}>{g.title}</div></Rise></div> : null}
+      <div style={{position: 'absolute', left: x, top: y0, width: 4 * s, height: H * draw, background: `linear-gradient(180deg, ${PAPER}, rgba(247,247,248,0.35))`}} />
+      {ticks.map((v: number) => <div key={v} style={{position: 'absolute', left: x + 8 * s, top: Y(v), transform: 'translateY(-50%)', opacity: clamp((draw * H - (Y(v) - y0)) / (30 * s)), fontWeight: 800, fontSize: 18 * s, letterSpacing: '0.08em'}}>
+        <span style={{display: 'inline-block', width: 14 * s, height: 2 * s, background: PAPER, verticalAlign: 'middle', marginRight: 8 * s}} />{v.toLocaleString('en-US')} m</div>)}
+      {marks.map((m, i) => {
+        const p = ramp(c.t, typeof m.at === 'number' || typeof m.u === 'number' ? c.time(m) : t0 + 1 + i * 0.6, 0.6, 'expo');
+        if (p <= 0) return null;
+        return <div key={i} style={{position: 'absolute', left: x - 18 * s, top: Y(m.v), transform: `translate(-100%, -50%) translateX(${(1 - p) * -20 * s}px)`, opacity: p, textAlign: 'right', whiteSpace: 'nowrap'}}>
+          <div style={{fontFamily: HEAD, fontSize: 52 * s, lineHeight: 1, color: m.hot ? YELLOW : PAPER}}>{m.label}</div>
+          {m.sub ? <div style={{fontWeight: 800, fontSize: 18 * s, letterSpacing: '0.16em', textTransform: 'uppercase', marginTop: 4 * s}}>{m.sub}</div> : null}
+          <div style={{position: 'absolute', right: -18 * s, top: '50%', width: 16 * s, height: 16 * s, marginTop: -8 * s, borderRadius: '50%', background: m.hot ? YELLOW : PAPER, transform: `translateX(50%) scale(${p})`}} />
+        </div>;
+      })}
+    </div>
+  );
+};
+
+/* ------------------------------------------------------------------------------------------------ wave */
+/** One click of sound as an oscilloscope trace, with a bracket that measures how long it lasts. */
+const Wave: React.FC<{g: Gfx; c: Ctx}> = ({g, c}) => {
+  const {outp, on, t0} = life(g, c);
+  if (!on) return null;
+  const s = c.s;
+  const W = (g.w ?? 760) * s, H = (g.h ?? 220) * s;
+  const x0 = (g.x ?? 0.5) * c.W - W / 2, y0 = (g.y ?? 0.62) * c.H;
+  const draw = ramp(c.t, t0 + 0.1, 1.2, 'inOut');
+  const N = 240;
+  const pts: string[] = [];
+  for (let i = 0; i <= N * draw; i++) {
+    const u = i / N;
+    const env = Math.exp(-Math.pow((u - 0.5) / 0.075, 2));
+    const y = Math.sin(u * 2 * Math.PI * 14) * env * 0.46 + (rnd(i * 1.7) - 0.5) * 0.02;
+    pts.push(`${(u * W).toFixed(1)},${(H / 2 - y * H).toFixed(1)}`);
+  }
+  const br = ramp(c.t, typeof g.measureAt === 'number' ? g.measureAt : t0 + 1.2, 0.5, 'expo');
+  const a = 0.38 * W, b = 0.62 * W;
+  return (
+    <div style={{position: 'absolute', left: x0, top: y0, width: W, opacity: 1 - outp, fontFamily: BODY, color: PAPER, textShadow: shadow}}>
+      {g.title ? <Rise p={ramp(c.t, t0, 0.5, 'expo')}><div style={{fontFamily: HEAD, fontSize: 46 * s, textTransform: 'uppercase', marginBottom: 8 * s}}>{g.title}</div></Rise> : null}
+      <svg width={W} height={H + 70 * s} style={{overflow: 'visible'}}>
+        <line x1={0} y1={H / 2} x2={W} y2={H / 2} stroke="rgba(247,247,248,0.25)" strokeWidth={1.5 * s} />
+        <polyline points={pts.join(' ')} fill="none" stroke={YELLOW} strokeWidth={3 * s} strokeLinejoin="round" style={{filter: 'drop-shadow(0 0 6px rgba(253,227,2,0.6))'}} />
+        <g opacity={br}>
+          <line x1={a} y1={H + 18 * s} x2={a + (b - a) * br} y2={H + 18 * s} stroke={PAPER} strokeWidth={2.5 * s} />
+          <line x1={a} y1={H + 8 * s} x2={a} y2={H + 28 * s} stroke={PAPER} strokeWidth={2.5 * s} />
+          <line x1={b} y1={H + 8 * s} x2={b} y2={H + 28 * s} stroke={PAPER} strokeWidth={2.5 * s} />
+        </g>
+      </svg>
+      {g.label ? <div style={{position: 'absolute', left: (a + b) / 2, top: H + 34 * s, transform: 'translateX(-50%)', opacity: br, textAlign: 'center', whiteSpace: 'nowrap'}}>
+        <div style={{fontFamily: HEAD, fontSize: 52 * s, lineHeight: 1}}>{g.label}</div>
+        {g.sub ? <div style={{fontWeight: 800, fontSize: 18 * s, letterSpacing: '0.16em', textTransform: 'uppercase', color: YELLOW, marginTop: 4 * s}}>{g.sub}</div> : null}
+      </div> : null}
+    </div>
+  );
+};
+
+/* --------------------------------------------------------------------------------------------- catalog */
+/** A photo-identification catalogue: dorsal fins, each with its own nicks, filling a grid as the count runs up. */
+const Catalog: React.FC<{g: Gfx; c: Ctx}> = ({g, c}) => {
+  const {outp, on, t0} = life(g, c);
+  if (!on) return null;
+  const s = c.s;
+  const cols: number = g.cols ?? 20, rows: number = g.rows ?? 10;
+  const n = cols * rows;
+  const total: number = g.n ?? n;
+  const p = ramp(c.t, typeof g.fillAt === 'number' ? g.fillAt : t0 + 0.3, g.d ?? 2.6, 'inOut');
+  const cell = (g.cell ?? 40) * s;
+  const W = cols * cell;
+  const x0 = (g.x ?? 0.5) * c.W - W / 2, y0 = (g.y ?? 0.2) * c.H;
+  const fin = (k: number) => {
+    // a curved dorsal fin; a few random notches cut into its trailing edge
+    const nick = (j: number) => rnd(k * 7.3 + j) > 0.62 ? 0.16 * rnd(k * 2.1 + j) : 0;
+    return `M 0.08 0.95 C 0.25 0.6, 0.42 0.22, 0.86 0.06 L ${0.7 - nick(1)} 0.3 L ${0.62 - nick(2)} 0.52 L ${0.6 - nick(3)} 0.74 L 0.64 0.95 Z`;
+  };
+  const shown = Math.round(n * p);
+  return (
+    <div style={{position: 'absolute', left: x0, top: y0, width: W, opacity: 1 - outp, fontFamily: BODY, color: PAPER, textShadow: shadow}}>
+      {g.title ? <Rise p={ramp(c.t, t0, 0.5, 'expo')}><div style={{fontFamily: HEAD, fontSize: 54 * s, textTransform: 'uppercase', marginBottom: 4 * s}}>{g.title}</div></Rise> : null}
+      {g.sub ? <Rise p={ramp(c.t, t0 + 0.12, 0.5, 'expo')}><div style={{fontWeight: 800, fontSize: 20 * s, letterSpacing: '0.2em', textTransform: 'uppercase', color: YELLOW, marginBottom: 14 * s}}>{g.sub}</div></Rise> : null}
+      <div style={{display: 'flex', flexWrap: 'wrap', width: W}}>
+        {Array.from({length: n}).map((_, k) => <svg key={k} width={cell} height={cell} viewBox="0 0 1 1" style={{opacity: k < shown ? 1 : 0.08}}>
+          <path d={fin(k)} fill={k === g.hot ? YELLOW : PAPER} opacity={k === g.hot ? 1 : 0.85} />
+        </svg>)}
+      </div>
+      <div style={{marginTop: 14 * s, fontFamily: HEAD, fontSize: 70 * s, lineHeight: 1, fontVariantNumeric: 'tabular-nums'}}>{(g.prefix ?? '') + Math.round(total * p).toLocaleString('en-US')}
+        <span style={{fontFamily: BODY, fontWeight: 800, fontSize: 22 * s, letterSpacing: '0.18em', textTransform: 'uppercase', marginLeft: 14 * s}}>{g.unit ?? 'individuals'}</span></div>
+    </div>
+  );
+};
+
+/* ----------------------------------------------------------------------------------------------- range */
+/** An estimate with its margin of error: the number, and a wide pale band around it. No bounds are printed unless given. */
+const Range: React.FC<{g: Gfx; c: Ctx}> = ({g, c}) => {
+  const {outp, on, t0} = life(g, c);
+  if (!on) return null;
+  const s = c.s;
+  const W = (g.w ?? 900) * s;
+  const x0 = (g.x ?? 0.5) * c.W - W / 2, y0 = (g.y ?? 0.4) * c.H;
+  const p = ramp(c.t, t0 + 0.2, 0.9, 'out');
+  const band = ramp(c.t, typeof g.bandAt === 'number' ? g.bandAt : t0 + 1.0, 1.0, 'inOut');
+  const lo = g.lo ?? 0.18, hi = g.hi ?? 0.86, mid = g.mid ?? 0.42;
+  return (
+    <div style={{position: 'absolute', left: x0, top: y0, width: W, opacity: 1 - outp, fontFamily: BODY, color: PAPER, textShadow: shadow}}>
+      {g.title ? <Rise p={ramp(c.t, t0, 0.5, 'expo')}><div style={{fontFamily: HEAD, fontSize: 54 * s, textTransform: 'uppercase', marginBottom: 96 * s, textAlign: 'center'}}>{g.title}</div></Rise> : null}
+      <div style={{position: 'relative', height: 120 * s}}>
+        <div style={{position: 'absolute', left: 0, right: 0, top: 58 * s, height: 3 * s, background: 'rgba(247,247,248,0.35)'}} />
+        <div style={{position: 'absolute', left: W * (mid - (mid - lo) * band), width: W * (hi - lo) * band, top: 40 * s, height: 40 * s, background: 'rgba(251,144,2,0.28)', border: `2px solid rgba(251,144,2,${0.8 * band})`, borderRadius: 4 * s}} />
+        <div style={{position: 'absolute', left: W * mid, top: 22 * s, width: 6 * s, height: 76 * s, marginLeft: -3 * s, background: YELLOW, transform: `scaleY(${p})`}} />
+        <div style={{position: 'absolute', left: W * mid, top: -62 * s, transform: 'translateX(-50%)', fontFamily: HEAD, fontSize: 84 * s, lineHeight: 1, color: YELLOW, opacity: p, fontVariantNumeric: 'tabular-nums'}}>{g.value}</div>
+      </div>
+      {g.label ? <div style={{marginTop: 6 * s, fontWeight: 800, fontSize: 21 * s, letterSpacing: '0.18em', textTransform: 'uppercase', textAlign: 'center', opacity: band}}>{g.label}</div> : null}
+    </div>
+  );
+};
+
+/* ----------------------------------------------------------------------------------------------- icons */
+const ICON: Record<string, string> = {
+  hook: 'M 0.62 0.08 L 0.62 0.62 C 0.62 0.86, 0.3 0.9, 0.24 0.66 L 0.36 0.6 M 0.62 0.08 m -0.06 0 l 0.12 0',
+  net: 'M 0.1 0.15 L 0.9 0.15 M 0.1 0.15 L 0.1 0.88 M 0.37 0.15 L 0.37 0.88 M 0.63 0.15 L 0.63 0.88 M 0.9 0.15 L 0.9 0.88 M 0.1 0.39 L 0.9 0.39 M 0.1 0.63 L 0.9 0.63 M 0.1 0.88 L 0.9 0.88',
+  harpoon: 'M 0.08 0.92 L 0.82 0.18 M 0.82 0.18 L 0.66 0.22 M 0.82 0.18 L 0.78 0.34 M 0.7 0.3 L 0.58 0.3 M 0.7 0.3 L 0.7 0.42',
+  tank: 'M 0.08 0.3 L 0.08 0.88 L 0.92 0.88 L 0.92 0.3 M 0.08 0.48 C 0.25 0.42, 0.4 0.54, 0.55 0.48 C 0.7 0.42, 0.8 0.52, 0.92 0.48',
+  boat: 'M 0.06 0.62 L 0.94 0.62 L 0.8 0.84 L 0.18 0.84 Z M 0.3 0.62 L 0.3 0.38 L 0.62 0.38 L 0.62 0.62 M 0.46 0.38 L 0.46 0.16',
+  bullet: 'M 0.3 0.84 L 0.3 0.42 C 0.3 0.24, 0.5 0.1, 0.5 0.1 C 0.5 0.1, 0.7 0.24, 0.7 0.42 L 0.7 0.84 Z M 0.3 0.66 L 0.7 0.66',
+  person: 'M 0.5 0.26 m -0.11 0 a 0.11 0.11 0 1 0 0.22 0 a 0.11 0.11 0 1 0 -0.22 0 M 0.5 0.38 L 0.5 0.68 M 0.28 0.48 L 0.72 0.48 M 0.5 0.68 L 0.34 0.92 M 0.5 0.68 L 0.66 0.92',
+  noattack: 'M 0.5 0.26 m -0.11 0 a 0.11 0.11 0 1 0 0.22 0 a 0.11 0.11 0 1 0 -0.22 0 M 0.5 0.38 L 0.5 0.68 M 0.28 0.48 L 0.72 0.48 M 0.5 0.68 L 0.34 0.92 M 0.5 0.68 L 0.66 0.92 M 0.1 0.1 L 0.9 0.9',
+};
+
+/** A row of simple drawn icons with labels that arrive one after another (hooks, nets, harpoons, a tank …). */
+const Icons: React.FC<{g: Gfx; c: Ctx}> = ({g, c}) => {
+  const {outp, on, t0} = life(g, c);
+  if (!on) return null;
+  const s = c.s;
+  const items: {icon: string; label: string; at?: number; u?: number; hot?: boolean}[] = g.items ?? [];
+  const size = (g.size ?? 120) * s;
+  const gap = (g.gap ?? 70) * s;
+  const W = items.length * size + (items.length - 1) * gap;
+  const x0 = (g.x ?? 0.5) * c.W - W / 2, y0 = (g.y ?? 0.36) * c.H;
+  return (
+    <div style={{position: 'absolute', left: x0, top: y0, display: 'flex', gap, opacity: 1 - outp, fontFamily: BODY, color: PAPER, textShadow: shadow}}>
+      {items.map((it, i) => {
+        const p = ramp(c.t, typeof it.at === 'number' || typeof it.u === 'number' ? c.time(it) : t0 + 0.2 + i * 0.45, 0.5, 'expo');
+        const col_ = it.hot ? YELLOW : PAPER;
+        return <div key={i} style={{width: size, textAlign: 'center', opacity: p, transform: `translateY(${(1 - p) * 30 * s}px)`}}>
+          <svg width={size} height={size} viewBox="0 0 1 1" style={{overflow: 'visible', filter: 'drop-shadow(0 2px 8px rgba(0,0,0,0.6))'}}>
+            <circle cx={0.5} cy={0.5} r={0.5} fill="rgba(5,10,16,0.55)" stroke={col_} strokeWidth={0.025} />
+            <g transform="translate(0.18 0.18) scale(0.64)"><path d={ICON[it.icon] ?? ''} fill="none" stroke={col_} strokeWidth={0.07} strokeLinecap="round" strokeLinejoin="round" /></g>
+          </svg>
+          <div style={{marginTop: 12 * s, fontWeight: 900, fontSize: 21 * s, letterSpacing: '0.14em', textTransform: 'uppercase', whiteSpace: 'nowrap', color: col_}}>{it.label}</div>
+        </div>;
+      })}
+    </div>
+  );
+};
+
 const KINDS: Record<string, React.FC<{g: Gfx; c: Ctx}>> = {tag: Tag, stamp: Stamp, line: Line, measure: Measure, title: Title, chapter: Chapter, ring: Ring, count: Count, note: Note, rows: Rows, bars: Bars,
-  dots: Dots, timeline: Timeline, gauge: Gauge, timer: Timer, versus: Versus, quote: Quote, credit: Credit, hud: Hud};
+  dots: Dots, timeline: Timeline, gauge: Gauge, timer: Timer, versus: Versus, quote: Quote, credit: Credit, hud: Hud,
+  sequence: Sequence, depth: Depth, wave: Wave, catalog: Catalog, range: Range, icons: Icons};
 
 export const GfxLayer: React.FC<{items: Gfx[]; c: Ctx}> = ({items, c}) => {
   // "dim" darkens the picture behind words that need the whole frame

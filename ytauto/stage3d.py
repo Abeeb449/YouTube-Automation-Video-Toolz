@@ -20,8 +20,10 @@ from .utils import REPO_ROOT, YtautoError, file_fingerprint, log, run, stable_ha
 MODEL_DIR = REPO_ROOT / "remotion" / "public" / "models"
 # the animals that can be exported (blender/sealife.py)
 MODELS = ("greatWhite", "orca", "orcaMale", "orcaPort", "orcaStarboard", "sevengill", "bronzeWhaler", "fishBladder",
+          "pygmyKiller", "pygmyKillerScarred", "pygmyKillerBitten", "pygmyKillerBones", "pygmyKillerGape", "pilotWhale", "falseKiller",
+          "spottedDolphin", "squid", "mackerel", "feresaSkull",
           # the same animals with fewer triangles, for shots with many of them at once
-          "greatWhiteLo", "sevengillLo", "bronzeWhalerLo")
+          "greatWhiteLo", "sevengillLo", "bronzeWhalerLo", "pygmyKillerLo", "spottedDolphinLo", "squidLo", "mackerelLo")
 
 
 def model_files(name: str) -> tuple[Path, Path]:

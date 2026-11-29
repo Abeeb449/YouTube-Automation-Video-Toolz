@@ -34,11 +34,13 @@ float ytFbm(vec2 p) { float a = 0.5; float s = 0.0; for (int i = 0; i < 4; i++) 
 `;
 
 export type EnvSpec = {
-  kind?: 'sea' | 'surface' | 'beach' | 'studio' | 'aerial' | 'map' | 'globe';
+  kind?: 'sea' | 'surface' | 'beach' | 'studio' | 'aerial' | 'map' | 'globe' | 'pool';
   /** sea: 0 = just under the surface, bright · 1 = deep and dark */
   depth?: number;
-  /** water colour: blue (open sea) · green (cold coastal water) · teal */
-  water?: 'blue' | 'green' | 'teal';
+  /** water colour: blue (open sea) · green (cold coastal water) · teal · night (the sea after dark) · murky (a marsh) */
+  water?: 'blue' | 'green' | 'teal' | 'night' | 'murky';
+  /** pool: the basin, in metres: [length along x, width along z, depth] */
+  pool?: [number, number, number];
   /** sky and light above water: day · overcast · dusk · dawn · night */
   sky?: 'day' | 'overcast' | 'dusk' | 'dawn' | 'night';
   /** sea: metres from the surface to the sea floor (none = open water) */
@@ -67,6 +69,10 @@ const WATER = {
   blue: {top: '#3fa6d6', mid: '#0c4f7c', deep: '#031a2c', glow: '#bfeaff'},
   teal: {top: '#49b6c0', mid: '#0b5a6a', deep: '#03202a', glow: '#c9f5ee'},
   green: {top: '#5fae8f', mid: '#16594f', deep: '#06211f', glow: '#d6f2c9'},
+  /** the open sea at night: the last of the light at the surface, black below */
+  night: {top: '#24466a', mid: '#06162a', deep: '#010409', glow: '#a9c6ea'},
+  /** a shallow, muddy marsh or harbour */
+  murky: {top: '#8c9a6a', mid: '#3d4a35', deep: '#141a12', glow: '#e6edc4'},
 };
 
 const SKY = {
@@ -685,5 +691,142 @@ export const buildAerial = (spec: EnvSpec): Env => {
   return {scene, shared, exposure: spec.exposure ?? 1.0, underwater: true, update: (t) => { shared.uTime.value = t; }};
 };
 
+/* ---------------------------------------------------------------------------------------------- a pool */
+/** An outdoor aquarium pool of the 1960s (Sea Life Park, Hawaii): a tiled concrete basin set into a deck, open sky.
+ * The water surface is y = 0; the basin runs from -L/2 to L/2 along x and -W/2 to W/2 along z. A camera above the
+ * water looks down through a clear, rippling surface; a camera below it sees the tiled walls through blue-green water. */
+export const buildPool = (spec: EnvSpec): Env => {
+  const scene = new THREE.Scene();
+  const [L, W, D] = spec.pool ?? [14, 8, 3.4];
+  const sk = SKY[spec.sky ?? 'day'];
+  const water = col('#2f8f9a');
+  const shared = {uTime: {value: 0}, uCaustic: {value: 0.32}, uCausticColor: {value: col('#d9fbff')}, uFogColor: {value: water.clone()}};
+  const {mesh: dome, sunDir} = skyDome(sk, shared, spec.sun);
+  scene.add(dome);
+  const rim = 0.45;                               // the deck stands this far above the water
+  // the deck: concrete round the basin, out to the horizon haze
+  const deckMat = new THREE.ShaderMaterial({
+    uniforms: {uTime: shared.uTime},
+    vertexShader: `varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragmentShader: `varying vec3 vW; ${NOISE_GLSL}
+      void main(){ vec2 g = abs(fract(vW.xz / 1.2) - 0.5); float joint = smoothstep(0.485, 0.5, max(g.x, g.y));
+        float n = ytFbm(vW.xz * 0.6); vec3 c = mix(vec3(0.66, 0.64, 0.60), vec3(0.78, 0.76, 0.72), n) * (1.0 - 0.25 * joint);
+        gl_FragColor = vec4(c, 1.0);
+#include <colorspace_fragment>
+ }`,
+  });
+  const slab = (x0: number, x1: number, z0: number, z1: number) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, 0.6, z1 - z0), deckMat);
+    m.position.set((x0 + x1) / 2, rim - 0.3, (z0 + z1) / 2);
+    scene.add(m);
+  };
+  const B = 160;
+  slab(-B, B, -B, -W / 2); slab(-B, B, W / 2, B); slab(-B, -L / 2, -W / 2, W / 2); slab(L / 2, B, -W / 2, W / 2);
+  // the basin: tiled walls and floor, lit by the caustics of the surface above
+  const tileMat = new THREE.ShaderMaterial({
+    side: THREE.DoubleSide,
+    uniforms: {uTime: shared.uTime, uDepth: {value: D}},
+    vertexShader: `varying vec3 vW; varying vec3 vN; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vN = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragmentShader: `uniform float uTime; uniform float uDepth; varying vec3 vW; varying vec3 vN; ${NOISE_GLSL} ${CAUSTIC_GLSL}
+      void main(){
+        vec2 uv = abs(vN.y) > 0.5 ? vW.xz : (abs(vN.x) > 0.5 ? vW.zy : vW.xy);
+        vec2 g = abs(fract(uv / 0.3) - 0.5); float grout = smoothstep(0.44, 0.5, max(g.x, g.y));
+        float stain = ytFbm(uv * 0.8);
+        vec3 c = mix(vec3(0.62, 0.84, 0.86), vec3(0.50, 0.72, 0.74), stain) * (1.0 - 0.22 * grout);
+        if (vW.y > 0.02) c = mix(vec3(0.72, 0.70, 0.66), vec3(0.80, 0.78, 0.74), stain);       // the coping above the water
+        float k = ytCaustic(vW.xz * 0.22 + vW.y * 0.05, uTime * 0.5) * smoothstep(0.1, -0.4, vW.y);
+        c += vec3(0.85, 1.0, 1.0) * k * 0.55;
+        c *= mix(1.0, 0.55, clamp(-vW.y / uDepth, 0.0, 1.0));          // darker toward the bottom
+        gl_FragColor = vec4(c, 1.0);
+#include <colorspace_fragment>
+      }`,
+  });
+  const wall = (w: number, h: number, x: number, y: number, z: number, ry: number) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), tileMat);
+    m.position.set(x, y, z);
+    m.rotation.y = ry;
+    scene.add(m);
+  };
+  const H = D + rim;
+  wall(L, H, 0, rim - H / 2, -W / 2, 0); wall(L, H, 0, rim - H / 2, W / 2, Math.PI);
+  wall(W, H, -L / 2, rim - H / 2, 0, Math.PI / 2); wall(W, H, L / 2, rim - H / 2, 0, -Math.PI / 2);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(L, W), tileMat);
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.y = -D;
+  scene.add(floor);
+  // the water's skin: seen from above, clear and tinted, glinting; seen from below, bright and moving
+  const surfMat = new THREE.ShaderMaterial({
+    transparent: true, side: THREE.DoubleSide, depthWrite: false,
+    uniforms: {uTime: shared.uTime, uCam: {value: new THREE.Vector3()}, uWater: {value: water}, uSky: {value: col(sk.horizon)}, uZen: {value: col(sk.zenith)}, uSun: {value: sunDir}, uSunCol: {value: col(sk.sun)}},
+    vertexShader: `varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragmentShader: `uniform float uTime; uniform vec3 uCam; uniform vec3 uWater; uniform vec3 uSky; uniform vec3 uZen; uniform vec3 uSun; uniform vec3 uSunCol; varying vec3 vW; ${NOISE_GLSL}
+      void main(){
+        vec2 q = vW.xz;
+        vec3 n = normalize(vec3((ytNoise(q * 1.3 + uTime * 0.6) - 0.5) * 0.35 + (ytNoise(q * 4.1 - uTime * 0.9) - 0.5) * 0.15, 1.0,
+                                (ytNoise(q * 1.5 - uTime * 0.5) - 0.5) * 0.35 + (ytNoise(q * 3.7 + uTime * 0.8) - 0.5) * 0.15));
+        vec3 v = normalize(uCam - vW);
+        if (uCam.y >= 0.0) {
+          float fres = 0.02 + 0.98 * pow(1.0 - max(dot(n, v), 0.0), 5.0);
+          vec3 r = reflect(-v, n);
+          vec3 sky = mix(uSky, uZen, pow(clamp(r.y, 0.0, 1.0), 0.6));
+          vec3 c = mix(uWater, sky, fres);
+          c += uSunCol * pow(max(dot(r, uSun), 0.0), 160.0) * 1.4;
+          gl_FragColor = vec4(c, clamp(0.38 + fres * 0.6, 0.0, 0.95));
+        } else {
+          float glow = 0.55 + 0.45 * ytNoise(q * 2.2 + uTime * 0.7);
+          vec3 c = mix(uWater * 1.6, vec3(0.85, 1.0, 1.0), 0.35 * glow);
+          gl_FragColor = vec4(c, 0.85);
+        }
+#include <colorspace_fragment>
+      }`,
+  });
+  const surface = new THREE.Mesh(new THREE.PlaneGeometry(L, W, 1, 1), surfMat);
+  surface.rotation.x = -Math.PI / 2;
+  surface.renderOrder = 7;
+  scene.add(surface);
+  // a white rail round the basin, and the posts that hold it
+  const railMat = new THREE.MeshStandardMaterial({color: 0xe9ecee, roughness: 0.5});
+  const rh = rim + 0.95;
+  for (const [a, b] of [[[-L / 2 - 0.6, -W / 2 - 0.6], [L / 2 + 0.6, -W / 2 - 0.6]], [[-L / 2 - 0.6, -W / 2 - 0.6], [-L / 2 - 0.6, W / 2 + 0.6]]] as [number[], number[]][]) {
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const r = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, len, 8), railMat);
+    r.position.set((a[0] + b[0]) / 2, rh, (a[1] + b[1]) / 2);
+    r.rotation.z = a[1] === b[1] ? Math.PI / 2 : 0;
+    r.rotation.x = a[0] === b[0] ? Math.PI / 2 : 0;
+    scene.add(r);
+    for (let k = 0; k <= Math.round(len / 2); k++) {
+      const f = k / Math.round(len / 2);
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.95, 6), railMat);
+      post.position.set(a[0] + (b[0] - a[0]) * f, rim + 0.47, a[1] + (b[1] - a[1]) * f);
+      scene.add(post);
+    }
+  }
+  const sun = new THREE.DirectionalLight(col(sk.sun), sk.light);
+  sun.position.copy(sunDir).multiplyScalar(80);
+  scene.add(sun);
+  const hemi = new THREE.HemisphereLight(col(sk.amb), col('#2c5a60'), 1.5);
+  scene.add(hemi);
+  const above = new THREE.FogExp2(col(sk.haze).getHex(), 0.004);
+  const below = new THREE.FogExp2(water.clone().multiplyScalar(0.75).getHex(), 0.085);
+  const {points: motes, mat: motesMat} = makeSnow(col('#d8fbff'), 160, 10, shared, 0.6);
+  scene.add(motes);
+  const env: Env = {
+    scene, shared, exposure: spec.exposure ?? 1.0, underwater: false,
+    update: (t, cam) => {
+      shared.uTime.value = t;
+      dome.position.copy(cam.position);
+      surfMat.uniforms.uCam.value.copy(cam.position);
+      const under = cam.position.y < 0;
+      scene.fog = under ? below : above;
+      motes.visible = under;
+      motesMat.uniforms.uCam.value.copy(cam.position);
+      env.underwater = under;
+      hemi.intensity = under ? 1.2 : 1.5;
+    },
+  };
+  return env;
+};
+
 export const buildEnv = (spec: EnvSpec): Env =>
-  spec.kind === 'surface' ? buildSurface(spec) : spec.kind === 'beach' ? buildBeach(spec) : spec.kind === 'studio' ? buildStudio(spec) : spec.kind === 'aerial' ? buildAerial(spec) : buildSea(spec);
+  spec.kind === 'surface' ? buildSurface(spec) : spec.kind === 'beach' ? buildBeach(spec) : spec.kind === 'studio' ? buildStudio(spec)
+    : spec.kind === 'aerial' ? buildAerial(spec) : spec.kind === 'pool' ? buildPool(spec) : buildSea(spec);

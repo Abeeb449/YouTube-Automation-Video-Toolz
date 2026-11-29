@@ -141,8 +141,11 @@ def _prepare(raw: str) -> str:
     body = [k for k, ln in enumerate(out) if ln.strip()]
     if body and any(SCENE_HEAD.match(ln) for ln in out):
         first = out[body[0]].strip()
+        nxt = out[body[1]].strip() if len(body) > 1 else ""
+        # a title may be a question ("Why … So Terrifying?") when a heading or a meta line ("Length: …") follows it
+        question = first.endswith("?") and bool(SCENE_HEAD.match(nxt) or META_LINE.match(nxt))
         if not first.startswith("#") and not SCENE_HEAD.match(first) and not META_LINE.match(first) \
-                and len(first.split()) <= 18 and not re.search(r"[.!?]$", first):
+                and len(first.split()) <= 18 and (question or not re.search(r"[.!?]$", first)):
             out[body[0]] = "# " + first
     return "\n".join(out)
 

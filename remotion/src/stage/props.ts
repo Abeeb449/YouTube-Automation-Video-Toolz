@@ -8,7 +8,8 @@ import {keyTime, ramp, rnd, V3} from './math';
 import type {Env} from './world';
 
 export type PropSpec = {
-  kind: 'boat' | 'island' | 'net' | 'denticles' | 'teeth' | 'spray' | 'longline';
+  kind: 'boat' | 'island' | 'net' | 'denticles' | 'teeth' | 'spray' | 'longline' | 'person' | 'crowd' | 'hook' | 'seine'
+    | 'hydrophones' | 'clicks' | 'tag' | 'bubbles' | 'plinth' | 'dna';
   id: string;
   pos?: V3;
   heading?: number;
@@ -111,6 +112,34 @@ const boat = (s: PropSpec): Prop => {
     g.add(person);
   }
   const points: Record<string, V3> = {deck: [0, 1.2, 0], bow: [L / 2, 0.9, 0], cabin: [L * 0.08, 2.4, 0]};
+  if (s.whaler) {               // a small harpoon whaler: a gun on a platform at the bow, a tall mast with a lookout's barrel
+    const iron = std('#3a3c3e', 0.5, {metalness: 0.5});
+    const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.3, 0.9, 10), iron);
+    ped.position.set(L * 0.42, 2.1, 0);
+    const gun = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.12, 1.4, 10), iron);
+    gun.rotation.z = -Math.PI / 2 + 0.12;
+    gun.position.set(L * 0.42 + 0.55, 2.65, 0);
+    const tall = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.09, 7.5, 8), std('#5a4a3a', 0.7));
+    tall.position.set(L * 0.2, 5.0, 0);
+    const nest = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.36, 0.8, 12, 1, true), std('#4a3d30', 0.8, {side: THREE.DoubleSide}));
+    nest.position.set(L * 0.2, 8.2, 0);
+    g.add(ped, gun, tall, nest);
+    points.gun = [L * 0.42 + 0.9, 2.7, 0];
+  }
+  if (s.cutter) {               // a coast guard cutter: a white hull with the slanted red stripe, a tall bridge
+    const red = std('#c8202a', 0.5);
+    const stripe = new THREE.Mesh(new THREE.BoxGeometry(L * 0.05, 2.0, hw * 2.05), red);
+    stripe.position.set(L * 0.28, 1.0, 0);
+    stripe.rotation.z = -0.5;
+    const narrow = new THREE.Mesh(new THREE.BoxGeometry(L * 0.015, 2.0, hw * 2.06), std('#1d3a5c', 0.5));
+    narrow.position.set(L * 0.33, 1.0, 0);
+    narrow.rotation.z = -0.5;
+    const bridge = new THREE.Mesh(new THREE.BoxGeometry(L * 0.18, 1.6, hw * 1.2), std('#f4f5f6', 0.5));
+    bridge.position.set(L * 0.1, 3.3, 0);
+    const win = new THREE.Mesh(new THREE.BoxGeometry(L * 0.185, 0.45, hw * 1.22), std('#101c24', 0.15));
+    win.position.set(L * 0.1, 3.6, 0);
+    g.add(stripe, narrow, bridge, win);
+  }
   if (s.cage) {
     const cg = new THREE.Group();
     const w = 3.2, h = 2.2, d = 1.1;
@@ -353,9 +382,325 @@ const longline = (s: PropSpec): Prop => {
   return {group: g, points: {mid: [0, -2, 0]}, update: () => undefined};
 };
 
+/* ------------------------------------------------------------------------------------------------- people */
+const JACKETS = ['#e8452c', '#f2c21c', '#2d6fb0', '#e8eef2', '#3f8f4f', '#d9772b', '#7a4fa0', '#2a2f36'];
+
+/** One person, simple and solid like a figure in a model: legs, body, head and two arms.
+ * pose: stand · reach (one arm out over the water; it is pulled back at `pullAt`) · crouch · kneel · point. */
+const figure = (pose: string, jacket: string, skin = '#c9a58a', dur = 10, s: PropSpec = {kind: 'person', id: ''}) => {
+  const g = new THREE.Group();
+  const legsM = std(s.trousers ?? '#1f2a33', 0.9);
+  const coat = std(jacket, 0.8);
+  const skinM = std(skin, 0.8);
+  const low = pose === 'crouch' ? 0.45 : pose === 'kneel' ? 0.5 : 1.0;
+  const legs = new THREE.Mesh(new THREE.CapsuleGeometry(0.12, 0.5 * low, 4, 8), legsM);
+  legs.position.y = 0.37 * low;
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.16, 0.38, 4, 8), coat);
+  body.position.y = 0.37 * low + 0.6;
+  if (pose === 'crouch' || pose === 'kneel') { body.rotation.x = 0.0; body.rotation.z = -0.5; body.position.x = 0.1; }
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.115, 12, 10), skinM);
+  head.position.set(pose === 'crouch' || pose === 'kneel' ? 0.32 : 0, body.position.y + 0.42, 0);
+  g.add(legs, body, head);
+  const arm = (side: number) => {
+    const a = new THREE.Group();
+    const upper = new THREE.Mesh(new THREE.CapsuleGeometry(0.055, 0.5, 4, 6), coat);
+    upper.position.y = -0.3;
+    const hand = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 6), skinM);
+    hand.position.y = -0.62;
+    a.add(upper, hand);
+    a.position.set(0, body.position.y + 0.22, side * 0.2);
+    g.add(a);
+    return a;
+  };
+  const right = arm(1);
+  const left = arm(-1);
+  left.rotation.z = 0.08;
+  right.rotation.z = 0.08;
+  if (pose === 'crouch' || pose === 'kneel') { left.rotation.z = right.rotation.z = 1.1; left.position.x = right.position.x = 0.3; }
+  if (pose === 'point') right.rotation.z = 1.5;
+  const t0 = s.reachAt !== undefined ? keyTime({at: s.reachAt}, dur, 0) : 0;
+  const t1 = s.pullAt !== undefined ? keyTime({at: s.pullAt}, dur, 0) : 1e9;
+  const update = (t: number) => {
+    if (pose !== 'reach') return;
+    const out = ramp(t, t0, 0.8, 'inOut') * (1 - ramp(t, t1, 0.35, 'out'));
+    right.rotation.z = 0.08 + 1.45 * out;               // the arm swings forward and up to the horizontal
+    body.rotation.z = -0.25 * out;
+    g.position.x = (s.pos?.[0] ?? 0) - 0.35 * ramp(t, t1, 0.35, 'out') * Math.cos((s.heading ?? 0) * DEG);
+  };
+  return {g, update, hand: (): V3 => [0.7, body.position.y + 0.22, 0.2]};
+};
+
+const person = (s: PropSpec, _env: Env, dur: number): Prop => {
+  const f = figure(s.pose ?? 'stand', s.jacket ?? JACKETS[0], s.skin, dur, s);
+  if (s.height) f.g.scale.setScalar(s.height / 1.75);
+  return {group: f.g, points: {head: [0, 1.6, 0], hand: f.hand(), body: [0, 1.0, 0]}, update: f.update};
+};
+
+/** Many people in an area (rescuers on a beach): standing, crouching and kneeling, each facing `face` [x, z]. */
+const crowd = (s: PropSpec, _env: Env, dur: number): Prop => {
+  const g = new THREE.Group();
+  const n = s.n ?? 40;
+  const [x0, x1] = s.x ?? [-10, 10];
+  const [z0, z1] = s.z ?? [0, 8];
+  const face: number[] | undefined = s.face;
+  const poses = s.poses ?? ['stand', 'stand', 'crouch', 'kneel', 'stand'];
+  for (let i = 0; i < n; i++) {
+    const f = figure(poses[i % poses.length], JACKETS[Math.floor(rnd(i * 2.7) * JACKETS.length)], ['#c9a58a', '#8d5e43', '#e1bfa3', '#6b4532'][i % 4], dur);
+    const x = x0 + (x1 - x0) * rnd(i * 1.37 + 0.2);
+    const z = z0 + (z1 - z0) * rnd(i * 3.11 + 0.7);
+    f.g.position.set(x, s.y ?? 0, z);
+    f.g.rotation.y = face ? Math.atan2(-(face[1] - z), face[0] - x) : rnd(i * 5.3) * 6.28;
+    f.g.scale.setScalar(0.92 + 0.16 * rnd(i * 7.1));
+    g.add(f.g);
+  }
+  return {group: g, points: {mid: [(x0 + x1) / 2, 1, (z0 + z1) / 2]}, update: () => undefined};
+};
+
+/* ----------------------------------------------------------------------------------------- fishing gear */
+/** A single fishing line hanging from the surface, with a hook (and its bait) at `depth`. */
+const hook = (s: PropSpec, env: Env): Prop => {
+  const g = new THREE.Group();
+  const D = s.depth ?? 4;
+  const lineMat = new THREE.MeshBasicMaterial({color: new THREE.Color('#e6eef0'), transparent: true, opacity: 0.8});
+  const ln = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, D, 5), lineMat);
+  ln.position.y = -D / 2;
+  const steel = std('#c9ced1', 0.25, {metalness: 0.85});
+  const bend = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.009, 6, 18, Math.PI * 1.25), steel);
+  bend.position.set(0.0, -D - 0.06, 0);
+  bend.rotation.z = Math.PI * 0.9;
+  const shank = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.12, 6), steel);
+  shank.position.set(-0.06, -D + 0.0, 0);
+  const barb = new THREE.Mesh(new THREE.ConeGeometry(0.018, 0.05, 6), steel);
+  barb.position.set(0.058, -D - 0.02, 0);
+  g.add(ln, bend, shank, barb);
+  if (s.bait !== false) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 6), std('#a9493c', 0.7)); b.position.set(0.04, -D - 0.08, 0); g.add(b); }
+  return {group: g, points: {hook: [0, -D - 0.05, 0], line: [0, -D / 2, 0]}, update: (t) => { g.rotation.z = Math.sin(t * 0.7) * 0.05; g.rotation.x = Math.sin(t * 0.53 + 1) * 0.04; void env; }};
+};
+
+const netMaterial = (env: Env, color: string, cellsX: number, cellsY: number) => new THREE.ShaderMaterial({
+  transparent: true, side: THREE.DoubleSide, depthWrite: false,
+  uniforms: {uTime: env.shared.uTime, uFog: env.shared.uFogColor, uColor: {value: new THREE.Color(color)}},
+  vertexShader: `uniform float uTime; varying vec2 vUv; varying float vDist; void main(){ vUv = uv; vec3 p = position; float hang = 1.0 - uv.y; p += normal * (sin(uTime * 0.8 + uv.x * 25.0) * 0.25 * hang); vec4 mv = modelViewMatrix * vec4(p, 1.0); vDist = -mv.z; gl_Position = projectionMatrix * mv; }`,
+  fragmentShader: `uniform vec3 uFog; uniform vec3 uColor; varying vec2 vUv; varying float vDist;
+    void main(){ vec2 cell = vec2(vUv.x * ${cellsX.toFixed(1)}, vUv.y * ${cellsY.toFixed(1)}); vec2 a = abs(fract(cell + vec2(cell.y * 0.5, 0.0)) - 0.5); float w = fwidth(cell.x) * 1.2 + 0.06;
+      float line = max(smoothstep(0.5 - w, 0.5, a.x), smoothstep(0.5 - w, 0.5, a.y)); float edge = smoothstep(0.985, 1.0, vUv.y);
+      float f = 1.0 - exp(-0.0009 * vDist * vDist); gl_FragColor = vec4(mix(uColor, uFog, clamp(f, 0.0, 1.0)), max(line * 0.75, edge) * (1.0 - 0.6 * clamp(f, 0.0, 1.0)));
+#include <colorspace_fragment>
+ }`,
+});
+
+/** A purse seine: a ring of net hanging from a circle of floats, closing round a school (radius R, depth D). */
+const seine = (s: PropSpec, env: Env): Prop => {
+  const g = new THREE.Group();
+  const R = s.radius ?? 25;
+  const D = s.depth ?? 12;
+  const geo = new THREE.CylinderGeometry(R, R * (s.purse ?? 0.75), D, 96, 6, true);
+  const sheet = new THREE.Mesh(geo, netMaterial(env, s.color ?? '#c9d6cf', (2 * Math.PI * R) / 0.6, D / 0.6));
+  sheet.position.y = -D / 2 - 0.1;
+  sheet.frustumCulled = false;
+  g.add(sheet);
+  const n = Math.round((2 * Math.PI * R) / 2.2);
+  const floats = new THREE.InstancedMesh(new THREE.SphereGeometry(0.3, 10, 8), std('#f2c21c', 0.5), n);
+  const m4 = new THREE.Matrix4();
+  for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2; m4.makeTranslation(Math.cos(a) * R, 0.0, Math.sin(a) * R); floats.setMatrixAt(i, m4); }
+  g.add(floats);
+  return {group: g, points: {mid: [0, -D / 2, 0], rim: [R, 0, 0]}, update: () => undefined};
+};
+
+/* ---------------------------------------------------------------------------------------- research gear */
+/** A string of underwater microphones (hydrophones) hanging from a buoy. */
+const hydrophones = (s: PropSpec): Prop => {
+  const g = new THREE.Group();
+  const D = s.depth ?? 14;
+  const k = s.n ?? 4;
+  const lineMat = std('#d6dadc', 0.6);
+  const ln = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, D, 5), lineMat);
+  ln.position.y = -D / 2;
+  const buoy = new THREE.Mesh(new THREE.SphereGeometry(0.35, 14, 10), std('#f2611c', 0.5));
+  buoy.position.y = 0.1;
+  g.add(ln, buoy);
+  const points: Record<string, V3> = {buoy: [0, 0.2, 0]};
+  for (let i = 0; i < k; i++) {
+    const y = -D * (i + 1) / (k + 0.5);
+    const h = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.42, 12), std('#f2c21c', 0.4, {metalness: 0.3}));
+    h.position.y = y;
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), std('#2a2f36', 0.4));
+    cap.position.y = y - 0.21;
+    g.add(h, cap);
+    points[`h${i + 1}`] = [0, y, 0];
+  }
+  points.mid = [0, -D / 2, 0];
+  return {group: g, points, update: (t) => { g.rotation.z = Math.sin(t * 0.4) * 0.02; }};
+};
+
+/** Clicks of echolocation: shells of sound that leave a point every `period` seconds between `at` and `out`, grow and
+ * fade. `dir` [x, y, z] narrows them to a forward beam (a cone of `spread` degrees). */
+const clicks = (s: PropSpec, env: Env, dur: number): Prop => {
+  const g = new THREE.Group();
+  const n = 7;
+  const spread = (s.spread ?? 60) * DEG;
+  const geo = s.dir ? new THREE.SphereGeometry(1, 40, 20, 0, Math.PI * 2, 0, spread / 2) : new THREE.SphereGeometry(1, 40, 24);
+  const shells: {m: THREE.Mesh; mat: THREE.ShaderMaterial}[] = [];
+  for (let i = 0; i < n; i++) {
+    const mat = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, fog: false,
+      uniforms: {uA: {value: 0}, uColor: {value: new THREE.Color(s.color ?? '#9fe8ff')}},
+      vertexShader: `varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`,
+      fragmentShader: `uniform float uA; uniform vec3 uColor; varying vec3 vN; varying vec3 vV; void main(){ float rim = pow(1.0 - abs(dot(vN, vV)), 3.0); gl_FragColor = vec4(uColor, uA * (0.04 + 0.96 * rim));
+#include <colorspace_fragment>
+ }`,
+    });
+    const m = new THREE.Mesh(geo, mat);
+    if (s.dir) m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(...(s.dir as V3)).normalize());
+    m.frustumCulled = false;
+    g.add(m);
+    shells.push({m, mat});
+  }
+  const t0 = keyTime(s, dur, 0);
+  const t1 = s.out !== undefined ? keyTime({at: s.out}, dur, dur) : dur;
+  const period = s.period ?? 0.45;
+  const range = s.range ?? 12;
+  const speed = s.speed ?? 9;
+  return {group: g, points: {}, update: (t) => {
+    const last = Math.floor((t - t0) / period);
+    for (let i = 0; i < n; i++) {
+      const k = last - i;
+      const born = t0 + k * period;
+      const age = t - born;
+      const r = age * speed;
+      const alive = k >= 0 && born <= t1 && age >= 0 && r < range;
+      shells[i].m.visible = alive;
+      if (!alive) continue;
+      shells[i].m.scale.setScalar(Math.max(0.05, r));
+      shells[i].mat.uniforms.uA.value = (s.strength ?? 0.8) * (1 - r / range) * ramp(age, 0, 0.05, 'out');
+    }
+    void env;
+  }};
+};
+
+/** A satellite tag: a small dark body with a thin antenna. Put it on an animal with `on: {actor, point}`; at `dropAt`
+ * it comes off and sinks away. */
+const tag = (s: PropSpec, _env: Env, dur: number): Prop => {
+  const g = new THREE.Group();
+  const inner = new THREE.Group();
+  const k = s.size ?? 1;
+  const body = new THREE.Mesh(new THREE.BoxGeometry(0.16 * k, 0.06 * k, 0.07 * k), std('#1d2024', 0.4));
+  const ant = new THREE.Mesh(new THREE.CylinderGeometry(0.005 * k, 0.005 * k, 0.28 * k, 5), std('#2a2f36', 0.4));
+  ant.position.set(-0.04 * k, 0.15 * k, 0);
+  ant.rotation.z = 0.35;
+  const dot = new THREE.Mesh(new THREE.SphereGeometry(0.018 * k, 8, 6), new THREE.MeshBasicMaterial({color: new THREE.Color('#ff3b2f')}));
+  dot.position.set(0.05 * k, 0.035 * k, 0);
+  inner.add(body, ant, dot);
+  g.add(inner);
+  const td = s.dropAt !== undefined ? keyTime({at: s.dropAt}, dur, 1e9) : 1e9;
+  return {group: g, points: {tag: [0, 0.05, 0]}, update: (t) => {
+    const d = Math.max(0, t - td);
+    inner.position.set(-0.4 * d, -0.9 * d - 0.6 * d * d, 0.15 * d);
+    inner.rotation.set(d * 2.1, d * 1.3, d * 2.7);
+    (dot.material as THREE.MeshBasicMaterial).color.setHex(Math.floor(t * 2) % 2 ? 0xff3b2f : 0x5a1a16);
+  }};
+};
+
+/** Bubbles rising from a point (air forced out through a blowhole) between `at` and `out`. */
+const bubbles = (s: PropSpec, _env: Env, dur: number): Prop => {
+  const g = new THREE.Group();
+  const n = s.n ?? 160;
+  const pos = new Float32Array(n * 3);
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const mat = new THREE.PointsMaterial({color: 0xeaf8ff, size: s.size ?? 0.07, transparent: true, opacity: 0.85, depthWrite: false});
+  const pts = new THREE.Points(geo, mat);
+  pts.frustumCulled = false;
+  g.add(pts);
+  const t0 = keyTime(s, dur, 0);
+  const t1 = s.out !== undefined ? keyTime({at: s.out}, dur, dur) : dur;
+  return {group: g, points: {}, update: (t) => {
+    for (let i = 0; i < n; i++) {
+      const born = t0 + rnd(i * 1.9) * Math.max(0.1, t1 - t0);
+      const age = t - born;
+      if (age < 0 || age > 3) { pos[i * 3 + 1] = -999; continue; }
+      const w = 0.08 + 0.12 * rnd(i * 3.3);
+      pos[i * 3] = Math.sin(age * 6 + i) * w + (rnd(i * 5.1) - 0.5) * 0.12;
+      pos[i * 3 + 1] = age * (0.9 + 0.6 * rnd(i * 2.2));
+      pos[i * 3 + 2] = Math.cos(age * 5 + i) * w + (rnd(i * 6.7) - 0.5) * 0.12;
+    }
+    geo.attributes.position.needsUpdate = true;
+  }};
+};
+
+/** A museum plinth: a pale block with a dark top and a small brass label on its front. */
+const plinth = (s: PropSpec): Prop => {
+  const g = new THREE.Group();
+  const w = s.width ?? 1.2, h = s.height ?? 1.0, d = s.depth ?? 0.8;
+  const block = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), std(s.color ?? '#d9d2c3', 0.85));
+  block.position.y = h / 2;
+  const top = new THREE.Mesh(new THREE.BoxGeometry(w * 1.04, 0.05, d * 1.04), std('#2a2420', 0.6));
+  top.position.y = h + 0.025;
+  const label = new THREE.Mesh(new THREE.BoxGeometry(w * 0.35, 0.12, 0.01), std('#b08d3c', 0.3, {metalness: 0.8}));
+  label.position.set(0, h * 0.82, d / 2 + 0.006);
+  g.add(block, top, label);
+  return {group: g, points: {top: [0, h + 0.05, 0], label: [0, h * 0.82, d / 2]}, update: () => undefined};
+};
+
+/** A stretch of DNA: the twisted ladder, turning slowly. `marks` (rung numbers) light up at `markAt`; the rung at
+ * `gap` fades away at `gapAt` (a letter missing from the code). */
+const dna = (s: PropSpec, _env: Env, dur: number): Prop => {
+  const g = new THREE.Group();
+  const n = s.n ?? 24;
+  const step = 0.34, r = 1.0, turn = 0.62;
+  const ballGeo = new THREE.SphereGeometry(0.12, 12, 10);
+  const back = std('#cfe6f2', 0.3, {emissive: new THREE.Color('#1c4a62'), emissiveIntensity: 0.6});
+  const pal = ['#2d6fb0', '#e8452c', '#3f8f4f', '#f2c21c'];
+  const rungs: {mesh: THREE.Mesh; mat: THREE.MeshStandardMaterial; base: THREE.Color}[] = [];
+  const marks: number[] = s.marks ?? [];
+  // the two backbones: smooth tubes winding round each other
+  for (const sign of [1, -1]) {
+    const pts: THREE.Vector3[] = [];
+    for (let k = 0; k <= (n - 1) * 6; k++) {
+      const i = k / 6;
+      const a = i * turn;
+      pts.push(new THREE.Vector3((i - (n - 1) / 2) * step, sign * Math.cos(a) * r, sign * Math.sin(a) * r));
+    }
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), (n - 1) * 12, 0.07, 10, false), back));
+  }
+  for (let i = 0; i < n; i++) {
+    const a = i * turn;
+    const x = (i - (n - 1) / 2) * step;
+    const p1 = new THREE.Vector3(x, Math.cos(a) * r, Math.sin(a) * r);
+    const p2 = new THREE.Vector3(x, -Math.cos(a) * r, -Math.sin(a) * r);
+    for (const p of [p1, p2]) { const b = new THREE.Mesh(ballGeo, back); b.position.copy(p); g.add(b); }
+    const base = new THREE.Color(pal[Math.floor(rnd(i * 4.7) * 4)]);
+    const mat = std('#ffffff', 0.4, {color: base.clone(), emissive: base.clone(), emissiveIntensity: 0.25});
+    const rung = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2 * r, 8), mat);
+    rung.position.set(x, 0, 0);
+    rung.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), p1.clone().sub(p2).normalize());
+    g.add(rung);
+    rungs.push({mesh: rung, mat, base});
+  }
+  const tm = s.markAt !== undefined ? keyTime({at: s.markAt}, dur, 0) : 1e9;
+  const tg = s.gapAt !== undefined ? keyTime({at: s.gapAt}, dur, 0) : 1e9;
+  const hot = new THREE.Color('#FDE302');
+  return {group: g, points: {mid: [0, 0, 0], left: [-(n - 1) / 2 * step, 0, 0]}, update: (t) => {
+    g.rotation.x = t * (s.spin ?? 0.35);
+    rungs.forEach((rg, i) => {
+      if (marks.includes(i)) {
+        const k = ramp(t, tm + marks.indexOf(i) * 0.18, 0.4, 'out');
+        rg.mat.color.copy(rg.base).lerp(hot, k);
+        rg.mat.emissive.copy(rg.base).lerp(hot, k);
+        rg.mat.emissiveIntensity = 0.25 + 1.2 * k * (0.75 + 0.25 * Math.sin(t * 5));
+        rg.mesh.scale.set(1 + 0.6 * k, 1, 1 + 0.6 * k);
+      }
+      if (i === s.gap) { const k = ramp(t, tg, 0.6, 'inOut'); rg.mesh.visible = k < 0.98; rg.mesh.scale.setScalar(1 - k); }
+    });
+  }};
+};
+
 export const buildProp = (s: PropSpec, env: Env, dur: number): Prop => {
   const p = s.kind === 'boat' ? boat(s) : s.kind === 'island' ? island(s, env) : s.kind === 'net' ? net(s, env) : s.kind === 'denticles' ? denticles(s)
-    : s.kind === 'teeth' ? teeth(s, env, dur) : s.kind === 'longline' ? longline(s) : spray(s, env, dur);
+    : s.kind === 'teeth' ? teeth(s, env, dur) : s.kind === 'longline' ? longline(s) : s.kind === 'person' ? person(s, env, dur)
+    : s.kind === 'crowd' ? crowd(s, env, dur) : s.kind === 'hook' ? hook(s, env) : s.kind === 'seine' ? seine(s, env)
+    : s.kind === 'hydrophones' ? hydrophones(s) : s.kind === 'clicks' ? clicks(s, env, dur) : s.kind === 'tag' ? tag(s, env, dur)
+    : s.kind === 'bubbles' ? bubbles(s, env, dur) : s.kind === 'plinth' ? plinth(s) : s.kind === 'dna' ? dna(s, env, dur) : spray(s, env, dur);
   if (s.pos) p.group.position.set(s.pos[0], s.pos[1], s.pos[2]);
   if (s.heading) p.group.rotation.y = s.heading * DEG;
   if (s.tilt) p.group.rotation.x = s.tilt * DEG;

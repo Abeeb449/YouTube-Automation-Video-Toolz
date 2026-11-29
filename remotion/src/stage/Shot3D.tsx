@@ -48,6 +48,8 @@ export type Shot3DProps = BaseProps & {
   exit?: 'cut' | 'fade' | 'dip';
   /** letterbox bars (a wide, film-like frame) */
   bars?: boolean;
+  /** the look of the picture: archive (old film: warm monochrome, grain, a faint flicker) for events of long ago */
+  grade?: 'archive';
 };
 
 const FONTS: [string, string, string, string][] = [
@@ -56,7 +58,7 @@ const FONTS: [string, string, string, string][] = [
   ['Anton', '400', 'normal', 'fonts/anton.woff2'],
 ];
 
-type World = {env: Env; actors: Record<string, Actor>; things: Record<string, Prop>; camera: THREE.PerspectiveCamera; renderer: THREE.WebGLRenderer};
+type World = {env: Env; actors: Record<string, Actor>; things: Record<string, Prop>; specs: Record<string, PropSpec>; camera: THREE.PerspectiveCamera; renderer: THREE.WebGLRenderer};
 
 export const Shot3D: React.FC<Shot3DProps> = (props) => {
   const frame = useCurrentFrame();
@@ -82,10 +84,12 @@ export const Shot3D: React.FC<Shot3DProps> = (props) => {
       renderer.toneMappingExposure = env.exposure;
       renderer.localClippingEnabled = true;
       const things: Record<string, Prop> = {};
+      const specs: Record<string, PropSpec> = {};
       for (const ps of props.props ?? []) {
         const pr = buildProp(ps, env, dur);
         env.scene.add(pr.group);
         things[ps.id] = pr;
+        specs[ps.id] = ps;
       }
       const loaded: Record<string, Loaded> = await loadModels(props.models ?? {}, (p) => staticFile(p));
       await fonts;
@@ -101,7 +105,7 @@ export const Shot3D: React.FC<Shot3DProps> = (props) => {
       if (dead) return;
       // compile every material before the first frame is asked for
       renderer.compile(env.scene, camera);
-      setWorld({env, actors, things, camera, renderer});
+      setWorld({env, actors, things, specs, camera, renderer});
     })().catch((err) => { console.error(err); throw err; });
     return () => { dead = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -110,9 +114,22 @@ export const Shot3D: React.FC<Shot3DProps> = (props) => {
   // everything in the shot at this moment (a pure function of the frame)
   const ctx: Ctx | null = useMemo(() => {
     if (!world) return null;
-    const {env, actors, things, camera} = world;
+    const {env, actors, things, specs, camera} = world;
     for (const a of Object.values(actors)) a.update(t);
-    for (const th of Object.values(things)) th.update(t);
+    for (const [id, th] of Object.entries(things)) {
+      const sp = specs[id];
+      // a thing can ride on an animal (a tag on a fin), and can come and go on the narrator's words
+      if (sp.on && actors[sp.on.actor]) {
+        const ac = actors[sp.on.actor];
+        th.group.position.copy(ac.point(sp.on.point));
+        th.group.quaternion.copy(ac.group.quaternion);
+        if (sp.on.offset) th.group.position.add(new THREE.Vector3(...(sp.on.offset as V3)).applyQuaternion(ac.group.quaternion));
+      }
+      const show = sp.showAt !== undefined ? keyTime({at: sp.showAt}, dur, 0) : -1;
+      const hide = sp.hideAt !== undefined ? keyTime({at: sp.hideAt}, dur, 1e9) : 1e9;
+      th.group.visible = t >= show && t < hide;
+      th.update(t);
+    }
     const genv = env as GeoEnv;
     const keysSpec: CamKey[] = props.camera?.length ? props.camera : [{u: 0, pos: [0, -4, 16] as V3}];
     const keys: Key<number[]>[] = keysSpec.map((k, i) => {
@@ -178,9 +195,20 @@ export const Shot3D: React.FC<Shot3DProps> = (props) => {
   if (exit !== 'cut') black = Math.max(black, ramp(t, dur - (exit === 'dip' ? 0.45 : 0.7), exit === 'dip' ? 0.45 : 0.7, 'soft'));
   const s = width / 1920;
   const under = world?.env.underwater;
+  const archive = props.grade === 'archive';
+  const flicker = archive ? 1 + 0.035 * noise1(t * 9, 11) : 1;
   return (
     <AbsoluteFill style={{background: '#02060a'}}>
-      <canvas ref={canvas} width={width} height={height} style={{position: 'absolute', width: '100%', height: '100%'}} />
+      <canvas ref={canvas} width={width} height={height} style={{position: 'absolute', width: '100%', height: '100%',
+        filter: archive ? `sepia(0.62) saturate(0.7) contrast(1.12) brightness(${(0.94 * flicker).toFixed(3)})` : undefined}} />
+      {archive ? (<>
+        {/* film grain that changes every frame, and the darker, softer corners of an old lens */}
+        <svg width={width} height={height} style={{position: 'absolute', left: 0, top: 0, mixBlendMode: 'overlay', opacity: 0.32}}>
+          <filter id={`grain${frame % 24}`}><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves={2} seed={frame % 97} stitchTiles="stitch" /><feColorMatrix type="saturate" values="0" /></filter>
+          <rect width="100%" height="100%" filter={`url(#grain${frame % 24})`} />
+        </svg>
+        <AbsoluteFill style={{pointerEvents: 'none', background: 'radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 45%, rgba(20,12,4,0.55) 100%)'}} />
+      </>) : null}
       {/* the lens: darker corners, and under water a little veil of depth */}
       <AbsoluteFill style={{pointerEvents: 'none', background: `radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 52%, rgba(0,4,10,${under ? 0.5 : 0.4}) 100%)`}} />
       {ctx && props.gfx?.length ? <GfxLayer items={props.gfx} c={ctx} /> : null}

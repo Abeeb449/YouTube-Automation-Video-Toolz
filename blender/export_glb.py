@@ -38,10 +38,39 @@ POINTS = {
     "bronzeWhaler": {"nose": (2.0, 0, 0), "eye": (1.66, 0.14, 0.05), "dorsal": (0.3, 0, 0.6), "tail": (-1.9, 0, 0.6), "flank": (0.3, 0.26, 0)},
     "fishBladder": {"nose": (2.0, 0, 0), "bladder": (0.2, 0, 0.21), "eye": (1.62, 0.165, 0.10)},
 }
+POINTS.update({
+    "pygmyKiller": {"nose": (2.0, 0, -0.03), "chin": (1.97, 0, -0.09), "lips": (1.88, 0.10, -0.07), "mouth": (1.72, 0.20, -0.05),
+                    "scar": (1.72, 0.20, -0.06), "teeth": (1.80, 0.12, -0.08), "eye": (1.47, 0.245, 0.015), "melon": (1.86, 0, 0.12),
+                    "head": (1.6, 0, 0.18), "blowhole": (1.25, 0, 0.33), "back": (0.9, 0, 0.38), "dorsal": (-0.22, 0, 0.80),
+                    "dorsalBase": (0.05, 0, 0.37), "dorsalEdge": (-0.24, 0, 0.62), "flank": (0.2, 0.36, 0.0), "belly": (0.2, 0, -0.37),
+                    "throat": (1.2, 0, -0.27), "genital": (-0.52, 0, -0.31), "flipper": (0.68, 0.75, -0.46), "fluke": (-1.95, 0.40, 0.05),
+                    "tail": (-1.5, 0, 0.10), "skull": (1.45, 0, 0.05), "spine": (0.2, 0, 0.11), "ribs": (0.55, 0.25, -0.05),
+                    "bite": (-0.15, 0.33, -0.02)},
+    "pilotWhale": {"nose": (2.0, 0, 0.03), "melon": (1.90, 0, 0.25), "head": (1.6, 0, 0.25), "mouth": (1.85, 0.15, -0.12),
+                   "eye": (1.50, 0.285, 0.05), "dorsal": (0.25, 0, 0.78), "dorsalBase": (0.70, 0, 0.44), "back": (1.2, 0, 0.40),
+                   "flank": (0.4, 0.39, 0.0), "belly": (0.4, 0, -0.40), "flipper": (0.55, 0.95, -0.55), "fluke": (-2.05, 0.50, 0.05),
+                   "tail": (-1.5, 0, 0.10), "saddle": (-0.10, 0.20, 0.40)},
+    "falseKiller": {"nose": (2.0, 0, -0.035), "head": (1.7, 0, 0.10), "mouth": (1.80, 0.12, -0.06), "eye": (1.52, 0.20, 0.01),
+                    "dorsal": (-0.30, 0, 0.70), "dorsalBase": (0.0, 0, 0.33), "back": (0.8, 0, 0.33), "flipper": (0.75, 0.78, -0.43),
+                    "flank": (0.3, 0.30, 0.0), "belly": (0.3, 0, -0.30), "fluke": (-1.94, 0.44, 0.05), "tail": (-1.4, 0, 0.08)},
+    "spottedDolphin": {"nose": (2.0, 0, -0.035), "beak": (1.85, 0, -0.03), "melon": (1.50, 0, 0.15), "eye": (1.42, 0.17, 0.02),
+                       "dorsal": (-0.28, 0, 0.72), "back": (0.7, 0, 0.33), "flank": (0.4, 0.28, 0.0), "spots": (0.2, 0.27, 0.05),
+                       "belly": (0.4, 0, -0.28), "flipper": (0.66, 0.55, -0.37), "fluke": (-1.80, 0.40, 0.05)},
+    "squid": {"tip": (2.0, 0, 0), "mantle": (1.0, 0, 0.29), "fin": (1.6, 0.30, 0), "head": (-0.5, 0, 0.2), "eye": (-0.52, 0.215, 0.04),
+              "arms": (-1.4, 0, 0)},
+    "mackerel": {"nose": (2.0, 0, 0), "eye": (1.62, 0.12, 0.08), "back": (0.6, 0, 0.33), "flank": (0.5, 0.22, 0.0),
+                 "belly": (0.5, 0, -0.30), "tail": (-1.9, 0, 0.4)},
+    "feresaSkull": {"tip": (2.0, 0, -0.06), "beak": (1.3, 0, 0.08), "teeth": (1.40, 0.33, -0.20), "upperTeeth": (1.30, 0.42, -0.20),
+                    "lowerTeeth": (1.20, 0.44, -0.14), "orbit": (0.02, 1.0, 0.12), "nares": (-0.32, 0, 0.95), "braincase": (-0.9, 0, 1.1),
+                    "jaw": (0.6, 0.70, -0.35), "back": (-1.8, 0, 0.30)},
+})
+for _v in ("pygmyKillerScarred", "pygmyKillerBitten", "pygmyKillerBones", "pygmyKillerGape"):
+    POINTS[_v] = POINTS["pygmyKiller"]
 POINTS["orcaMale"] = {**POINTS["orca"], "dorsal": (0.14, 0, 1.24)}
 POINTS["orcaPort"] = {**POINTS["orca"], "dorsal": (0.2, 0.42, 0.74)}
 POINTS["orcaStarboard"] = {**POINTS["orca"], "dorsal": (0.2, -0.42, 0.74)}
-SEPARATE = ("liver", "bladder")          # parts kept as their own objects (shown, hidden or lit by the scene)
+SEPARATE = ("liver", "bladder", "skeleton")   # parts kept as their own objects (shown, hidden or lit by the scene)
+PART_COLOUR = {"liver": (0.80, 0.42, 0.10, 1.0), "bladder": (0.86, 0.94, 0.97, 1.0), "skeleton": (0.93, 0.89, 0.80, 1.0)}
 
 
 def main():
@@ -145,7 +174,7 @@ def main():
         part.name = kind
         plain = bpy.data.materials.new(kind)
         plain.use_nodes = True
-        col = (0.80, 0.42, 0.10, 1.0) if kind == "liver" else (0.86, 0.94, 0.97, 1.0)
+        col = PART_COLOUR.get(kind, (0.86, 0.94, 0.97, 1.0))
         plain.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = col
         part.data.materials.clear()
         part.data.materials.append(plain)
