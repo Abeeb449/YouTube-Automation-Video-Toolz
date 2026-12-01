@@ -134,6 +134,8 @@ const partMaterial = (u: ActorUniforms, color: string) => {
 };
 
 const DEG = Math.PI / 180;
+/** The colour each inner part glows in unless a shot names another. */
+const PART_COLOURS: Record<string, string> = {liver: '#f08a1e', spermaceti: '#f6a531', junk: '#ffd27a', necrosis: '#ff4f1f', skeleton: '#e6f6ff'};
 
 export class Actor {
   group = new THREE.Group();
@@ -171,7 +173,7 @@ export class Actor {
       m.frustumCulled = false;
       const part = model.meta.parts.find((p) => m.name.startsWith(p) || (m.parent?.name ?? '').startsWith(p));
       if (part) {
-        const mat = partMaterial(this.u, spec.parts?.[part]?.color ?? (part === 'liver' ? '#f08a1e' : '#e6f6ff'));
+        const mat = partMaterial(this.u, spec.parts?.[part]?.color ?? PART_COLOURS[part] ?? '#e6f6ff');
         m.material = mat;
         m.visible = false;
         m.renderOrder = 2;

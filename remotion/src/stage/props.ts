@@ -6,10 +6,11 @@
 import * as THREE from 'three';
 import {keyTime, ramp, rnd, V3} from './math';
 import type {Env} from './world';
+import {book, camrig, whaleboat, whaleship} from './ships';
 
 export type PropSpec = {
   kind: 'boat' | 'island' | 'net' | 'denticles' | 'teeth' | 'spray' | 'longline' | 'person' | 'crowd' | 'hook' | 'seine'
-    | 'hydrophones' | 'clicks' | 'tag' | 'bubbles' | 'plinth' | 'dna' | 'reeds';
+    | 'hydrophones' | 'clicks' | 'tag' | 'bubbles' | 'plinth' | 'dna' | 'reeds' | 'whaleship' | 'whaleboat' | 'camrig' | 'book' | 'blow';
   id: string;
   pos?: V3;
   heading?: number;
@@ -21,6 +22,23 @@ export type PropSpec = {
 export type Prop = {group: THREE.Group; update: (t: number) => void; points: Record<string, V3>};
 
 const DEG = Math.PI / 180;
+
+/** A soft round dot (bright centre fading to clear) for spray, mist and bubbles drawn as points: never a square. */
+let dotTex: THREE.Texture | null = null;
+export const softDot = (): THREE.Texture => {
+  if (dotTex) return dotTex;
+  const c = document.createElement('canvas');
+  c.width = c.height = 64;
+  const x = c.getContext('2d')!;
+  const gr = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0, 'rgba(255,255,255,1)');
+  gr.addColorStop(0.45, 'rgba(255,255,255,0.75)');
+  gr.addColorStop(1, 'rgba(255,255,255,0)');
+  x.fillStyle = gr;
+  x.fillRect(0, 0, 64, 64);
+  dotTex = new THREE.CanvasTexture(c);
+  return dotTex;
+};
 const std = (color: string, rough = 0.7, extra: Partial<THREE.MeshStandardMaterialParameters> = {}) => new THREE.MeshStandardMaterial({color: new THREE.Color(color), roughness: rough, ...extra});
 
 /** A small cage-diving boat seen from above or below the water; `cage: true` hangs the steel cage at its side. */
@@ -340,7 +358,7 @@ const spray = (s: PropSpec, _env: Env, dur: number): Prop => {
   }
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  const mat = new THREE.PointsMaterial({color: 0xffffff, size: 0.22, transparent: true, opacity: 0.9, depthWrite: false});
+  const mat = new THREE.PointsMaterial({color: 0xffffff, size: 0.34, transparent: true, opacity: 0.9, depthWrite: false, map: softDot()});
   const pts = new THREE.Points(geo, mat);
   pts.frustumCulled = false;
   g.add(pts);
@@ -355,6 +373,47 @@ const spray = (s: PropSpec, _env: Env, dur: number): Prop => {
     }
     geo.attributes.position.needsUpdate = true;
     mat.opacity = 0.9 * (1 - ramp(t, t0 + 1.6, 1.5, 'soft'));
+  }};
+};
+
+/** A whale's blow: a cloud of mist breathed out of the blowhole. A sperm whale's single blowhole is at the front of
+ * its head on the left, so its blow slants forward and to the left (`lean` degrees forward, `left` degrees left;
+ * ride it on the whale: on {actor, point: blowhole}). One blow at each time in `times` (seconds). */
+const blow = (s: PropSpec, _env: Env, dur: number): Prop => {
+  const g = new THREE.Group();
+  const n = s.n ?? 700;
+  const pos = new Float32Array(n * 3);
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const mat = new THREE.PointsMaterial({color: 0xf4f8fa, size: s.size ?? 0.6, transparent: true, opacity: 0.55, depthWrite: false, sizeAttenuation: true, map: softDot()});
+  const pts = new THREE.Points(geo, mat);
+  pts.frustumCulled = false;
+  g.add(pts);
+  const lean = (s.lean ?? 45) * DEG, left = (s.left ?? 18) * DEG;
+  const dir = new THREE.Vector3(Math.sin(lean) * Math.cos(left), Math.cos(lean), -Math.sin(lean) * Math.sin(left)).normalize();
+  const times: number[] = (s.times ?? [s.at ?? 0]).map((x: number) => keyTime({at: x}, dur, 0));
+  const vel: number[] = [];
+  for (let i = 0; i < n; i++) {
+    const sp = (6 + 7 * rnd(i * 2.3)) * (s.power ?? 1);
+    const jx = (rnd(i * 3.7) - 0.5) * 0.45, jy = (rnd(i * 5.1) - 0.5) * 0.3, jz = (rnd(i * 7.3) - 0.5) * 0.45;
+    vel.push((dir.x + jx) * sp, (dir.y + jy) * sp, (dir.z + jz) * sp);
+  }
+  return {group: g, points: {}, update: (t) => {
+    let t0 = -1;
+    for (const x of times) if (t >= x) t0 = x;
+    const dt = t - t0;
+    pts.visible = t0 >= 0 && dt < 4.5;
+    if (!pts.visible) return;
+    for (let i = 0; i < n; i++) {
+      const d = Math.max(0, dt - rnd(i * 9.1) * 0.7);          // breathed out over most of a second
+      const drag = (1 - Math.exp(-d * 1.6)) / 1.6;
+      pos[i * 3] = vel[i * 3] * drag + (s.wind ?? 0.6) * d;
+      pos[i * 3 + 1] = vel[i * 3 + 1] * drag - 0.35 * d * d;
+      pos[i * 3 + 2] = vel[i * 3 + 2] * drag;
+    }
+    geo.attributes.position.needsUpdate = true;
+    mat.size = (s.size ?? 0.6) * (1 + dt * 0.9);
+    mat.opacity = 0.6 * ramp(t, t0, 0.15, 'out') * (1 - ramp(t, t0 + 1.2, 3.0, 'soft'));
   }};
 };
 
@@ -612,7 +671,7 @@ const bubbles = (s: PropSpec, _env: Env, dur: number): Prop => {
   const pos = new Float32Array(n * 3);
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  const mat = new THREE.PointsMaterial({color: 0xeaf8ff, size: s.size ?? 0.07, transparent: true, opacity: 0.85, depthWrite: false});
+  const mat = new THREE.PointsMaterial({color: 0xeaf8ff, size: (s.size ?? 0.07) * 1.6, transparent: true, opacity: 0.85, depthWrite: false, map: softDot()});
   const pts = new THREE.Points(geo, mat);
   pts.frustumCulled = false;
   g.add(pts);
@@ -761,7 +820,8 @@ export const buildProp = (s: PropSpec, env: Env, dur: number): Prop => {
     : s.kind === 'crowd' ? crowd(s, env, dur) : s.kind === 'hook' ? hook(s, env) : s.kind === 'seine' ? seine(s, env)
     : s.kind === 'hydrophones' ? hydrophones(s) : s.kind === 'clicks' ? clicks(s, env, dur) : s.kind === 'tag' ? tag(s, env, dur)
     : s.kind === 'bubbles' ? bubbles(s, env, dur) : s.kind === 'plinth' ? plinth(s) : s.kind === 'dna' ? dna(s, env, dur)
-    : s.kind === 'reeds' ? reeds(s) : spray(s, env, dur);
+    : s.kind === 'reeds' ? reeds(s) : s.kind === 'whaleship' ? whaleship(s, env, dur) : s.kind === 'whaleboat' ? whaleboat(s, env, dur)
+    : s.kind === 'camrig' ? camrig(s, env, dur) : s.kind === 'book' ? book(s, env, dur) : s.kind === 'blow' ? blow(s, env, dur) : spray(s, env, dur);
   if (s.pos) p.group.position.set(s.pos[0], s.pos[1], s.pos[2]);
   if (s.heading) p.group.rotation.y = s.heading * DEG;
   if (s.tilt) p.group.rotation.x = s.tilt * DEG;

@@ -69,8 +69,38 @@ for _v in ("pygmyKillerScarred", "pygmyKillerBitten", "pygmyKillerBones", "pygmy
 POINTS["orcaMale"] = {**POINTS["orca"], "dorsal": (0.14, 0, 1.24)}
 POINTS["orcaPort"] = {**POINTS["orca"], "dorsal": (0.2, 0.42, 0.74)}
 POINTS["orcaStarboard"] = {**POINTS["orca"], "dorsal": (0.2, -0.42, 0.74)}
-SEPARATE = ("liver", "bladder", "skeleton")   # parts kept as their own objects (shown, hidden or lit by the scene)
-PART_COLOUR = {"liver": (0.80, 0.42, 0.10, 1.0), "bladder": (0.86, 0.94, 0.97, 1.0), "skeleton": (0.93, 0.89, 0.80, 1.0)}
+_SPERM = {"nose": (2.0, 0, 0.06), "forehead": (1.99, 0, 0.18), "head": (1.6, 0, 0.37), "blowhole": (1.925, 0.10, 0.36),
+          "eye": (1.03, 0.322, -0.175), "jaw": (1.5, 0, -0.34), "jawTip": (1.87, 0, -0.322), "teeth": (1.5, 0.04, -0.29),
+          "mouth": (1.25, 0.30, -0.30), "lips": (1.6, 0.06, -0.32), "flipper": (0.66, 0.55, -0.41), "back": (0.4, 0, 0.385),
+          "hump": (-0.70, 0, 0.415), "knuckles": (-1.25, 0, 0.13), "flank": (0.2, 0.37, 0.0), "wrinkles": (0.15, 0.36, 0.12),
+          "belly": (0.3, 0, -0.40), "fluke": (-2.0, 0.46, 0.035), "flukeTip": (-1.99, 0.54, 0.038), "tail": (-1.6, 0, 0.1),
+          "scars": (1.75, 0.27, 0.14), "spermaceti": (1.45, 0, 0.20), "junk": (1.5, 0, -0.12), "skull": (0.93, 0, 0.02),
+          "spine": (0.0, 0, 0.07), "ribs": (0.4, 0.30, -0.05), "necrosis": (0.62, 0.05, 0.09)}
+
+
+def _sperm_points(head=1.0, gape=0.0):
+    import math as _m
+    hx = sealife._sperm_x(head)
+    pts = {k: (hx(x), y, z) for k, (x, y, z) in _SPERM.items()}
+    if gape:                        # the jaw and its teeth swung down about the corner of the mouth
+        a, hxp, hz = _m.radians(gape), hx(0.97), -0.34
+        for k in ("jaw", "jawTip", "teeth", "lips"):
+            x, y, z = pts[k]
+            dx, dz = x - hxp, z - hz
+            pts[k] = (hxp + dx * _m.cos(a) + dz * _m.sin(a), y, hz - dx * _m.sin(a) + dz * _m.cos(a))
+        pts["palate"] = (hx(1.5), 0, -0.30)
+    return pts
+
+
+POINTS.update({
+    "spermWhale": _sperm_points(), "spermWhaleScarred": _sperm_points(), "spermWhaleOrgans": _sperm_points(),
+    "spermWhaleBones": _sperm_points(), "spermWhaleFemale": _sperm_points(0.8), "spermWhaleGape": _sperm_points(gape=32.0),
+    "giantSquid": {"tip": (2.0, 0, 0), "mantle": (1.4, 0, 0.11), "fin": (1.9, 0.07, 0.0), "head": (0.9, 0, 0.09),
+                   "eye": (0.885, 0.088, 0.02), "arms": (0.35, 0, 0.0), "tentacles": (-0.9, 0, 0.0), "club": (-2.15, 0, 0.0)},
+})
+SEPARATE = ("liver", "bladder", "skeleton", "spermaceti", "junk", "necrosis")   # parts kept as their own objects (shown, hidden or lit by the scene)
+PART_COLOUR = {"liver": (0.80, 0.42, 0.10, 1.0), "bladder": (0.86, 0.94, 0.97, 1.0), "skeleton": (0.93, 0.89, 0.80, 1.0),
+               "spermaceti": (0.95, 0.66, 0.18, 1.0), "junk": (0.98, 0.86, 0.52, 1.0), "necrosis": (0.88, 0.25, 0.08, 1.0)}
 
 
 def main():

@@ -104,9 +104,10 @@ def _object(name, bm, smooth=True, levels=2):
     return ob
 
 
-def loft_body(name, stations, ring=24, rings=44, y0=0.0):
+def loft_body(name, stations, ring=24, rings=44, y0=0.0, square=None):
     """stations: [(x, z_centre, half_width, half_height_up, half_height_down)] from the nose (largest x) to the
-    tail; the first and last are the tips. → one closed, smooth body."""
+    tail; the first and last are the tips. → one closed, smooth body. square(x) → 2 for round cross-sections,
+    more for boxier ones (a sperm whale's head)."""
     st = sorted(stations, key=lambda s: s[0])
     xs = [s[0] for s in st]
     fz, fw, fu, fd = (_pchip(xs, [s[k] for s in st]) for k in (1, 2, 3, 4))
@@ -116,10 +117,12 @@ def loft_body(name, stations, ring=24, rings=44, y0=0.0):
         u = 0.5 - 0.5 * math.cos(math.pi * j / rings)            # rings crowd toward nose and tail, where it curves most
         x = xs[0] + (xs[-1] - xs[0]) * u
         zc, hw, hu, hd = fz(x), max(1e-3, fw(x)), max(1e-3, fu(x)), max(1e-3, fd(x))
+        e = 2.0 / (square(x) if square else 2.0)
         loop = []
         for k in range(ring):
             a = 2 * math.pi * k / ring
             c, s = math.cos(a), math.sin(a)
+            c, s = math.copysign(abs(c) ** e, c), math.copysign(abs(s) ** e, s)
             loop.append(bm.verts.new((x, y0 + hw * c, zc + (hu if s >= 0 else hd) * s)))
         loops.append(loop)
     tail = bm.verts.new((xs[0], y0, st[0][1]))
@@ -290,6 +293,18 @@ class Skin:
         n.inputs["Detail"].default_value = detail
         self.nt.links.new(mp.outputs[0], n.inputs["Vector"])
         return n.outputs["Fac"]
+
+    def cells(self, scale, stretch=(1, 1, 1), jitter=1.0):
+        """Distance to the nearest scattered point (0 at a point, about 0.5 between points): rings, spots."""
+        mp = self.nt.nodes.new("ShaderNodeMapping")
+        mp.inputs["Scale"].default_value = stretch
+        self.nt.links.new(self.obj, mp.inputs[0])
+        n = self.nt.nodes.new("ShaderNodeTexVoronoi")
+        n.inputs["Scale"].default_value = scale
+        if "Randomness" in n.inputs:
+            n.inputs["Randomness"].default_value = jitter
+        self.nt.links.new(mp.outputs[0], n.inputs["Vector"])
+        return n.outputs["Distance"]
 
     def mix(self, fac, a, b):
         n = self.nt.nodes.new("ShaderNodeMixRGB")
@@ -1077,7 +1092,340 @@ def build_feresa_skull():
     return sk, (-2.0, 2.0), "pitch"
 
 
+# ------------------------------------------------------------------------------------------ sperm whale, giant squid
+# Sperm whale (Physeter macrocephalus): the largest toothed whale; males to about 16 m (18 m at most), females about
+#   11 m. A male's head is a third of his length (a female's about a quarter): a tall, box-shaped block that overhangs
+#   a long, narrow, rod-like lower jaw with 18-26 pairs of thick cone-shaped teeth (the upper jaw has sockets). One
+#   S-shaped blowhole at the front of the head, to the LEFT, so the blow slants forward and to the left. A small eye
+#   just above and behind the corner of the mouth. Short, stubby flippers; a low, rounded hump two thirds of the way
+#   back, then a row of bumps ('knuckles') along the back to the flukes; broad triangular flukes with a straight
+#   trailing edge and a deep notch. Dark grey-brown; behind the head the skin is wrinkled like a prune; the lips and
+#   the lining of the mouth are white; males carry scratches from each other's teeth, and many whales round sucker
+#   scars from squid. Inside the head: above, the spermaceti organ (the 'case', full of waxy oil); below it the
+#   'junk' (oil-filled tissue in compartments); both lie in front of the dish-shaped skull.
+# Giant squid (Architeuthis dux): a mantle up to about 2 m with two small rounded fins at its tip; the largest eyes
+#   of any animal (about 27 cm across); eight thick arms lined with suckers and two feeding tentacles that reach
+#   many metres beyond them and end in clubs. Dark red to purple-brown, paler below.
+# Sources: NOAA Fisheries (sperm whale); Jefferson, Webber & Pitman, Marine Mammals of the World; Cranford 1999
+#   (the sperm whale's nose); Moore & Early 2004 (bone damage); Kubodera & Mori 2005; Roper & Shea 2013 (giant squid).
+
+SPERM_BODY = [   # (x, z centre, half width, half height up, half height down) of an adult male
+    (2.000, 0.06, 0, 0, 0), (1.995, 0.07, 0.15, 0.23, 0.23), (1.975, 0.055, 0.22, 0.29, 0.295), (1.93, 0.04, 0.26, 0.32, 0.32),
+    (1.80, 0.035, 0.28, 0.33, 0.335), (1.50, 0.03, 0.295, 0.34, 0.345), (1.15, 0.02, 0.315, 0.355, 0.355),
+    (0.85, 0.005, 0.345, 0.375, 0.38), (0.45, -0.01, 0.37, 0.395, 0.40), (0.00, -0.015, 0.355, 0.385, 0.385),
+    (-0.45, -0.01, 0.30, 0.34, 0.34), (-0.85, 0.0, 0.215, 0.27, 0.27), (-1.20, 0.01, 0.135, 0.195, 0.205),
+    (-1.50, 0.015, 0.08, 0.13, 0.14), (-1.72, 0.02, 0.05, 0.075, 0.07), (-1.86, 0.025, 0, 0, 0)]
+
+
+def _sperm_x(head):
+    """Where a station of the male's body goes for a head `head` times as long (a female's head is shorter)."""
+    top = 2.0 - 1.2 * head
+
+    def f(x):
+        return 2.0 - (2.0 - x) * head if x >= 0.8 else -1.86 + (x + 1.86) * (top + 1.86) / 2.66
+    return f
+
+
+def _sperm_skin(name, head=1.0, scars=False, gape=False):
+    hx = _sperm_x(head)
+    s = Skin(name, 0.5)
+    top, side, belly = hexcol("#2b2a2a"), hexcol("#403d3b"), hexcol("#59554f")
+    col = s.mix(s.above(s.m("ADD", s.z, s.m("MULTIPLY", s.m("SUBTRACT", s.noise(4.0, 2.0), 0.5), 0.1)), 0.12, 0.25), side, top)
+    col = s.mix(s.inv(s.above(s.z, -0.24, 0.16)), col, belly)
+    # wrinkled skin behind the head: wavy furrows along the body crossed by finer upright creases
+    behind = s.inv(s.above(s.x, hx(0.95), 0.25))
+    wav = s.m("ADD", s.z, s.m("MULTIPLY", s.m("SUBTRACT", s.noise(9.0, 2.0, (1, 1, 0.4)), 0.5), 0.07))
+    furrow = s.inv(s.above(s.m("PINGPONG", wav, 0.016), 0.0045, 0.006))
+    upright = s.inv(s.above(s.m("PINGPONG", s.m("ADD", s.x, s.m("MULTIPLY", s.noise(6.0, 2.0), 0.12)), 0.045), 0.005, 0.01))
+    crease = s.both(behind, s.either(s.m("MULTIPLY", furrow, 0.8), s.m("MULTIPLY", upright, 0.3)))
+    col = s.mix(s.m("MULTIPLY", crease, 0.55), col, hexcol("#1b1a1a"))
+    tone = s.m("MULTIPLY", s.m("SUBTRACT", s.noise(1.6, 3.0), 0.5), 0.9)
+    col = s.mix(s.m("MAXIMUM", tone, 0.0), col, hexcol("#57524d"))
+    # the head: smoother, with old pale scratches from other males' teeth, most on the front
+    on_head = s.above(s.x, hx(1.05), 0.2)
+    streak = s.above(s.noise(4.0, 1.0, (0.15, 0.6, 7.0)), 0.73, 0.012)
+    col = s.mix(s.m("MULTIPLY", s.both(on_head, streak), 0.45), col, hexcol("#8f8a84"))
+    # the mouth: a dark line along the side of the head over the lower jaw, the white lips beneath it
+    mouth = s.both(s.band(s.z, -0.305, -0.285, 0.01), s.band(s.x, hx(0.98), hx(1.885), 0.02))
+    col = s.mix(s.m("MULTIPLY", mouth, 0.85), col, hexcol("#121111"))
+    lip = s.both(s.band(s.z, -0.33, -0.305, 0.012), s.band(s.x, hx(0.98), hx(1.88), 0.03))
+    col = s.mix(lip, col, hexcol("#e4e1da"))
+    # the blowhole: an S-shaped slit at the front of the head, on the left (+y)
+    bx, by = s.m("SUBTRACT", s.x, hx(1.925)), s.m("SUBTRACT", s.y, 0.10)
+    bu = s.m("ADD", s.m("MULTIPLY", bx, 0.6), s.m("MULTIPLY", by, 0.8))
+    bv = s.m("SUBTRACT", s.m("MULTIPLY", by, 0.6), s.m("MULTIPLY", bx, 0.8))
+    bv = s.m("SUBTRACT", bv, s.m("MULTIPLY", s.m("SINE", s.m("MULTIPLY", bu, 90.0)), 0.006))
+    slit = s.both(s.band(bu, -0.035, 0.035, 0.01), s.band(bv, -0.005, 0.005, 0.004))
+    col = s.mix(s.both(slit, s.above(s.z, 0.30, 0.03)), col, hexcol("#0b0a0a"))
+    # a pale patch on the belly (common in males and females)
+    patch = s.both(s.ellipse(-0.35, -0.36, 0.30, 0.06, soft=0.5), s.inv(s.above(s.z, -0.28, 0.06)))
+    col = s.mix(s.m("MULTIPLY", patch, 0.3), col, hexcol("#a39c93"))
+    if scars:   # round sucker scars from squid, and the long marks of their arms, on the head and the front of the body
+        d = s.cells(34.0)
+        ring = s.both(s.band(d, 0.20, 0.30, 0.05), s.above(s.noise(3.0, 2.0), 0.63, 0.05))
+        col = s.mix(s.m("MULTIPLY", s.both(ring, s.above(s.x, hx(0.7), 0.3)), 0.95), col, hexcol("#d8d2c8"))
+        d2 = s.cells(18.0)
+        ring2 = s.both(s.band(d2, 0.24, 0.30, 0.04), s.above(s.noise(2.2, 2.0), 0.67, 0.05))
+        col = s.mix(s.m("MULTIPLY", s.both(ring2, s.above(s.x, hx(0.9), 0.3)), 0.9), col, hexcol("#cbc4b9"))
+    if gape:    # the roof of the mouth: white, with the sockets the lower teeth fit into
+        roof = s.both(s.both(s.band(s.x, hx(1.0), hx(1.88), 0.02), s.inv(s.above(s.nz, -0.6, 0.2))), s.band(s.y, -0.13, 0.13, 0.03))
+        col = s.mix(roof, col, hexcol("#e9e3da"))
+        sockets = s.both(roof, s.inv(s.above(s.cells(60.0, (1, 2.5, 1)), 0.18, 0.05)))
+        col = s.mix(s.m("MULTIPLY", sockets, 0.7), col, hexcol("#9b8c80"))
+    return s.finish(col, bump=0.03, bump_scale=70.0)
+
+
+def _sperm_jaw(hx, gape=0.0, teeth=None):
+    """The lower jaw: long, narrow and rod-like under the head, white along its lips, with its teeth. gape: degrees
+    it hangs open about its hinge at the corner of the mouth."""
+    s = Skin("sperm_jaw", 0.45)
+    col = s.mix(s.above(s.z, -0.31, 0.012), hexcol("#4a4643"), hexcol("#e7e3dc"))
+    col = s.mix(s.m("MULTIPLY", s.above(s.noise(18.0, 2.0), 0.6, 0.08), 0.4), col, hexcol("#b9b2a8"))
+    jaw = loft_body("sperm_jaw", [(hx(1.885), -0.322, 0, 0, 0), (hx(1.865), -0.322, 0.028, 0.026, 0.026), (hx(1.70), -0.326, 0.04, 0.032, 0.034),
+                                  (hx(1.40), -0.332, 0.055, 0.036, 0.04), (hx(1.15), -0.34, 0.08, 0.04, 0.045), (hx(1.0), -0.35, 0.10, 0.04, 0.04),
+                                  (hx(0.93), -0.355, 0, 0, 0)], ring=16, rings=28)
+    jaw.data.materials.append(s.finish(col, bump=0.02))
+    obs = [jaw]
+    if teeth or (teeth is None and gape):          # closed, the teeth sit in sockets in the upper jaw, out of sight
+        tooth = plain("sperm_tooth", hexcol("#efe8d6"), rough=0.3)
+        n = 22
+        for sd in (1, -1):
+            for k in range(n):
+                u = k / (n - 1)
+                x = hx(1.845) + (hx(1.10) - hx(1.845)) * u
+                w = 0.022 + 0.035 * u
+                bpy.ops.mesh.primitive_cone_add(vertices=8, radius1=0.0115 + 0.003 * math.sin(math.pi * u), radius2=0.003, depth=0.04,
+                                                location=(x, sd * w, -0.288), rotation=(0, -0.18, 0))
+                t = bpy.context.active_object
+                t.data.materials.append(tooth)
+                obs.append(t)
+    if gape:
+        a = math.radians(gape)
+        hxp, hz = hx(0.97), -0.34
+        for o in obs:
+            for o2 in bpy.context.scene.objects:
+                o2.select_set(o2 is o)
+            bpy.context.view_layer.objects.active = o
+            bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+            for v in o.data.vertices:
+                dx, dz = v.co.x - hxp, v.co.z - hz
+                v.co.x, v.co.z = hxp + dx * math.cos(a) + dz * math.sin(a), hz - dx * math.sin(a) + dz * math.cos(a)
+        throat = plain("sperm_throat", hexcol("#5b2a2c"), rough=0.6)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=1, location=(hx(1.02), 0, -0.30), segments=24, ring_count=12)
+        th = bpy.context.active_object
+        th.scale = (0.10, 0.12, 0.07)
+        th.data.materials.append(throat)
+    return obs
+
+
+def _sperm_organs(hx):
+    """Inside the head (seen when the skin turns to glass): the spermaceti organ above, the junk below it in
+    compartments, and the dish-shaped skull behind them."""
+    case = loft_body("spermaceti", [(hx(1.975), 0.20, 0, 0, 0), (hx(1.94), 0.20, 0.13, 0.10, 0.08), (hx(1.75), 0.18, 0.19, 0.13, 0.11),
+                                    (hx(1.35), 0.15, 0.21, 0.15, 0.12), (hx(1.05), 0.10, 0.17, 0.14, 0.10), (hx(0.98), 0.08, 0, 0, 0)], ring=20, rings=26)
+    obs = [case]
+    for k in range(7):                  # the junk: lens-shaped compartments one behind the other
+        x = hx(1.90) + (hx(1.12) - hx(1.90)) * k / 6
+        r = 0.16 - 0.012 * k
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=1, location=(x, 0, -0.12 + 0.012 * k), segments=20, ring_count=10)
+        o = bpy.context.active_object
+        o.name = f"junk{k}"
+        o.scale = (0.045, r, 0.10 - 0.004 * k)
+        bpy.ops.object.shade_smooth()
+        obs.append(o)
+    obs += _sperm_skull(hx)
+    return obs
+
+
+def _sperm_skull(hx):
+    """The skull: a deep dish facing forward at the back of the head, with the long, narrow rostrum (upper jaw)
+    under the junk."""
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=1, location=(hx(0.93), 0, 0.02), segments=28, ring_count=14)
+    dish = bpy.context.active_object
+    dish.name = "skeleton_dish"
+    dish.scale = (0.09, 0.30, 0.30)
+    bpy.ops.object.shade_smooth()
+    ros = loft_body("skeleton_rostrum", [(hx(1.86), -0.26, 0, 0, 0), (hx(1.80), -0.26, 0.04, 0.02, 0.02), (hx(1.40), -0.25, 0.08, 0.03, 0.03),
+                                         (hx(1.05), -0.22, 0.16, 0.06, 0.05), (hx(0.92), -0.18, 0.22, 0.10, 0.06), (hx(0.86), -0.15, 0, 0, 0)],
+                    ring=16, rings=22)
+    return [dish, ros]
+
+
+def _sperm_skeleton(hx, damaged=True):
+    """The bones inside the body, for a skeleton laid out in a museum: the skull and the long lower jaw, the
+    backbone from the skull to the flukes, the ribs and the flipper bones. damaged: patches of dead bone on the
+    backbone and ribs, kept as their own part ('necrosis') so a scene can light them."""
+    obs = _sperm_skull(hx)
+    mand = loft_body("skeleton_jaw", [(hx(1.86), -0.33, 0, 0, 0), (hx(1.82), -0.33, 0.02, 0.015, 0.015), (hx(1.40), -0.335, 0.04, 0.02, 0.02),
+                                      (hx(1.0), -0.35, 0.09, 0.03, 0.03), (hx(0.88), -0.30, 0.16, 0.05, 0.03), (hx(0.84), -0.27, 0, 0, 0)], ring=12, rings=20)
+    obs.append(mand)
+    spine = [(hx(0.84), 0.02), (0.5, 0.06), (0.0, 0.07), (-0.5, 0.06), (-1.0, 0.04), (-1.4, 0.03), (-1.7, 0.03), (-1.84, 0.03)]
+    pts = _resample([Vector((x, 0, z)) for x, z in spine], 50)
+    sick = []
+    for i, p in enumerate(pts[:-1]):
+        q = pts[i + 1]
+        r = 0.075 * (1 - 0.7 * i / len(pts)) + 0.01
+        bpy.ops.mesh.primitive_cylinder_add(vertices=10, radius=r, depth=(q - p).length * 0.72, location=(p + q) / 2, rotation=(0, math.pi / 2, 0))
+        o = bpy.context.active_object
+        o.name = f"skeleton_v{i:02d}"
+        obs.append(o)
+        if i < 34 and i % 2 == 0:
+            h = 0.06 * (1 - i / 40) + 0.015
+            bpy.ops.mesh.primitive_cube_add(size=1, location=(p.x, 0, p.z + r + h / 2))
+            o = bpy.context.active_object
+            o.scale = (0.016, 0.01, h)
+            o.name = f"skeleton_s{i:02d}"
+            obs.append(o)
+        if damaged and i in (6, 9, 13, 17, 22, 27):          # pitted patches of dead bone on the vertebrae
+            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=r * 0.62, location=(p.x, 0.55 * r, p.z + 0.5 * r))
+            o = bpy.context.active_object
+            o.name = f"necrosis_v{i}"
+            o.scale = (1.0, 0.7, 0.8)
+            sick.append(o)
+    for k in range(11):
+        x = 0.68 - k * 0.085
+        reach = 0.34 * (1 - 0.4 * (k / 10) ** 1.6)
+        for sd in (1, -1):
+            cu = bpy.data.curves.new(f"skeleton_rib{k}{sd}", "CURVE")
+            cu.dimensions = "3D"
+            cu.bevel_depth = 0.012
+            cu.bevel_resolution = 2
+            spl = cu.splines.new("BEZIER")
+            spl.bezier_points.add(2)
+            zs = 0.06
+            for bp, (px, py, pz) in zip(spl.bezier_points, ((x, 0.04 * sd, zs), (x - 0.04, reach * sd, zs - 0.12), (x - 0.10, reach * 0.72 * sd, zs - 0.34 * (1 - 0.3 * k / 10)))):
+                bp.co = (px, py, pz)
+                bp.handle_left_type = bp.handle_right_type = "AUTO"
+            o = bpy.data.objects.new(f"skeleton_rib{k}{sd}", cu)
+            bpy.context.collection.objects.link(o)
+            bpy.context.view_layer.objects.active = o
+            for o2 in bpy.context.scene.objects:
+                o2.select_set(o2 is o)
+            bpy.ops.object.convert(target="MESH")
+            obs.append(bpy.context.active_object)
+            if damaged and sd == 1 and k in (2, 5):
+                bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=0.03, location=(x - 0.04, reach * 0.98, zs - 0.13))
+                o = bpy.context.active_object
+                o.name = f"necrosis_r{k}"
+                sick.append(o)
+    for sd in (1, -1):
+        for a, b, r in (((0.86, 0.14, -0.10), (0.78, 0.33, -0.25), 0.022), ((0.78, 0.33, -0.25), (0.66, 0.50, -0.37), 0.016)):
+            A, B = Vector((a[0], a[1] * sd, a[2])), Vector((b[0], b[1] * sd, b[2]))
+            bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=r, depth=(B - A).length, location=(A + B) / 2)
+            o = bpy.context.active_object
+            o.rotation_mode = "QUATERNION"
+            o.rotation_quaternion = Vector((0, 0, 1)).rotation_difference((B - A).normalized())
+            o.name = f"skeleton_arm{sd}{len(obs)}"
+            obs.append(o)
+    _give(obs, plain("skeleton", hexcol("#ece4cf"), rough=0.5))
+    _give(sick, plain("necrosis", hexcol("#e0622a"), rough=0.6))
+    return obs + sick
+
+
+def build_sperm(head=1.0, scars=False, gape=0.0, organs=False, bones=False):
+    """head: the head's share of the body against a male's (1 = a third of the length; females about 0.8)."""
+    hx = _sperm_x(head)
+    stations = [(hx(x), z, w * (0.93 if head < 1 else 1.0), u, d) for x, z, w, u, d in SPERM_BODY]
+    head_end = hx(1.0)
+
+    def square(x):                       # the head is a box with rounded edges; the body behind it round
+        if x > 1.985:
+            return 2.4
+        if x > head_end:
+            return 2.8
+        return 2.0 + 0.8 * max(0.0, min(1.0, (x - hx(0.55)) / (head_end - hx(0.55))))
+    body = loft_body("sperm", stations, ring=28, rings=56, square=square)
+    body.data.materials.append(_sperm_skin("sperm_skin" + ("_f" if head < 1 else "") + ("_scarred" if scars else "") + ("_gape" if gape else ""),
+                                           head, scars, bool(gape)))
+    _sperm_jaw(hx, gape)
+    dark = plain("sperm_dark", hexcol("#2a2827"), rough=0.5)
+    hump_x = hx(-0.62)
+    hump = fin("dorsal", [(hump_x + 0.22, 0.322), (hump_x + 0.10, 0.375), (hump_x - 0.02, 0.41), (hump_x - 0.08, 0.415)],
+               [(hump_x - 0.28, 0.255), (hump_x - 0.22, 0.31), (hump_x - 0.14, 0.375), (hump_x - 0.09, 0.412)], 0.14, tip_thick=0.06, n=8)
+    knuckles = []
+    for k, (x, h) in enumerate(((-1.02, 0.035), (-1.16, 0.03), (-1.29, 0.026), (-1.40, 0.022), (-1.50, 0.018))):
+        top = 0.228 + (x + 1.02) * 0.2           # the line of the back there, so each bump sits on it
+        knuckles.append(fin(f"knuckle{k}", [(hx(x + 0.04), top - 0.01), (hx(x + 0.01), top + h)], [(hx(x - 0.06), top - 0.012), (hx(x - 0.01), top + h)],
+                            0.05, tip_thick=0.03, n=4))
+    keel = fin("keel", [(hx(-1.05), -0.215), (hx(-1.20), -0.255), (hx(-1.32), -0.25)], [(hx(-1.55), -0.13), (hx(-1.48), -0.19), (hx(-1.36), -0.245)],
+               0.07, tip_thick=0.03, n=6)
+    flip = _pair("flipper", [(hx(0.84), 0.33, -0.25), (hx(0.80), 0.42, -0.31), (hx(0.72), 0.52, -0.38), (hx(0.64), 0.56, -0.41)],
+                 [(hx(0.66), 0.32, -0.28), (hx(0.62), 0.42, -0.34), (hx(0.60), 0.51, -0.39), (hx(0.61), 0.555, -0.41)], 0.06, tip_thick=0.03)
+    fluke = _pair("fluke", [(hx(-1.60), 0.05, 0.03), (hx(-1.74), 0.22, 0.032), (hx(-1.88), 0.40, 0.035), (hx(-1.99), 0.54, 0.038)],
+                  [(hx(-1.93), 0.0, 0.03), (hx(-1.98), 0.18, 0.032), (hx(-2.03), 0.36, 0.035), (hx(-2.07), 0.52, 0.038)], 0.055)
+    _give([hump, keel] + knuckles + flip + fluke, dark)
+    eye = plain("eye", hexcol("#030303"), rough=0.05)
+    for sd in (1, -1):
+        ball(f"eye{sd}", (hx(1.03), 0.322 * sd * (0.93 if head < 1 else 1.0), -0.175), 0.017, eye)
+    if organs:
+        _sperm_organs(hx)
+    if bones:
+        _sperm_skeleton(hx)
+    return body, (hx(-2.07), 2.0), "pitch"
+
+
+def build_giant_squid():
+    """Mantle first (the way it jets), its small fins at the tip, then the head with its huge eyes, the eight arms,
+    and the two feeding tentacles reaching far beyond them, ending in clubs."""
+    s = Skin("giant_squid_skin", 0.32)
+    base, under = hexcol("#7a2522"), hexcol("#c98b78")
+    col = s.mix(s.above(s.z, -0.02, 0.12), under, base)
+    col = s.mix(s.m("MULTIPLY", s.above(s.noise(40.0, 1.0), 0.6, 0.04), 0.7), col, hexcol("#3e0f10"))
+    col = s.mix(s.m("MULTIPLY", s.above(s.noise(11.0, 2.0), 0.62, 0.1), 0.4), col, hexcol("#a5453a"))
+    skin = s.finish(col, bump=0.01, bump_scale=60.0)
+    body = loft_body("giant_squid", [(2.00, 0.0, 0, 0, 0), (1.94, 0.0, 0.035, 0.035, 0.035), (1.75, 0.0, 0.075, 0.075, 0.075),
+                                     (1.45, 0.0, 0.105, 0.105, 0.105), (1.20, 0.0, 0.115, 0.115, 0.115), (1.06, 0.0, 0.105, 0.105, 0.105),
+                                     (1.00, 0.0, 0.08, 0.08, 0.08), (0.90, 0.0, 0.10, 0.095, 0.09), (0.80, 0.0, 0.075, 0.07, 0.07),
+                                     (0.76, 0.0, 0, 0, 0)], ring=20, rings=30)
+    body.data.materials.append(skin)
+    fins = _pair("fin", [(1.99, 0.01, 0.0), (1.93, 0.07, 0.0), (1.86, 0.085, 0.0)], [(1.80, 0.03, 0.0), (1.82, 0.06, 0.0), (1.85, 0.085, 0.0)], 0.01, tip_thick=0.006, n=5)
+    _give(fins, skin)
+    for k in range(10):
+        a = 2 * math.pi * k / 10
+        tent = k in (2, 7)
+        L = 3.0 if tent else 0.95
+        r0 = 0.06
+        if tent:
+            ts = (0, 0.15, 0.3, 0.5, 0.7, 0.85, 1.0)
+            pts = [Vector((0.78 - L * t, (r0 + 0.05 * t) * math.cos(a) + 0.05 * math.sin(t * 7 + k), (r0 + 0.05 * t) * math.sin(a) + 0.06 * math.sin(t * 5 + k))) for t in ts]
+        else:
+            ts = (0, 0.33, 0.66, 1.0)
+            pts = [Vector((0.78 - L * t, (r0 + 0.09 * t) * math.cos(a), (r0 + 0.09 * t) * math.sin(a) - 0.03 * t * t)) for t in ts]
+        cu = bpy.data.curves.new(f"arm{k}", "CURVE")
+        cu.dimensions = "3D"
+        cu.bevel_depth = 0.022 if not tent else 0.009
+        cu.bevel_resolution = 2
+        spl = cu.splines.new("NURBS")
+        spl.points.add(len(pts) - 1)
+        for sp, p in zip(spl.points, pts):
+            sp.co = (p.x, p.y, p.z, 1)
+            sp.radius = 1.0
+        spl.points[-1].radius = 0.2 if not tent else 2.2       # the clubs at the tentacle tips
+        if tent:
+            spl.points[-2].radius = 1.6
+        spl.use_endpoint_u = True
+        o = bpy.data.objects.new(f"arm{k}", cu)
+        bpy.context.collection.objects.link(o)
+        for o2 in bpy.context.scene.objects:
+            o2.select_set(o2 is o)
+        bpy.context.view_layer.objects.active = o
+        bpy.ops.object.convert(target="MESH")
+        arm = bpy.context.active_object
+        arm.data.materials.clear()
+        arm.data.materials.append(skin)
+    eye = plain("eye", hexcol("#08090b"), rough=0.04)
+    ring = plain("eye_ring", hexcol("#c8b8a6"), rough=0.3)
+    for sd in (1, -1):
+        ball(f"eyering{sd}", (0.885, 0.078 * sd, 0.02), 0.046, ring)
+        ball(f"eye{sd}", (0.885, 0.088 * sd, 0.02), 0.04, eye)
+    return body, (-2.22, 2.0), "yaw"
+
+
 BUILDERS = {
+    "spermWhale": build_sperm, "spermWhaleFemale": lambda: build_sperm(head=0.8),
+    "spermWhaleScarred": lambda: build_sperm(scars=True), "spermWhaleGape": lambda: build_sperm(gape=32.0),
+    "spermWhaleOrgans": lambda: build_sperm(organs=True), "spermWhaleBones": lambda: build_sperm(bones=True),
+    "giantSquid": build_giant_squid,
     "greatWhite": build_great_white, "greatWhiteLiver": lambda: build_great_white(liver=True), "bronzeWhaler": build_bronze_whaler, "sevengill": build_sevengill,
     "fishBladder": build_bony_fish,
     "orca": lambda: build_orca("female"), "orcaMale": lambda: build_orca("male"),

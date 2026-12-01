@@ -22,8 +22,10 @@ MODEL_DIR = REPO_ROOT / "remotion" / "public" / "models"
 MODELS = ("greatWhite", "orca", "orcaMale", "orcaPort", "orcaStarboard", "sevengill", "bronzeWhaler", "fishBladder",
           "pygmyKiller", "pygmyKillerScarred", "pygmyKillerBitten", "pygmyKillerBones", "pygmyKillerGape", "pilotWhale", "falseKiller",
           "spottedDolphin", "squid", "mackerel", "feresaSkull",
+          "spermWhale", "spermWhaleFemale", "spermWhaleScarred", "spermWhaleGape", "spermWhaleOrgans", "spermWhaleBones", "giantSquid",
           # the same animals with fewer triangles, for shots with many of them at once
-          "greatWhiteLo", "sevengillLo", "bronzeWhalerLo", "pygmyKillerLo", "spottedDolphinLo", "squidLo", "mackerelLo")
+          "greatWhiteLo", "sevengillLo", "bronzeWhalerLo", "pygmyKillerLo", "spottedDolphinLo", "squidLo", "mackerelLo",
+          "spermWhaleLo", "spermWhaleFemaleLo", "orcaLo", "orcaMaleLo")
 
 
 def model_files(name: str) -> tuple[Path, Path]:
