@@ -120,7 +120,7 @@ def narration_inputs(text: str, voice: dict, st: dict) -> tuple[str, dict, dict]
         #                                              inside it, the passage is settled onto the home pitch afterwards
         voice.setdefault("swing_band", [5.0, 12.5])
         voice.setdefault("check_words", True)
-        voice.setdefault("max_pause", 0.30)          # inside a sentence
+        voice.setdefault("max_pause", 0.20)          # inside a sentence: a breath at a comma, never a pause
         voice.setdefault("sentence_pause", 0.70)     # between sentences
         voice["trim"] = "told-v2"
         voice["fallback"] = None                     # one voice from the first word to the last: if it cannot record,
@@ -833,6 +833,7 @@ def expected_seconds(text: str) -> float:
 
 
 TAKE_BAND = (0.86, 1.32)   # a take this much shorter / longer than expected is rushed, dragged, or carries extra sound
+TOLD_SLOW = 1.18           # a told passage longer than this against its expected length drags
 SPEECH_LEVEL = -20.0       # dB RMS of the spoken parts: every line is brought to this, so the voice never rises or sinks
 
 
@@ -918,15 +919,21 @@ def speech_seconds(path: Path) -> float:
     return float(idx[-1] - idx[0] + 1) / 100.0
 
 
-def tighten(raw: Path, cap: float, long_cap: float | None = None) -> Path:
+def tighten(raw: Path, cap: float, long_cap: float | None = None, breaks: int | None = None) -> Path:
     """The same take with no gap longer than `cap` seconds: silence at its start and end is trimmed, and every
     longer silence inside it is cut down to `cap` (the middle of the silence is taken out, never any speech).
-    Kept next to the raw take, so changing the cap never records anything again."""
+    Kept next to the raw take, so changing the cap never records anything again.
+
+    long_cap: the pause kept between two sentences. `breaks` is how many sentence ends there are inside the take
+    (a passage of four sentences has three): its that-many longest silences are the sentence breaks and keep up
+    to long_cap; every other silence is inside a sentence and is cut down to `cap`, however long the voice made
+    it. Without `breaks`, a silence of 0.42 s or more is taken for a sentence end (a long pause at a comma then
+    stays in: the reason `breaks` is given wherever the text is known)."""
     import wave
 
     import numpy as np
-    # long_cap: a silence of 0.42 s or more is the end of a sentence; it is cut down to long_cap instead of cap
-    out = raw.with_name(f"{raw.stem}.s{int(round(cap * 1000))}" + (f"l{int(round(long_cap * 1000))}" if long_cap else "") + ".wav")
+    out = raw.with_name(f"{raw.stem}.s{int(round(cap * 1000))}" + (f"l{int(round(long_cap * 1000))}" if long_cap else "")
+                        + (f"b{breaks}" if long_cap and breaks is not None else "") + ".wav")
     if out.exists() and out.stat().st_mtime >= raw.stat().st_mtime:
         return out
     sr = SAMPLE_RATE
@@ -953,6 +960,8 @@ def tighten(raw: Path, cap: float, long_cap: float | None = None) -> Path:
         else:
             i += 1
     cut = []                                           # frame ranges to remove
+    inner = [(a, b) for a, b in runs if a != 0 and b != n]
+    ends = set(sorted(inner, key=lambda r: r[1] - r[0], reverse=True)[:breaks]) if long_cap and breaks is not None else None
     for a, b in runs:
         if a == 0:
             if b - a > edge:
@@ -961,7 +970,8 @@ def tighten(raw: Path, cap: float, long_cap: float | None = None) -> Path:
             if b - a > edge:
                 cut.append((a + edge, b))
         else:
-            k = max(keep, int(round(long_cap * 100))) if long_cap and b - a >= 42 else keep
+            is_end = (a, b) in ends if ends is not None else bool(long_cap and b - a >= 42)
+            k = max(keep, int(round(long_cap * 100))) if long_cap and is_end else keep
             if b - a > k:
                 h = k // 2
                 cut.append((a + h, b - (k - h)))
@@ -986,6 +996,12 @@ def tighten(raw: Path, cap: float, long_cap: float | None = None) -> Path:
         w.setframerate(sr)
         w.writeframes((y * 32767.0).astype("<i2").tobytes())
     return out
+
+
+def sentence_breaks(text: str) -> int:
+    """How many sentences end inside this text before its last word (a full stop, ? or ! followed by more words)."""
+    t = re.sub(r"\b(?:Mr|Mrs|Ms|Dr|St|Capt|Lt|vs|etc|e\.g|i\.e|a\.m|p\.m)\.", "", strip_directives(text))
+    return len(re.findall(r"[.!?][\"'”’)]*\s+(?=\S)", t))
 
 
 def retime(wav: Path, tempo: float) -> Path:
@@ -1169,6 +1185,8 @@ def guard_take(text: str, voice: dict, raw: Path, tries: int = 4) -> None:
     told = voice.get("delivery") == "told"
     usual = float(voice.get("pace") or (1.0 if voice.get("reference") else 1.1))   # this voice's usual pace
     band = (usual * PACE_BAND[0], usual * PACE_BAND[1]) if voice.get("pace") else TAKE_BAND
+    if told and not voice.get("pace"):
+        band = (TAKE_BAND[0], TOLD_SLOW)        # a told passage that drags (words drawn out, stops inside sentences) is redone
     PITCH_BAND = float(voice.get("pitch_band") or globals()["PITCH_BAND"])
     MAX_PAUSE = 1.5 if told else globals()["MAX_PAUSE"]          # a told paragraph breathes at its full stops
     swing_min, swing_max = 0.0, max(SWING_MAX, float(voice.get("swing") or 0) + 3.0)   # a longer passage moves a little more
@@ -1409,7 +1427,8 @@ def build_scene_audio(text: str, voice: dict, cache: Path, settings: dict, fixed
                 for mark in new.parent.glob(new.stem + "*.fallback"):
                     mark.replace(raw.with_suffix(".fallback"))
                 new.replace(raw)
-            wav = (tighten(raw, float(v["max_pause"]), float(v["sentence_pause"]) if v.get("sentence_pause") else None)
+            wav = (tighten(raw, float(v["max_pause"]), float(v["sentence_pause"]) if v.get("sentence_pause") else None,
+                           breaks=sentence_breaks(sent))
                    if v.get("max_pause") else polish(raw, pol))
             if v.get("delivery") == "told" and v.get("home_hz") and v.get("settle") is not False:
                 wav = settle_pitch(wav, float(v["home_hz"]))
