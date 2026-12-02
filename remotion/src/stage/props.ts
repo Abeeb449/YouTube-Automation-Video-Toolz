@@ -391,7 +391,7 @@ const blow = (s: PropSpec, _env: Env, dur: number): Prop => {
   g.add(pts);
   const lean = (s.lean ?? 45) * DEG, left = (s.left ?? 18) * DEG;
   const dir = new THREE.Vector3(Math.sin(lean) * Math.cos(left), Math.cos(lean), -Math.sin(lean) * Math.sin(left)).normalize();
-  const times: number[] = (s.times ?? [s.at ?? 0]).map((x: number) => keyTime({at: x}, dur, 0));
+  const times: number[] = (s.times ?? [s.at ?? 0]).map((x: number | {at?: number; u?: number}) => (typeof x === 'number' ? keyTime({at: x}, dur, 0) : keyTime(x, dur, 0)));
   const vel: number[] = [];
   for (let i = 0; i < n; i++) {
     const sp = (6 + 7 * rnd(i * 2.3)) * (s.power ?? 1);

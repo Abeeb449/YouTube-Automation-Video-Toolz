@@ -385,7 +385,7 @@ export const whaleboat = (s: PropSpec, env: Env, dur: number): Prop => {
       b.position.set(-0.22 * L + (k % 2) * 0.55, 0.32, (k < 2 ? -0.35 : 0.35));
       g.add(b);
     }
-    for (let k = 0; k < 2; k++) {        // giant tortoises: a high domed shell, the head and legs drawn in
+    for (let k = 0; k < (s.tortoises === false ? 0 : 2); k++) {        // giant tortoises: a high domed shell, the head and legs drawn in
       const tg = new THREE.Group();
       const dome = new THREE.Mesh(new THREE.SphereGeometry(0.3, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2), shell);
       dome.scale.set(1.15, 0.85, 1.0);
@@ -605,7 +605,7 @@ export const whaleship = (s: PropSpec, env: Env, dur: number): Prop => {
   wheel.rotation.y = Math.PI / 2;
   g.add(wheel);
   const points: Record<string, V3> = {
-    bow: [bowX, bowY, 0], stern: [-L / 2, sheer(0), 0], deck: [0, D + 1, 0], helm: [-0.41 * L, D + 1.6, 0],
+    bow: [bowX, bowY, 0], stern: [-L / 2, sheer(0), 0], deck: [0, D + 1, 0], helm: [-0.41 * L, D + 1.6, 0], deckBoat: [-0.105 * L + 0.9, D + 0.7, 2.8],
     masthead: [masts[1].x, D + masts[1].H * 0.93, 0], lookout: [masts[1].x, D + masts[1].H * 0.93, 0], foremast: [fore.x, D + fore.H * 0.5, 0],
     mainmast: [masts[1].x, D + 6, 0], tryworks: [0.18 * L, D + 1.4, 0], jib: [jibEnd[0], jibEnd[1], 0],
     impact: [0.36 * L, -0.4, (s.impactSide ?? 1) * beam(0.86)], forechains: [fore.x, sheer(0.8), (s.impactSide ?? 1) * beam(0.8)],
@@ -624,6 +624,40 @@ export const whaleship = (s: PropSpec, env: Env, dur: number): Prop => {
   const helmsman = sailor(1, 'stand');
   helmsman.g.position.set(-0.41 * L - 0.6, D, 0);
   g.add(helmsman.g);
+  if (s.lookout ?? true) {                      // the lookout in the hoops at the main masthead
+    const lk = sailor(7, 'stand');
+    lk.g.position.set(masts[1].x + 0.35, D + masts[1].H * 0.9, 0);
+    lk.g.rotation.y = s.lookoutFace ?? 0;
+    lk.armR.rotation.z = 2.4;
+    g.add(lk.g);
+  }
+  // the stove boat hauled up on deck, canvas nailed over its hole from `patchAt`
+  let patch: THREE.Mesh | undefined;
+  if (s.deckBoat) {
+    const db = boatHull(8.0, 1.8, '#e6e1d4', '#2f5873');
+    const grp = new THREE.Group();
+    grp.add(new THREE.Mesh(db.geo, new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.6, side: THREE.DoubleSide})));
+    grp.position.set(-0.105 * L, D + 0.45, 1.9);      // between the main and mizzen masts, to starboard
+    grp.rotation.set(0, 0.08, 0.06);
+    const hole = new THREE.Mesh(new THREE.CircleGeometry(0.3, 9), std('#0d0b0a', 0.9, {side: THREE.DoubleSide}));
+    hole.scale.set(1.5, 0.75, 1);
+    hole.position.set(0.9, 0.12, db.beam(0.6) + 0.02);
+    grp.add(hole);
+    patch = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 0.75), std('#d9cfb1', 0.95, {side: THREE.DoubleSide}));
+    patch.position.set(0.9, 0.14, db.beam(0.6) + 0.05);
+    patch.visible = false;
+    grp.add(patch);
+    g.add(grp);
+    for (let k = 0; k < 3; k++) {               // men at work round it
+      const sl = sailor(k + 20, 'stand');
+      sl.g.position.set(-0.105 * L + 0.9 + (k - 1) * 0.8, D, 1.9 - db.beam(0.6) - 0.6);
+      sl.g.rotation.y = -Math.PI / 2;
+      sl.body.rotation.z = 0.45;
+      g.add(sl.g);
+      crew.push(sl);
+    }
+  }
+  const patchAt = when(s.patchAt, dur);
   const pumpers: Sailor[] = [];
   if (s.pumps) for (let k = 0; k < 4; k++) {
     const sl = sailor(k + 11, 'stand');
@@ -690,6 +724,7 @@ export const whaleship = (s: PropSpec, env: Env, dur: number): Prop => {
     foam.visible = g.visible && m.p.y > -2 && Math.abs(m.roll) < 0.8;
     foamM.opacity = 0.25 + 0.1 * Math.sin(t * 1.3);
     stove.visible = t > stoveAt;
+    if (patch) patch.visible = t > patchAt;
     for (const b of davitBoats) {
       const k = ramp(t, lowerAt + b.delay, 3.0, 'inOut');
       b.grp.position.y = b.y0 - (b.y0 - 0.25) * k;

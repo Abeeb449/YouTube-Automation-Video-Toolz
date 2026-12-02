@@ -17,7 +17,7 @@ import {NOISE_GLSL} from './world';
 
 type LL = [number, number];
 type When = {at?: number; u?: number};
-export type Pin = When & {lon: number; lat: number; color?: string; h?: number; pulse?: boolean};
+export type Pin = When & {lon: number; lat: number; color?: string; h?: number; pulse?: boolean; out?: number};
 export type Route = When & {points: LL[]; d?: number; color?: string; width?: number; arc?: number; out?: number};
 export type Zone = When & {lon: number; lat: number; km: number; color?: string; out?: number; alpha?: number};
 export type Flow = When & {from: LL; to: LL; d?: number; n?: number; spread?: number; color?: string; via?: LL[]; loop?: boolean; out?: number};
@@ -58,12 +58,12 @@ const makePins = (pins: Pin[], geo: GeoEnv['geo'], up: (lon: number, lat: number
     g.position.copy(geo(p.lon, p.lat, 0));
     g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), up(p.lon, p.lat));
     group.add(g);
-    return {g, stem, head, ring, ringMat, t0: keyTime(p, dur, 0), pulse: p.pulse !== false, h};
+    return {g, stem, head, ring, ringMat, t0: keyTime(p, dur, 0), pulse: p.pulse !== false, h, out: typeof p.out === 'number' ? p.out : 1e9};
   });
   const update = (t: number) => {
     for (const it of items) {
-      const p = ramp(t, it.t0, 0.55, 'back');
-      it.g.visible = t >= it.t0;
+      const p = ramp(t, it.t0, 0.55, 'back') * (1 - ramp(t, it.out, 0.5, 'in'));     // a pin can go again (out)
+      it.g.visible = t >= it.t0 && p > 0.002;
       it.stem.scale.y = Math.max(0.001, p);
       it.stem.position.y = (it.h * p) / 2;
       it.head.position.y = it.h * p;

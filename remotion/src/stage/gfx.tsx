@@ -28,7 +28,7 @@ export type Ctx = {t: number; dur: number; s: number; W: number; H: number; at: 
 
 export type Gfx = {
   type: 'tag' | 'stamp' | 'line' | 'measure' | 'title' | 'chapter' | 'ring' | 'count' | 'note' | 'rows' | 'bars' | 'dim' | 'dots' | 'timeline' | 'gauge' | 'timer' | 'versus' | 'quote' | 'credit' | 'hud'
-    | 'sequence' | 'depth' | 'wave' | 'catalog' | 'range' | 'icons';
+    | 'sequence' | 'depth' | 'wave' | 'catalog' | 'range' | 'icons' | 'pulses';
   at?: number; u?: number; out?: number; hold?: number;
   [k: string]: any;
 };
@@ -779,9 +779,52 @@ const Icons: React.FC<{g: Gfx; c: Ctx}> = ({g, c}) => {
   );
 };
 
+/* --------------------------------------------------------------------------------------------- pulses */
+/** Patterns of clicks (a sperm whale's codas): each row a line of ticks spaced as the clicks are spaced in time, lit one
+ * after another as a playhead sweeps across and starts again, like listening to them. rows: [{label, clicks: [s, …]}]. */
+const Pulses: React.FC<{g: Gfx; c: Ctx}> = ({g, c}) => {
+  const {outp, on, t0} = life(g, c);
+  if (!on) return null;
+  const s = c.s;
+  const rows: {label?: string; clicks: number[]; at?: number; u?: number}[] = g.rows ?? [];
+  const W = (g.w ?? 900) * s;
+  const span = Math.max(0.5, ...rows.map((r) => Math.max(...r.clicks))) * 1.12;
+  const period = g.period ?? span + 0.9;
+  const x0 = (g.x ?? 0.5) * c.W - W / 2, y0 = (g.y ?? 0.6) * c.H;
+  const gap = (g.gap ?? 92) * s;
+  return (
+    <div style={{position: 'absolute', left: x0, top: y0, width: W, opacity: 1 - outp, fontFamily: BODY, color: PAPER, textShadow: shadow}}>
+      {g.title ? <Rise p={ramp(c.t, t0, 0.5, 'expo')}><div style={{fontFamily: HEAD, fontSize: (g.titleSize ?? 56) * s, textTransform: 'uppercase', lineHeight: 1}}>{g.title}</div></Rise> : null}
+      {g.sub ? <Rise p={ramp(c.t, t0 + 0.15, 0.5, 'expo')}><div style={{fontWeight: 800, fontSize: 19 * s, letterSpacing: '0.18em', textTransform: 'uppercase', color: YELLOW, marginTop: 6 * s}}>{g.sub}</div></Rise> : null}
+      {rows.map((r, i) => {
+        const tr = typeof r.at === 'number' || typeof r.u === 'number' ? c.time(r) : t0 + 0.3 + i * 0.35;
+        const p = ramp(c.t, tr, 0.5, 'expo');
+        if (p <= 0) return null;
+        const local = Math.max(0, c.t - tr - 0.4);
+        const head = (local % period) / span;
+        const top = 30 * s + i * gap;
+        return (
+          <div key={i} style={{position: 'absolute', left: 0, top: (g.title ? 70 : 0) * s + top, width: W, height: gap, opacity: p}}>
+            {r.label ? <div style={{position: 'absolute', left: -24 * s, top: 0, transform: 'translateX(-100%)', fontWeight: 900, fontSize: 20 * s, letterSpacing: '0.16em', textTransform: 'uppercase', whiteSpace: 'nowrap', lineHeight: `${46 * s}px`}}>{r.label}</div> : null}
+            <div style={{position: 'absolute', left: 0, top: 23 * s, width: W * p, height: 2 * s, background: 'rgba(247,247,248,0.35)'}} />
+            {r.clicks.map((ck, k) => {
+              const u = ck / span;
+              const since = (head - u) * span;          // seconds since the playhead passed this click
+              const lit = since >= 0 && since < 0.5 ? 1 - since / 0.5 : 0;
+              return <div key={k} style={{position: 'absolute', left: u * W, top: (23 - 20 - 8 * lit) * s, width: 7 * s, height: (42 + 16 * lit) * s, marginLeft: -3.5 * s, borderRadius: 4 * s,
+                background: lit > 0.05 ? YELLOW : PAPER, boxShadow: lit > 0.05 ? `0 0 ${18 * lit * s}px rgba(253,227,2,${0.85 * lit})` : 'none', opacity: ramp(c.t, tr + 0.1 + u * 0.4, 0.3, 'out')}} />;
+            })}
+            <div style={{position: 'absolute', left: Math.min(1, head) * W, top: 0, width: 2 * s, height: 46 * s, background: 'rgba(253,227,2,0.55)', opacity: head <= 1 ? 1 : 0}} />
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
 const KINDS: Record<string, React.FC<{g: Gfx; c: Ctx}>> = {tag: Tag, stamp: Stamp, line: Line, measure: Measure, title: Title, chapter: Chapter, ring: Ring, count: Count, note: Note, rows: Rows, bars: Bars,
   dots: Dots, timeline: Timeline, gauge: Gauge, timer: Timer, versus: Versus, quote: Quote, credit: Credit, hud: Hud,
-  sequence: Sequence, depth: Depth, wave: Wave, catalog: Catalog, range: Range, icons: Icons};
+  sequence: Sequence, depth: Depth, wave: Wave, catalog: Catalog, range: Range, icons: Icons, pulses: Pulses};
 
 export const GfxLayer: React.FC<{items: Gfx[]; c: Ctx}> = ({items, c}) => {
   // "dim" darkens the picture behind words that need the whole frame
