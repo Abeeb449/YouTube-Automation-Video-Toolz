@@ -509,10 +509,10 @@ d.P(3, [
          [tag("500", at("w", "head"), "About 500 m from the ship", "downwind", "ne")],
          props=[spray("t1", [-4, 0, -1], "thrashing", 1.6, 600), spray("t2", [3, 0, 1], "snapping", 1.4, 600)], cut="He looked"),
     # snapping its jaws: it looked like rage
-    shot(SURF, [animal("spermWhaleGape", "g", 17.0, [(0, [3, -0.55, 0]), (1, [0, -0.5, 0.5])], pitch=9, beat=1.8, amp=0.8)],
-         cam((0, [12, 1.0, 10], [5, 0.0, 1], {"fov": 36}), (1, [10, 0.9, 9], [4, 0.0, 1], {"fov": 36})),
+    shot(SEA, [animal("spermWhaleGape", "g", 17.0, [(0, [6, -3.6, 0]), (1, [4, -3.4, 0.3])], pitch=6, beat=1.8, amp=0.8)],
+         cam((0, [-2, -3.0, 13], [-3, -4.4, 0], {"fov": 40}), (1, [-3, -3.1, 11.5], [-3.5, -4.4, 0], {"fov": 40})),
          [tag("jaws", at("g", "teeth"), "Snapping its jaws", None, "ne", out="rage"), line("rage", "To Chase, it looked like rage", "rage")],
-         props=[spray("s", [7, 0, 2], "jaws", 0.9)], cut="snapping"),
+         props=[{"kind": "bubbles", "id": "bub", "on": {"actor": "g", "point": "jaw"}, "at": "jaws", "n": 120}], cut="snapping"),
 ])
 
 d.P(3, [
@@ -572,8 +572,8 @@ d.P(4, [
 d.P(2, [
     # squid half a metre long, one to three kilograms
     shot(DEEP, [sw("w", [(0, [-16, -500, 0]), (1, [-4, -500.5, 0.5])]),
-                *[squid(f"s{i}", [(0, [2 + 1.4 * i, -500 + 0.9 * (i % 3), -1 + 1.1 * (i % 2)]), (1, [6 + 1.4 * i, -499.6 + 0.9 * (i % 3), -0.6 + 1.1 * (i % 2)])]) for i in range(8)]],
-         cam((0, [-4, -497, 16], [0, -500, 0], {"fov": 42}), (1, [0, -497.5, 14], [4, -500, 0], {"fov": 42})),
+                *[squid(f"s{i}", [(0, [2 + 0.9 * i, -500 + 0.6 * (i % 3), -1 + 0.8 * (i % 2)]), (1, [4.5 + 0.9 * i, -499.7 + 0.6 * (i % 3), -0.6 + 0.8 * (i % 2)])], L=0.6) for i in range(8)]],
+         cam((0, [3, -498.8, 6], [5, -499.8, 0], {"fov": 44}), (1, [5, -499, 5.5], [8, -499.8, 0], {"fov": 44})),
          [tag("half", at("s3", "mantle"), "Squid", "half a metre, 1–3 kg", "ne")]),
     # now and then, a giant squid
     shot(DARK, [gsquid("g", [(0, [6, -800, -6]), (1, [0, -799, -3])], shadow={"from": 1, "to": 0.15, "at": "giant", "d": 1.5}),
@@ -592,18 +592,18 @@ d.P(3, [
             mcam((0, (140.5, 30), 160, 62, 0), (1, (141.5, 28.5), 120, 56, 4)),
             [stamp("2004", "2004", "the first photographs of a live giant squid")]),
     # a line with a camera and a small squid as bait
-    shot(DARK, [squid("bait", pos=[0, -904.2, 0], heading=90, pitch=-80, pose="still")],
-         cam((0, [2.8, -901.4, 6.8], [0, -902.1, 0], {"fov": 40}), (1, [2.2, -901.8, 6.0], [0, -902.3, 0], {"fov": 40})),
+    shot(DARK, [squid("bait", pos=[0, -902.6, 0], heading=90, pitch=-80, pose="still")],
+         cam((0, [2.0, -900.9, 4.8], [0, -901.3, 0], {"fov": 44}), (1, [1.6, -901.2, 4.3], [0, -901.6, 0], {"fov": 44})),
          [tag("camera", P_("cr", "camera"), "A camera on a line", None, "ne", out="bait"), tag("bait+0.2", at("bait", "mantle"), "A small squid", "as bait", "se"),
           {"type": "depth", "at": "900", "max": 1200, "ticks": [0, 300, 600, 900, 1200], "x": 0.86, "y": 0.12, "h": 0.72,
            "marks": [{"v": 900, "label": "900 m", "at": "900", "hot": True}]}],
-         props=[{"kind": "camrig", "id": "cr", "pos": [0, -900, 0], "drop": 4, "firstAt": "camera", "every": 2.4}], cut="They lowered"),
+         props=[{"kind": "camrig", "id": "cr", "pos": [0, -900, 0], "drop": 2.4, "firstAt": "camera", "every": 2.4}], cut="They lowered"),
     # a giant squid attacks the bait
-    shot(DARK, [squid("bait", pos=[0, -904.2, 0], heading=90, pitch=-80, pose="still"),
-                 gsquid("g", [(0, [9, -906, -5]), (1, [1.5, -904.4, -0.6])], heading=150)],
-         cam((0, [5, -902.4, 11], [3, -904.4, -1.5], {"fov": 46}), (1, [4, -902.8, 9.5], [1.5, -904.3, -0.8], {"fov": 44})),
+    shot(DARK, [squid("bait", pos=[0, -902.6, 0], heading=90, pitch=-80, pose="still"),
+                 gsquid("g", [(0, [9, -904.3, -5]), (1, [1.5, -902.8, -0.6])], heading=150)],
+         cam((0, [5, -900.8, 11], [3, -902.8, -1.5], {"fov": 46}), (1, [4, -901.2, 9.5], [1.5, -902.7, -0.8], {"fov": 44})),
          [tag("attacked+0.3", at("g", "eye"), "Giant squid", "900 metres down", "ne")],
-         props=[{"kind": "camrig", "id": "cr", "pos": [0, -900, 0], "drop": 4, "firstAt": "attacked", "every": 1.6}], cut="a giant squid attacked"),
+         props=[{"kind": "camrig", "id": "cr", "pos": [0, -900, 0], "drop": 2.4, "firstAt": "attacked", "every": 1.6}], cut="a giant squid attacked"),
     # the whales had pointed the way
     shot(DEEP, [sw("s", [(0, [-14, -700, 0]), (1, [6, -701, 1])], model="spermWhaleScarred")],
          cam((0, [-6, -697, 18], [0, -700, 0], {"fov": 40}), (1, [2, -698, 16], [4, -700.5, 0], {"fov": 40})),
@@ -624,7 +624,7 @@ d.P(1, [
 # ====================================================================================== 4. THE SECOND BLOW
 d.P(2, [
     # across the bow
-    shot(SURF, [essex_whale("w", [(0, [6, W_Y, 26]), (1, [30, W_Y, -14])], amp=0.4)],
+    shot(SURF, [essex_whale("w", [(0, [6, -0.6, 26]), (1, [30, -0.6, -14])], amp=0.4)],
          cam((0, [-12, 30, 34], [10, 0, 4], {"fov": 44}), (1, [-6, 28, 30], [14, 0, 2], {"fov": 44})),
          [chapter(4, "The second blow")],
          props=[essex(sails="top", boats=1, deckBoat=True, heading=6, pumps=True, stoveAt=0.0, sink={"at": 0, "d": 1, "pitch": 3, "settle": 0.8})]),
@@ -962,12 +962,12 @@ d.P(2, [
 _T = "thumbnail/"
 _WHALE = {"file": _T + "sperm-whale.png", "rim": 0}
 _LAYOUTS = {
-    "ship-killer": {"headline": "SHIP|KILLER?", "accent": "KILLER", "text": {"at": "top-left", "width": 0.52},
-                    "images": [{**_WHALE, "x": 0.6, "y": 0.6, "w": 0.84}]},
-    "why-ram-ships": {"headline": "WHY RAM|SHIPS?", "accent": "RAM", "text": {"at": "top-left", "width": 0.56},
-                      "images": [{**_WHALE, "x": 0.6, "y": 0.6, "w": 0.84}]},
-    "pure-rage": {"headline": "PURE|RAGE?", "accent": "RAGE", "text": {"at": "top-left", "width": 0.46},
-                  "images": [{**_WHALE, "x": 0.6, "y": 0.6, "w": 0.84}]},
+    "ship-killer": {"headline": "SHIP|KILLER?", "accent": "KILLER", "text": {"at": "left", "width": 0.47, "y": 0.29},
+                    "images": [{**_WHALE, "x": 0.6, "y": 0.63, "w": 0.8}]},
+    "why-ram-ships": {"headline": "WHY RAM|SHIPS?", "accent": "RAM", "text": {"at": "left", "width": 0.5, "y": 0.28},
+                      "images": [{**_WHALE, "x": 0.6, "y": 0.64, "w": 0.8}]},
+    "pure-rage": {"headline": "PURE|RAGE?", "accent": "RAGE", "text": {"at": "left", "width": 0.42, "y": 0.29},
+                  "images": [{**_WHALE, "x": 0.6, "y": 0.63, "w": 0.8}]},
 }
 THUMBNAIL = {
     "text": "SHIP KILLER?",
