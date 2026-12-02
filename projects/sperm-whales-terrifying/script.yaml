@@ -138,6 +138,8 @@ settings:
   padding: 0.55
   voice:
     delivery: told
+    instruct: 'A deep, grave documentary narrator recounting a real disaster at sea: calm, controlled and intense, confident and clear,
+      at a natural storytelling pace. Every sentence flows in one breath, with no pauses inside it and no drawn-out words.'
 scenes:
 - chapter: Intro
   text: It took about ten minutes. That was the first mate's own guess for the time from the first blow until his ship went under. Twenty
