@@ -269,7 +269,7 @@ d.P(2, [
          cam((0, [10, 6, 18], [2.5, 3, 0], {"fov": 36}), (1, [6, 5, 16], [3.5, 3, 0], {"fov": 36})),
          [line("learned", "What scientists have learned", "learned")], cut="what scientists"),
     # judge for yourself
-    shot(OPEN, [sw("w", [(0, [4, -8, -6]), (1, [-3, -7.6, -5])], heading=200)],
+    shot(OPEN, [sw("w", [(0, [-3, -7.6, -5]), (1, [4, -8, -6])], heading=20)],
          follow("w", [6, 1.2, 10], [3, 0.8, 8], fov=34, point="eye"),
          [title("terrifying", "How terrifying?")], cut="By the end"),
 ])
@@ -284,7 +284,7 @@ d.P(2, [
                      "color": "#FDE302", "arc": 0.02}]),
     shot(SURF, [],
          cam((0, [36, 4, 34], [0, 6, 0], {"fov": 38}), (1, [28, 3.5, 30], [-2, 6, 0], {"fov": 38})),
-         [tag("crew", P_("essex", "tryworks"), "The Essex", "a whaleship of Nantucket", "ne", out="oil")],
+         [tag("crew", P_("essex", "tryworks"), "The Essex", "a whaleship of Nantucket", "se", out="oil", len=200)],
          props=[essex(speed=1.0, sails="full")], cut="Her crew"),
     shot(STUDIO, [sw("x", pos=[0, 3, 0], heading=-20, pose="still", model="spermWhaleOrgans", xray={"at": 0.1, "d": 0.8},
                      parts={"spermaceti": {"at": "oil", "glow": 1.2}, "junk": {"at": 99}, "skeleton": {"at": 99}})],
@@ -300,7 +300,7 @@ d.P(2, [
     # rowed out in small open boats
     shot(SURF, [],
          [{"u": 0, "pos": [-6, 1.6, 6], "rel": "b1", "look": "b1", "fov": 40}, {"u": 1, "pos": [-2, 1.4, 6.5], "rel": "b1", "look": "b1", "fov": 40}],
-         [tag("open", P_("b1", "mid"), "Small open boat", "rowed by hand", "ne")],
+         [tag("open", P_("b1", "mid"), "Small open boat", "rowed by hand", "se", len=180)],
          props=[wboat("b1", heading=0, path=[{"u": 0, "p": [-6, 0, 0]}, {"u": 1, "p": [14, 0, 1]}], stroke=0.7)], cut="Whalers"),
     # harpoons from close beside them
     shot(SURF, [sw("w", [(0, [9, -0.95, -4]), (1, [15, -0.9, -4.2])], amp=0.3)],
@@ -377,7 +377,7 @@ d.P(2, [
     # the other two boats keep chasing
     shot(SURF, [sw(f"w{i}", [(0, [24 + 10 * i, -1.0, -6 - 8 * i]), (1, [34 + 10 * i, -1.0, -8 - 8 * i])], lo=True) for i in range(2)],
          cam((0, [-12, 2.4, 12], [10, 0.8, -4], {"fov": 40}), (1, [-8, 2.2, 10], [16, 0.8, -6], {"fov": 40})),
-         [tag("other", P_("b1", "mid"), "The other two boats", "still chasing", "ne", out="harpooned"),
+         [tag("other", P_("b1", "mid"), "The other two boats", "still chasing", "nw", out="harpooned"),
           line("harpooned", "Another whale harpooned", "another whale")],
          props=[blow("w0", "chasing", "harpooned"),
                 wboat("b1", path=[{"u": 0, "p": [0, 0, 0]}, {"u": 1, "p": [14, 0, -3]}], harpoon=True, throwAt="harpooned", target=[30, -0.2, -7], seed=1),
@@ -406,9 +406,10 @@ d.P(2, [
 
 d.P(2, [
     # it blows a few times and slips under
-    shot(SURF, [essex_whale("w", [{"u": 0, "p": [96, W_Y, 3]}, {"at": "slipped", "p": [93, W_Y, 3]}, {"u": 1, "p": [86, -9, 3]}], heading=180, amp=0.3)],
-         cam((0, [116, 2.0, 22], [94, 1.5, 3], {"fov": 34}), (1, [112, 1.6, 20], [92, 0.5, 3], {"fov": 34})),
-         [tag("blew+0.3", at("w", "blowhole"), "The blow", "slanting forward and left", "ne", out="slipped")],
+    shot(SURF, [essex_whale("w", [{"u": 0, "p": [96, -0.7, 3]}, {"at": "slipped", "p": [94, -0.75, 3], "ease": "linear"},
+                                  {"u": 1, "p": [84, -3.5, 3], "ease": "in"}], amp=0.3)],
+         cam((0, [101, 4.2, 20], [93, 0, 3], {"fov": 36}), (1, [99, 3.8, 19], [91.5, -0.2, 3], {"fov": 36})),
+         [tag("blew+0.3", at("w", "blowhole"), "The blow", "slanting forward and left", "ne", out="slipped-0.25")],
          props=[blow("w", "blew", "few", "times")]),
     # up again a ship's length away, straight at the Essex at three knots
     shot(SURF, [essex_whale("w", [{"u": 0, "p": [48, -4, 4]}, {"at": "again", "p": [42, -0.75, 4]}, {"u": 1, "p": [20, -0.7, 4]}], amp=0.5, pitch=3)],
@@ -456,7 +457,7 @@ d.P(2, [
          [tag("slid", at("w", "head"), "Under the hull", None, "ne")],
          props=[essex(sails="top", boats=1, deckBoat=True, heading=6, foam=False)]),
     # lying beside the ship, as if stunned, then away
-    shot(SURF, [essex_whale("w", [{"u": 0, "p": [-4, W_Y, -12]}, {"at": "swam", "p": [-5, W_Y, -13]}, {"u": 1, "p": [-20, W_Y - 0.3, -20]}], heading=190, amp=0.2, beat=0.3)],
+    shot(SURF, [essex_whale("w", [{"u": 0, "p": [-4, W_Y, -12]}, {"at": "swam", "p": [-6, W_Y, -12.3], "ease": "linear"}, {"u": 1, "p": [-20, W_Y - 0.3, -20], "ease": "in"}], amp=0.2, beat=0.3)],
          cam((0, [6, 9, -34], [-4, 1, -8], {"fov": 40}), (1, [3, 8, -31], [-6, 1, -9], {"fov": 40})),
          [{"type": "timer", "at": "minute", "from": 0, "to": 60, "d": 2.2, "label": "lying still, as if stunned", "x": 0.92, "y": 0.12}],
          props=[essex(sails="top", boats=1, deckBoat=True, heading=6)], cut="It lay"),
@@ -474,7 +475,7 @@ d.P(3, [
     shot(STUDIO, [sw("x", pos=[0, 3, 0], heading=-12, pose="still", L=16)],
          cam((0, [3, 4.6, 26], [0, 3, 0], {"fov": 38}), (1, [5, 4.4, 24], [0, 3, 0], {"fov": 38})),
          [measure("16", [-8.0, 0.05, 3.2], [8.0, 0.05, 3.2], 16, label="a big male", decimals=0),
-          count("40", 40, suffix=" t", kicker="weighs around", label="tonnes", x=0.78, y=0.2, size=140)], cut="A big male"),
+          count("around", 40, d=0.9, suffix=" t", kicker="weighs around", label="tonnes", x=0.78, y=0.2, size=140)], cut="A big male"),
 ])
 
 d.P(3, [
@@ -491,7 +492,7 @@ d.P(3, [
          cam((0, [0, -6, 26], [0, -8, 0], {"fov": 40}), (1, [0, -6.5, 20], [0, -8, 0], {"fov": 40})),
          [line("ram", "A battering ram?", "battering ram"), tag("females", at("m1", "head"), "Males fighting", "over females", "nw")], cut="Some scientists"),
     # still controversial
-    shot(OPEN, [sw("w", [(0, [5, -7, -4]), (1, [-2, -6.6, -3])], heading=200)],
+    shot(OPEN, [sw("w", [(0, [-2, -6.6, -3]), (1, [5, -7, -4])], heading=20)],
          follow("w", [7, 0.5, 6], [5, 0.3, 5], fov=34, point="forehead"),
          [line("controversial", "The idea is still controversial", "controversial")], cut="The idea"),
 ])
@@ -504,7 +505,7 @@ d.P(3, [
          [chapter(3, "The deep"), tag("pumps", P_("essex", "pumps"), "The pumps", None, "ne")],
          props=[essex(sails="top", boats=1, deckBoat=True, heading=6, pumps=True, stoveAt=0.0, sink={"at": "sink", "d": 14, "pitch": 3, "settle": 0.8})]),
     # 500 metres downwind: thrashing, snapping its jaws
-    shot(SURF, [essex_whale("w", [(0, [2, -1.0, 0]), (1, [-4, -1.0, -1])], heading=200, beat=2.4, amp=1.0, pose="swim")],
+    shot(SURF, [essex_whale("w", [(0, [-4, -1.0, -1]), (1, [2, -1.0, 0])], heading=20, beat=2.4, amp=1.0, pose="swim")],
          cam((0, [16, 2.4, 22], [0, 0.5, 0], {"fov": 38}), (1, [13, 2.2, 19], [-2, 0.5, 0], {"fov": 38})),
          [tag("500", at("w", "head"), "About 500 m from the ship", "downwind", "ne")],
          props=[spray("t1", [-4, 0, -1], "thrashing", 1.6, 600), spray("t2", [3, 0, 1], "snapping", 1.4, 600)], cut="He looked"),
@@ -581,7 +582,7 @@ d.P(2, [
          cam((0, [4, -796, 12], [2, -800, -4], {"fov": 42}), (1, [2, -797, 10], [0, -800, -3], {"fov": 42})),
          [tag("giant+0.5", at("g", "mantle"), "Giant squid", None, "ne")], cut="Now and then"),
     # round scars like sucker marks
-    shot(OPEN, [sw("s", [(0, [3, -6, -1]), (1, [-1, -5.8, -0.6])], model="spermWhaleScarred", heading=200)],
+    shot(OPEN, [sw("s", [(0, [-1, -5.8, -0.6]), (1, [3, -6, -1])], model="spermWhaleScarred", heading=20)],
          follow("s", [8, 0.8, 7], [6, 0.6, 5], fov=32, point="scars"),
          [tag("scars", at("s", "scars"), "Round scars", "like sucker marks", "ne")], cut="which is why"),
 ])
@@ -616,7 +617,7 @@ d.P(1, [
          cam((0, [48, -14, 18], [22, -2, 2], {"fov": 42}), (1, [40, -12, 16], [16, -1, 2], {"fov": 42})),
          [line("Essex", "The animal that swam toward the Essex", "Essex")],
          props=[essex(sails="top", boats=1, deckBoat=True, heading=6, foam=False)]),
-    shot(OPEN, [sw("w", [(0, [4, -6, -2]), (1, [-2, -5.7, -1.4])], heading=200)],
+    shot(OPEN, [sw("w", [(0, [-2, -5.7, -1.4]), (1, [4, -6, -2])], heading=20)],
          follow("w", [6, 1.2, 6], [5, 1.0, 4.5], fov=34, point="head"),
          [tag("brain", at("w", "head"), "The biggest brain", "of any animal alive", "ne")], cut="with the biggest"),
 ])
@@ -726,7 +727,7 @@ TWO_BOOKS = [{"kind": "plinth", "id": "p1", "pos": [-0.32, 0, 0], "width": 0.5},
               "cover": "#23384a", "heading": -12, "showAt": "Melville"}]
 
 d.P(3, [
-    shot(OPEN, [sw("w", [(0, [3, -7, -1]), (1, [-1, -6.8, -0.5])], heading=200)],
+    shot(OPEN, [sw("w", [(0, [-1, -6.8, -0.5]), (1, [3, -7, -1])], heading=20)],
          follow("w", [5, 0.6, 4.5], [4, 0.5, 3.6], fov=32, point="eye"),
          [chapter(5, "Why did it do it?"), title("Why", "Why?")]),
     shot(SURF, [essex_whale("w", [(0, [40, -0.8, 4]), (1, [26, -0.8, 4])], amp=0.5)],
@@ -841,12 +842,12 @@ d.P(3, [
                 wboat("b2", path=[{"u": 0, "p": [-16, 0, 2]}, {"u": 1, "p": [4, 0, 14]}], sail=True, cargo=True, crew=6, seed=2),
                 wboat("b3", path=[{"u": 0, "p": [-20, 0, -14]}, {"u": 1, "p": [0, 0, -2]}], sail=True, cargo=True, crew=6, seed=5)]),
     shot(SURF_GREY, [],
-         cam((0, [3.6, 3.6, 4.8], [0.4, 0.5, 0], {"fov": 42}), (1, [2.8, 3.2, 4.2], [0.6, 0.5, 0], {"fov": 42})),
+         cam((0, [1.2, 4.4, 8.1], [-2.8, 0.5, 2.1], {"fov": 42}), (1, [0.85, 4.0, 7.5], [-3.15, 0.1, 1.5], {"fov": 42})),
          [dim("bread", 0.42),
           {"type": "rows", "at": "bread", "title": "In the boats", "side": "left", "y": 0.2, "w": 620,
            "rows": [{"k": "Hard bread", "v": "about 600 lb", "at": "600"}, {"k": "Water", "v": "casks", "at": "water"},
                     {"k": "A musket", "v": "1", "at": "musket"}, {"k": "Giant tortoises", "v": "from the Galapagos", "at": "tortoises", "hot": True}]},
-          tag("tortoises+0.4", P_("b1", "tortoise"), "Giant tortoise", None, "ne")],
+          tag("tortoises+0.4", P_("b1", "tortoise"), "Giant tortoise", None, "se", len=170)],
          props=[wboat("b1", (0, 0, 0), 20, sail=True, cargo=True, crew=5, seed=1)], cut="They carried"),
     mapshot(S_PACIFIC, [place(WRECK, "chose", "The wreck", None, "ne"), place(MARQUESAS, "nearer", "Marquesas", "nearer", "nw", out="islands+1.0"),
                         place(SOCIETY, "islands", "Society Islands", "nearer", "nw", out="islands+1.3"), place(SOUTH_AMERICA, "South", "South America", None, "nw")],
@@ -862,8 +863,8 @@ d.P(3, [
          [count("117", 117, kicker="days after the sinking", label="Captain Pollard's boat picked up", x=0.74, y=0.18, size=150)],
          props=[wboat("b1", path=[{"u": 0, "p": [-4, 0, 0]}, {"u": 1, "p": [6, 0, -2]}], sail=True, crew=3, seed=1)]),
     shot(SURF_DUSK, [],
-         cam((0, [0, 30, 26], [0, 0, 0], {"fov": 40}), (1, [0, 26, 22], [0, 0, 0], {"fov": 40})),
-         [dim("eight", 0.42), gfx("dots", "eight", n=20, cols=10, size=40, gap=18, x=0.5, y=0.36, title="8 of 20", sub="men who lived", titleSize=82,
+         cam((0, [0, 30, 17], [0, 0, -9], {"fov": 40}), (1, [0, 26, 13], [0, 0, -9], {"fov": 40})),
+         [dim("eight", 0.42), gfx("dots", "eight", n=20, cols=10, size=40, gap=18, x=0.5, y=0.27, title="8 of 20", sub="men who lived", titleSize=82,
                                   lit=[{"at": "eight", "to": 8, "d": 1.4}])],
          props=[wboat("b1", (0, 0, 0), 40, sail=True, crew=3, seed=1)], cut="Only eight"),
     sketch_shot([stamp("1876", "1876", "Thomas Nickerson's own account"), tag("drew", SK_WHALE, "His drawing", "the whale hitting the ship", "nw")],
@@ -910,7 +911,7 @@ d.P(2, [
 d.P(3, [
     shot(SURF_GREY, [sw("w", [{"u": 0, "p": [40, -0.7, 4]}, {"at": "rammed", "p": [12.6, -0.7, 3.8]}, {"u": 1, "p": [9, -4, 2]}])],
          cam((0, [28, 3.4, 30], [8, 3, 0], {"fov": 38}), (1, [25, 3.2, 27], [8, 3, 0], {"fov": 38})),
-         [gfx("versus", "Essex", y=0.12, size=96, left={"title": "1820", "value": "Essex"}, right={"title": "1851", "value": "Ann Alexander", "hot": True, "at": "Ann"})],
+         [gfx("versus", "Essex", y=0.8, size=96, left={"title": "1820", "value": "Essex"}, right={"title": "1851", "value": "Ann Alexander", "hot": True, "at": "Ann"})],
          props=[{"kind": "whaleship", "id": "ship", "pos": [0, 0, 0], "heading": 0, "impactSide": 1, "sails": "top", "hits": [{"at": "rammed"}], "stoveAt": "sunk"},
                 spray("imp", [12, 0, 6], "rammed", 1.2)], shake=1.5),
     mapshot(E_PACIFIC, [place(ANN_ALEXANDER, "1851", "Ann Alexander", "1851", "ne"), place(WRECK, "same", "Essex", "1820", "nw"),
@@ -949,7 +950,7 @@ d.P(2, [
     shot(SURF, [],
          cam((0, [40, 5, 46], [0, 1.5, 0], {"fov": 36}), (1, [34, 4, 42], [0, 1, 0], {"fov": 36})),
          [line("one", "One whale, one ship", "one ship"),
-          {"type": "timer", "at": "ten", "from": 0, "to": 590, "d": 2.0, "label": "in less than", "x": 0.92, "y": 0.12}],
+          {"type": "timer", "at": "sank", "from": 0, "to": 590, "d": 1.8, "label": "in less than", "x": 0.92, "y": 0.12}],
          props=[essex(sails="top", stoveAt=0.0, sink={"at": 0, "d": 14, "pitch": 9, "settle": 3.4})]),
     shot(OPEN, [sw("w", [(0, [-6, -8, 0]), (1, [16, -9.5, -5])])],
          cam((0, [-2, -7, 18], [0, -8, 0], {"fov": 40}), (1, [0, -7.4, 21], [7, -8.8, -2], {"fov": 40})),

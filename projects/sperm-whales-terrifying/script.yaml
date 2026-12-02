@@ -827,18 +827,18 @@ scenes:
       - id: w
         model: spermWhale
         length: 16.0
-        heading: 200
+        heading: 20
         path:
         - u: 0
-          p:
-          - 4
-          - -8
-          - -6
-        - u: 1
           p:
           - -3
           - -7.6
           - -5
+        - u: 1
+          p:
+          - 4
+          - -8
+          - -6
       camera:
       - u: 0
         pos:
@@ -989,8 +989,9 @@ scenes:
           point: tryworks
         text: The Essex
         sub: a whaleship of Nantucket
-        dir: ne
+        dir: se
         out: oil
+        len: 200
       props:
       - kind: whaleship
         id: essex
@@ -1147,7 +1148,8 @@ scenes:
           point: mid
         text: Small open boat
         sub: rowed by hand
-        dir: ne
+        dir: se
+        len: 180
       props:
       - kind: whaleboat
         id: b1
@@ -1950,7 +1952,7 @@ scenes:
           point: mid
         text: The other two boats
         sub: still chasing
-        dir: ne
+        dir: nw
         out: harpooned
       - type: line
         at: harpooned
@@ -2195,45 +2197,46 @@ scenes:
       - id: w
         model: spermWhale
         length: 17.0
-        heading: 180
         amp: 0.3
         path:
         - u: 0
           p:
           - 96
-          - -1.25
+          - -0.7
           - 3
         - at: slipped
           p:
-          - 93
-          - -1.25
+          - 94
+          - -0.75
           - 3
+          ease: linear
         - u: 1
           p:
-          - 86
-          - -9
+          - 84
+          - -3.5
           - 3
+          ease: in
       camera:
       - u: 0
         pos:
-        - 116
-        - 2.0
-        - 22
-        look:
-        - 94
-        - 1.5
-        - 3
-        fov: 34
-      - u: 1
-        pos:
-        - 112
-        - 1.6
+        - 101
+        - 4.2
         - 20
         look:
-        - 92
-        - 0.5
+        - 93
+        - 0
         - 3
-        fov: 34
+        fov: 36
+      - u: 1
+        pos:
+        - 99
+        - 3.8
+        - 19
+        look:
+        - 91.5
+        - -0.2
+        - 3
+        fov: 36
       gfx:
       - type: tag
         at: blew+0.3
@@ -2243,7 +2246,7 @@ scenes:
         text: The blow
         sub: slanting forward and left
         dir: ne
-        out: slipped
+        out: slipped-0.25
       props:
       - kind: blow
         id: blow-w
@@ -2698,7 +2701,6 @@ scenes:
       - id: w
         model: spermWhale
         length: 17.0
-        heading: 190
         amp: 0.2
         beat: 0.3
         path:
@@ -2709,14 +2711,16 @@ scenes:
           - -12
         - at: swam
           p:
-          - -5
+          - -6
           - -1.25
-          - -13
+          - -12.3
+          ease: linear
         - u: 1
           p:
           - -20
           - -1.55
           - -20
+          ease: in
       camera:
       - u: 0
         pos:
@@ -2869,8 +2873,9 @@ scenes:
         label: a big male
         decimals: 0
       - type: count
-        at: '40'
+        at: around
         to: 40
+        d: 0.9
         suffix: ' t'
         kicker: weighs around
         label: tonnes
@@ -3048,18 +3053,18 @@ scenes:
       - id: w
         model: spermWhale
         length: 16.0
-        heading: 200
+        heading: 20
         path:
         - u: 0
-          p:
-          - 5
-          - -7
-          - -4
-        - u: 1
           p:
           - -2
           - -6.6
           - -3
+        - u: 1
+          p:
+          - 5
+          - -7
+          - -4
       camera:
       - u: 0
         pos:
@@ -3153,21 +3158,21 @@ scenes:
       - id: w
         model: spermWhale
         length: 17.0
-        heading: 200
+        heading: 20
         beat: 2.4
         amp: 1.0
         pose: swim
         path:
         - u: 0
           p:
-          - 2
-          - -1.0
-          - 0
-        - u: 1
-          p:
           - -4
           - -1.0
           - -1
+        - u: 1
+          p:
+          - 2
+          - -1.0
+          - 0
       camera:
       - u: 0
         pos:
@@ -4104,18 +4109,18 @@ scenes:
       - id: s
         model: spermWhaleScarred
         length: 16.0
-        heading: 200
+        heading: 20
         path:
         - u: 0
-          p:
-          - 3
-          - -6
-          - -1
-        - u: 1
           p:
           - -1
           - -5.8
           - -0.6
+        - u: 1
+          p:
+          - 3
+          - -6
+          - -1
       camera:
       - u: 0
         pos:
@@ -4459,18 +4464,18 @@ scenes:
       - id: w
         model: spermWhale
         length: 16.0
-        heading: 200
+        heading: 20
         path:
         - u: 0
-          p:
-          - 4
-          - -6
-          - -2
-        - u: 1
           p:
           - -2
           - -5.7
           - -1.4
+        - u: 1
+          p:
+          - 4
+          - -6
+          - -2
       camera:
       - u: 0
         pos:
@@ -5377,18 +5382,18 @@ scenes:
       - id: w
         model: spermWhale
         length: 16.0
-        heading: 200
+        heading: 20
         path:
         - u: 0
-          p:
-          - 3
-          - -7
-          - -1
-        - u: 1
           p:
           - -1
           - -6.8
           - -0.5
+        - u: 1
+          p:
+          - 3
+          - -7
+          - -1
       camera:
       - u: 0
         pos:
@@ -7742,23 +7747,23 @@ scenes:
       camera:
       - u: 0
         pos:
-        - 3.6
-        - 3.6
-        - 4.8
+        - 1.2
+        - 4.4
+        - 8.1
         look:
-        - 0.4
+        - -2.8
         - 0.5
-        - 0
+        - 2.1
         fov: 42
       - u: 1
         pos:
-        - 2.8
-        - 3.2
-        - 4.2
+        - 0.85
+        - 4.0
+        - 7.5
         look:
-        - 0.6
-        - 0.5
-        - 0
+        - -3.15
+        - 0.1
+        - 1.5
         fov: 42
       gfx:
       - type: dim
@@ -7790,7 +7795,8 @@ scenes:
           prop: b1
           point: tortoise
         text: Giant tortoise
-        dir: ne
+        dir: se
+        len: 170
       props:
       - kind: whaleboat
         id: b1
@@ -7988,21 +7994,21 @@ scenes:
         pos:
         - 0
         - 30
-        - 26
+        - 17
         look:
         - 0
         - 0
-        - 0
+        - -9
         fov: 40
       - u: 1
         pos:
         - 0
         - 26
-        - 22
+        - 13
         look:
         - 0
         - 0
-        - 0
+        - -9
         fov: 40
       gfx:
       - type: dim
@@ -8015,7 +8021,7 @@ scenes:
         size: 40
         gap: 18
         x: 0.5
-        y: 0.36
+        y: 0.27
         title: 8 of 20
         sub: men who lived
         titleSize: 82
@@ -8835,7 +8841,7 @@ scenes:
       gfx:
       - type: versus
         at: Essex
-        y: 0.12
+        y: 0.8
         size: 96
         left:
           title: '1820'
@@ -9477,10 +9483,10 @@ scenes:
         text: One whale, one ship
         hi: one ship
       - type: timer
-        at: ten
+        at: sank
         from: 0
         to: 590
-        d: 2.0
+        d: 1.8
         label: in less than
         x: 0.92
         y: 0.12

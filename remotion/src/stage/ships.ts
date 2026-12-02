@@ -419,7 +419,8 @@ export const whaleboat = (s: PropSpec, env: Env, dur: number): Prop => {
       if (man.role === 'bailer' && t > holeAt) {
         const k = Math.sin((t - holeAt) * 4.2);
         man.sl.body.rotation.z = 0.5 + 0.35 * k;
-        man.sl.armR.rotation.z = man.sl.armL.rotation.z = 1.0 + 0.8 * k;
+        // bent down: the arms reach to the bottom of the boat; upright: they swing forward to throw the water out
+        man.sl.armR.rotation.z = man.sl.armL.rotation.z = 0.85 - 0.65 * k;
       }
       if (man.role === 'officer') man.sl.armR.rotation.x = -0.9;
       if (man.role === 'harpooner') {

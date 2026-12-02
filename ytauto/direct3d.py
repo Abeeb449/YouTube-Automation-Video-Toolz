@@ -21,6 +21,7 @@ from pathlib import Path
 import yaml
 
 from .scriptfmt import parse_script
+from .utils import warn
 
 SENTENCE = re.compile(r'(?<=[.!?])\s+(?=[A-Z"])')
 
@@ -137,6 +138,11 @@ def shot(env, cast, camera, gfx=None, cut=None, props=None, **kw) -> dict:
 
 def animal(model: str, ident: str, length: float, path=None, **kw) -> dict:
     a = {"id": ident, "model": model, "length": length, **kw}
+    h = float(kw.get("heading") or 0)
+    if path and abs((h + 180) % 360 - 180) > 90 and "squid" not in model.lower():
+        # on a path the animal already faces the way it moves; heading only turns it from there
+        warn(f"{ident}: heading {h:g} on a path turns the animal round, so it would swim backwards. Leave heading out "
+             "(or keep it under 90) and reverse the path to change which way it faces")
     if path:   # (u, point) pairs, or {"at": "word", "p": point} for a turn that comes on a word of the narration
         a["path"] = [k if isinstance(k, dict) else {"u": k[0], "p": k[1]} for k in path]
     return a

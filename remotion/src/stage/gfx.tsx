@@ -243,12 +243,16 @@ const Ring: React.FC<{g: Gfx; c: Ctx}> = ({g, c}) => {
   );
 };
 
+/** How long a count may run from `start` so that it ends at least 0.7 s before the shot does (never under 0.35 s). */
+const fitBefore = (d: number, start: number, dur: number) => Math.max(0.35, Math.min(d, dur - 0.7 - start));
+
 /* ------------------------------------------------------------------------------------------- big number */
 const Count: React.FC<{g: Gfx; c: Ctx}> = ({g, c}) => {
   const {outp, on, t0} = life(g, c);
   if (!on) return null;
   const s = c.s;
-  const p = ramp(c.t, t0 + 0.1, g.d ?? 1.4, 'out');
+  // the count always lands on its number a little before the cut, even when the cue word comes late in the shot
+  const p = ramp(c.t, t0 + 0.1, fitBefore(g.d ?? 1.4, t0 + 0.1, c.dur), 'out');
   const v = (g.from ?? 0) + ((g.to ?? 0) - (g.from ?? 0)) * p;
   // `plain` writes the number without thousands commas (a year)
   const num = g.plain ? v.toFixed(g.decimals ?? 0) : v.toLocaleString('en-US', {minimumFractionDigits: g.decimals ?? 0, maximumFractionDigits: g.decimals ?? 0});
@@ -471,7 +475,7 @@ const Timer: React.FC<{g: Gfx; c: Ctx}> = ({g, c}) => {
   const {outp, on, t0} = life(g, c);
   if (!on) return null;
   const s = c.s;
-  const p = ramp(c.t, t0 + 0.2, g.d ?? 2.5, g.ease ?? 'inOut');
+  const p = ramp(c.t, t0 + 0.2, fitBefore(g.d ?? 2.5, t0 + 0.2, c.dur), g.ease ?? 'inOut');
   const v = (g.from ?? 0) + ((g.to ?? 60) - (g.from ?? 0)) * p;
   const txt = g.unit ? `${v.toFixed(g.decimals ?? 0)}` : `${String(Math.floor(v / 60)).padStart(2, '0')}:${String(Math.floor(v % 60)).padStart(2, '0')}`;
   const al = g.align ?? 'right';
