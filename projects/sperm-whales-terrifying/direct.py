@@ -995,7 +995,7 @@ d.write(
     ),
     tags=["sperm whale", "Physeter macrocephalus", "Essex", "whaleship Essex", "Moby-Dick", "whales", "giant squid",
           "ocean documentary", "animal documentary", "Beast Atlas"],
-    # the narrator's tone for this story (the owner heard the opening in four tones; this one opens with no dragged word)
+    # the narrator's tone for this story: the owner heard the opening in four tones and chose this one (quiet suspense)
     settings={"padding": 0.55, "voice": {"delivery": "told",
-                                         "instruct": "A deep, grave documentary narrator recounting a real disaster at sea: calm, controlled and intense, confident and clear, at a natural storytelling pace. Every sentence flows in one breath, with no pauses inside it and no drawn-out words."}},
+                                         "instruct": "A gripping true-story documentary narrator: a low, serious voice with quiet suspense and tension. Steady, flowing and natural, at a brisk storytelling pace. Never stretch a word and never pause in the middle of a sentence."}},
 )
