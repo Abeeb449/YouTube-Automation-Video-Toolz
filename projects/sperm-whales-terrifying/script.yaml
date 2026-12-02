@@ -4046,8 +4046,8 @@ scenes:
         shadow:
           from: 1
           to: 0.15
-          at: giant
-          d: 1.5
+          at: meets
+          d: 1.0
         path:
         - u: 0
           p:
@@ -4097,7 +4097,7 @@ scenes:
         fov: 42
       gfx:
       - type: tag
-        at: giant+0.5
+        at: giant
         anchor:
           actor: g
           point: mantle
@@ -4151,7 +4151,7 @@ scenes:
         text: Round scars
         sub: like sucker marks
         dir: ne
-    cut: which is why
+    cut: some
 - text: Nobody had ever photographed a live giant squid in the wild until 2004, when two Japanese researchers went to waters where fishing
     boat captains and tourists had seen those scars. They lowered a line with a camera and a small squid as bait, and at 900 metres
     a giant squid attacked it. The whales had pointed them to it.
@@ -4335,7 +4335,7 @@ scenes:
         fov: 44
       gfx:
       - type: tag
-        at: attacked+0.3
+        at: giant
         anchor:
           actor: g
           point: eye
@@ -4397,7 +4397,7 @@ scenes:
         at: pointed
         text: The whales had pointed the way
         hi: pointed
-    cut: The whales had
+    cut: whales had
 - text: 'That is the animal that swam toward the Essex: a hunter of small squid, with the biggest brain of any animal alive.'
   visuals:
   - remotion: Shot3D

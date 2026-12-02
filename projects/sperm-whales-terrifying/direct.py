@@ -577,14 +577,14 @@ d.P(2, [
          cam((0, [3, -498.8, 6], [5, -499.8, 0], {"fov": 44}), (1, [5, -499, 5.5], [8, -499.8, 0], {"fov": 44})),
          [tag("half", at("s3", "mantle"), "Squid", "half a metre, 1–3 kg", "ne")]),
     # now and then, a giant squid
-    shot(DARK, [gsquid("g", [(0, [6, -800, -6]), (1, [0, -799, -3])], shadow={"from": 1, "to": 0.15, "at": "giant", "d": 1.5}),
+    shot(DARK, [gsquid("g", [(0, [6, -800, -6]), (1, [0, -799, -3])], shadow={"from": 1, "to": 0.15, "at": "meets", "d": 1.0}),
                  sw("w", [(0, [-30, -801, 4]), (1, [-16, -800, 2])], shadow=0.5)],
          cam((0, [4, -796, 12], [2, -800, -4], {"fov": 42}), (1, [2, -797, 10], [0, -800, -3], {"fov": 42})),
-         [tag("giant+0.5", at("g", "mantle"), "Giant squid", None, "ne")], cut="Now and then"),
+         [tag("giant", at("g", "mantle"), "Giant squid", None, "ne")], cut="Now and then"),
     # round scars like sucker marks
     shot(OPEN, [sw("s", [(0, [-1, -5.8, -0.6]), (1, [3, -6, -1])], model="spermWhaleScarred", heading=20)],
          follow("s", [8, 0.8, 7], [6, 0.6, 5], fov=32, point="scars"),
-         [tag("scars", at("s", "scars"), "Round scars", "like sucker marks", "ne")], cut="which is why"),
+         [tag("scars", at("s", "scars"), "Round scars", "like sucker marks", "ne")], cut="some"),
 ])
 
 d.P(3, [
@@ -603,12 +603,12 @@ d.P(3, [
     shot(DARK, [squid("bait", pos=[0, -902.6, 0], heading=90, pitch=-80, pose="still"),
                  gsquid("g", [(0, [9, -904.3, -5]), (1, [1.5, -902.8, -0.6])], heading=150)],
          cam((0, [5, -900.8, 11], [3, -902.8, -1.5], {"fov": 46}), (1, [4, -901.2, 9.5], [1.5, -902.7, -0.8], {"fov": 44})),
-         [tag("attacked+0.3", at("g", "eye"), "Giant squid", "900 metres down", "ne")],
+         [tag("giant", at("g", "eye"), "Giant squid", "900 metres down", "ne")],
          props=[{"kind": "camrig", "id": "cr", "pos": [0, -900, 0], "drop": 2.4, "firstAt": "attacked", "every": 1.6}], cut="a giant squid attacked"),
     # the whales had pointed the way
     shot(DEEP, [sw("s", [(0, [-14, -700, 0]), (1, [6, -701, 1])], model="spermWhaleScarred")],
          cam((0, [-6, -697, 18], [0, -700, 0], {"fov": 40}), (1, [2, -698, 16], [4, -700.5, 0], {"fov": 40})),
-         [line("pointed", "The whales had pointed the way", "pointed")], cut="The whales had"),
+         [line("pointed", "The whales had pointed the way", "pointed")], cut="whales had"),
 ])
 
 d.P(1, [
