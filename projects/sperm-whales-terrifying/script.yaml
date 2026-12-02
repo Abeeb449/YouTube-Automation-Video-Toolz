@@ -1,0 +1,9552 @@
+# Sperm Whales are so Terrifying.... Here's Why?
+# Written by direct.py from script.txt (the narration is the script, word for word). Change the shots in
+# direct.py and run it again; this file is what gets rendered.
+preset: ocean
+title: Sperm Whales are so Terrifying.... Here's Why?
+description: 'On a November morning in 1820 a sperm whale struck the whaleship Essex twice. By the first mate''s own guess she went
+  under about ten minutes after the first blow, more than 1,500 nautical miles west of the Galapagos. This documentary follows that
+  morning through his account, and asks what scientists have learned about the animal since: the deepest dives and the loudest clicks
+  of any animal, the giant squid, the family clans of Dominica and their codas, killer whales, the whalers who killed more than a million
+  sperm whales, and the whales that sleep hanging upright in the sea.
+
+
+  The animals and ships in this video are 3D models built for it; the drawing of the whale striking the Essex is Thomas Nickerson''s
+  own.'
+tags:
+- sperm whale
+- Physeter macrocephalus
+- Essex
+- whaleship Essex
+- Moby-Dick
+- whales
+- giant squid
+- ocean documentary
+- animal documentary
+- Beast Atlas
+sources:
+- 'Owen Chase, Narrative of the Most Extraordinary and Distressing Shipwreck of the Whale-Ship Essex (1821): https://whalesite.org/anthology/1821%20-%20Owen%20Chase%20-%20Essex%20Narrative.htm
+  and the Project Gutenberg copy https://www.gutenberg.org/files/61931/61931-h/61931-h.htm'
+- 'Smithsonian Magazine, the true story of the Essex: https://www.smithsonianmag.com/smart-news/inside-the-terrifying-true-story-of-the-sperm-whale-that-sank-the-whale-ship-essex-and-inspired-herman-melvilles-moby-dick-180985362/'
+- 'Britannica, Essex (whaling ship): https://www.britannica.com/topic/Essex-whaling-ship'
+- 'Wikipedia, Essex (whaleship): https://en.wikipedia.org/wiki/Essex_%28whaleship%29'
+- 'Carleton College, The Sinking of the Essex: https://shipwrecks.hist.sites.carleton.edu/?p=5851'
+- 'Thomas Nickerson, The Loss of the Ship "Essex" Sunk by a Whale (written 1876): https://archive.org/stream/wh639.28n53l1984/Wh%20639.28%20N53L%201984_djvu.txt'
+- 'Atlas Obscura on Nickerson''s drawing: https://www.atlasobscura.com/articles/2505'
+- 'Wikipedia, Ann Alexander (ship): https://en.wikipedia.org/wiki/Ann_Alexander_%28ship%29'
+- 'Australian National Maritime Museum, 1851 engraving of the Ann Alexander: https://collections.sea.museum/objects/41888/destruction-of-the-larboard-boat-of-the-ann-alexander-by-a-s'
+- 'MIT Museum record: https://mitmuseum.mit.edu/collections/object/AF-WA-0528'
+- 'Moore and Early 2004, bone damage and the bends in 16 sperm whale skeletons: https://www.whoi.edu/press-room/news-release/cumulative-sperm-whale-bone-damage-and-the-bends
+  and https://www.sciencenews.org/?p=37334'
+- 'Pitman et al. 2001, killer whale attack on sperm whales, Marine Mammal Science: https://digitalcommons.unl.edu/usdeptcommercepub/507
+  and https://core.ac.uk/display/19726939'
+- 'Kubodera and Mori 2005, first observations of a live giant squid in the wild: https://pmc.ncbi.nlm.nih.gov/articles/PMC1559985 and
+  https://www.pbs.org/wnet/nature/encountering-sea-monsters-first-glimpses-of-the-giant-squid/562'
+- 'Whitehead, Smith and Rendell 2021, adaptation of sperm whales to open-boat whalers: https://research-portal.st-andrews.ac.uk/en/publications/adaptation-of-sperm-whales-to-open-boat-whalers-rapid-social-lear/
+  and https://www.cbc.ca/1.5955260'
+- 'Rocha, Clapham and Ivashchenko 2014, 20th-century catches (761,523 sperm whales): https://faunalytics.org/?p=7461; the 300,000 figure
+  for earlier centuries: NOAA Fisheries Quarterly https://apps-afsc.fisheries.noaa.gov/Quarterly/ond2014/OND2014-Feature.pdf'
+- 'Miller et al. 2008, resting behaviour of sperm whales: https://news.st-andrews.ac.uk/archive/drifting-off-to-sleep/ and https://www.bioedonline.org/news/nature-news-archive/researchers-sneak-up-sleeping-whales/
+  and https://livescience.com/59910-sleeping-sperm-whales.html'
+- 'Deban, Otterstrom and Carrier 2002, the ramming hypothesis: https://carrier.biology.utah.edu/Dave%27s%20PDF/spermwhales.pdf and Open
+  University https://www.open.edu/openlearn/nature-environment/natural-history/species/do-whales-use-their-heads-attack-boats'
+- 'Guinness World Records, loudest animal sound (236 dB re 1 µPa): https://www.guinnessworldrecords.com/world-records/70669-loudest-animal-sound'
+- 'Dive depth and length, prey size, brain size, body size, Dominica clans and codas, IUCN status: Fais et al. 2016, Møhl et al. 2003,
+  the 2024 Nature Communications coda study, the Dominica Sperm Whale Project, and the IUCN Red List'
+thumbnail:
+  text: SHIP KILLER?
+  use: ship-killer-red
+  designs:
+    ship-killer-red:
+      look: noir
+      scheme: red
+      dust: false
+      headline: SHIP|KILLER?
+      accent: KILLER
+      text: &id001
+        at: left
+        width: 0.47
+        y: 0.29
+      images: &id002
+      - file: thumbnail/sperm-whale.png
+        rim: 0
+        x: 0.6
+        y: 0.63
+        w: 0.8
+    ship-killer-brand:
+      look: noir
+      scheme: brand
+      dust: false
+      headline: SHIP|KILLER?
+      accent: KILLER
+      text: *id001
+      images: *id002
+    why-ram-ships-red:
+      look: noir
+      scheme: red
+      dust: false
+      headline: WHY RAM|SHIPS?
+      accent: RAM
+      text: &id003
+        at: left
+        width: 0.5
+        y: 0.28
+      images: &id004
+      - file: thumbnail/sperm-whale.png
+        rim: 0
+        x: 0.6
+        y: 0.64
+        w: 0.8
+    why-ram-ships-brand:
+      look: noir
+      scheme: brand
+      dust: false
+      headline: WHY RAM|SHIPS?
+      accent: RAM
+      text: *id003
+      images: *id004
+    pure-rage-red:
+      look: noir
+      scheme: red
+      dust: false
+      headline: PURE|RAGE?
+      accent: RAGE
+      text: &id005
+        at: left
+        width: 0.42
+        y: 0.29
+      images: &id006
+      - file: thumbnail/sperm-whale.png
+        rim: 0
+        x: 0.6
+        y: 0.63
+        w: 0.8
+    pure-rage-brand:
+      look: noir
+      scheme: brand
+      dust: false
+      headline: PURE|RAGE?
+      accent: RAGE
+      text: *id005
+      images: *id006
+  credits:
+  - 'Sperm whale from the air: Tim Cole, NMFS/NOAA (public domain), cut out and shown in black and white — https://commons.wikimedia.org/wiki/File:Sperm_whale_Tim_Cole_NMFS_crop.jpg'
+youtube:
+  privacy: private
+  category_id: 15
+  synthetic_media: true
+settings:
+  padding: 0.55
+  voice:
+    delivery: told
+scenes:
+- chapter: Intro
+  text: It took about ten minutes. That was the first mate's own guess for the time from the first blow until his ship went under. Twenty
+    men were left in three small rowing boats, more than 1,500 nautical miles west of the Galapagos Islands, with a little bread and
+    some water.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env:
+        kind: sea
+      cast: []
+      camera: []
+      gfx:
+      - type: tag
+        at: ten
+        anchor: &id016
+          img:
+          - 0.77
+          - 0.83
+        text: The whale
+        dir: ne
+        out: That
+      - type: timer
+        at: ten
+        from: 0
+        to: 600
+        d: 2.6
+        label: from the first blow
+        x: 0.92
+        y: 0.12
+      photo: &id017
+        photo: assets/nickerson-essex-sketch.jpg
+        focus:
+        - 0.6
+        - 0.7
+        zoom:
+        - 1.0
+        - 1.12
+        pan: -1
+    fallback_visual:
+      remotion: Shot3D
+      props:
+        env: &id007
+          kind: surface
+          sky: day
+          swell: 0.3
+          sun: &id008
+          - 0.3
+          - 0.62
+          - 0.72
+        cast:
+        - id: w
+          model: spermWhale
+          length: 17.0
+          path:
+          - u: 0
+            p:
+            - 36
+            - -0.9
+            - 4.5
+          - at: about
+            p:
+            - 12.5
+            - -0.9
+            - 3.9
+          - u: 1
+            p:
+            - 9.0
+            - -4.4
+            - 2.2
+        camera:
+        - u: 0
+          pos:
+          - 32
+          - 3
+          - 30
+          look:
+          - 10
+          - 3
+          - 0
+          fov: 38
+        - u: 1
+          pos:
+          - 26
+          - 2.6
+          - 26
+          look:
+          - 8
+          - 3
+          - 0
+          fov: 38
+        gfx:
+        - type: timer
+          at: ten
+          from: 0
+          to: 600
+          d: 2.6
+          label: from the first blow
+          x: 0.92
+          y: 0.12
+        props:
+        - kind: whaleship
+          id: essex
+          pos:
+          - 0
+          - 0
+          - 0
+          heading: 0
+          impactSide: 1
+          hits:
+          - at: about
+          sails: top
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast: []
+      camera:
+      - u: 0
+        pos:
+        - 40
+        - 4
+        - 46
+        look:
+        - 0
+        - 1
+        - 0
+        fov: 36
+      - u: 1
+        pos:
+        - 30
+        - 3
+        - 40
+        look:
+        - 0
+        - 0.5
+        - 0
+        fov: 36
+      gfx:
+      - type: line
+        at: guess
+        text: The first mate's own guess
+        hi: own guess
+      props:
+      - kind: whaleship
+        id: essex
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 0
+        impactSide: 1
+        sails: top
+        sink:
+          at: 0
+          d: 9
+          pitch: 9
+          settle: 3.2
+        stoveAt: 0.0
+    cut: That was
+  - remotion: Shot3D
+    props:
+      env: &id009
+        kind: surface
+        sky: overcast
+        swell: 0.45
+        sun: *id008
+      cast: []
+      camera:
+      - u: 0
+        pos:
+        - -6
+        - 14
+        - 30
+        look:
+        - 0
+        - 0
+        - 0
+        fov: 40
+      - u: 1
+        pos:
+        - -2
+        - 12
+        - 24
+        look:
+        - 1
+        - 0
+        - 0
+        fov: 40
+      gfx:
+      - type: count
+        at: Twenty
+        to: 20
+        kicker: men
+        label: in three small boats
+        x: 0.22
+        y: 0.24
+        size: 170
+      props:
+      - kind: whaleboat
+        id: b1
+        pos:
+        - -6
+        - 0
+        - 2
+        heading: 20
+        crew: 6
+        rowing: false
+        oars: true
+      - kind: whaleboat
+        id: b2
+        pos:
+        - 3
+        - 0
+        - -3
+        heading: 35
+        crew: 6
+        rowing: false
+        oars: true
+        seed: 3
+      - kind: whaleboat
+        id: b3
+        pos:
+        - 9
+        - 0
+        - 5
+        heading: 10
+        crew: 6
+        rowing: false
+        oars: true
+        seed: 6
+    cut: Twenty
+  - remotion: Shot3D
+    props:
+      env:
+        kind: map
+        map:
+          bbox: &id020
+          - - -128.0
+            - -12.0
+          - - -76.0
+            - 8.0
+          pins:
+          - lon: -119.0
+            lat: -0.67
+            at: more
+          - lon: -90.5
+            lat: -0.6
+            at: Galapagos
+          routes:
+          - at: nautical
+            points:
+            - - -119.0
+              - -0.67
+            - - -90.5
+              - -0.6
+            d: 1.6
+            color: '#FDE302'
+            arc: 0.05
+      cast: []
+      camera:
+      - u: 0
+        over:
+        - -100
+        - -3
+        dist: 160
+        tilt: 62
+        bearing: 0
+        fov: 34
+      - u: 1
+        over:
+        - -102
+        - -2.5
+        dist: 130
+        tilt: 58
+        bearing: 4
+        fov: 34
+      gfx:
+      - type: tag
+        at: more
+        anchor:
+          geo:
+          - -119.0
+          - -0.67
+          h: 1.4
+        text: The boats
+        dir: nw
+      - type: tag
+        at: Galapagos
+        anchor:
+          geo:
+          - -90.5
+          - -0.6
+          h: 1.4
+        text: Galapagos Islands
+        dir: ne
+      - type: count
+        at: 1,500
+        to: 1500
+        suffix: +
+        kicker: nautical miles
+        label: west of the Galapagos
+        x: 0.5
+        y: 0.2
+        size: 150
+    cut: more than
+  - remotion: Shot3D
+    props:
+      env: *id009
+      cast: []
+      camera:
+      - u: 0
+        pos:
+        - 3.2
+        - 3.0
+        - 4.6
+        look:
+        - 0.4
+        - 0.4
+        - 0
+        fov: 40
+      - u: 1
+        pos:
+        - 2.4
+        - 2.6
+        - 4.0
+        look:
+        - 0.2
+        - 0.4
+        - 0
+        fov: 40
+      gfx:
+      - type: tag
+        at: bread
+        anchor:
+          prop: b1
+          point: cargo
+        text: A little bread
+        sub: and some water
+        dir: ne
+      props:
+      - kind: whaleboat
+        id: b1
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 15
+        crew: 5
+        rowing: false
+        cargo: true
+        tortoises: false
+    cut: with a little
+- text: The animal that did it was a sperm whale, a hunter of squid that spends most of its life far below the surface. No one has ever
+    been able to say why it went after a wooden ship.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: &id010
+        kind: sea
+        depth: 0.4
+      cast:
+      - id: w
+        model: spermWhale
+        length: 16.0
+        shadow:
+          from: 1
+          to: 0.0
+          at: sperm
+          d: 1.6
+        path:
+        - u: 0
+          p:
+          - 0
+          - -12
+          - -40
+        - u: 1
+          p:
+          - 1
+          - -10
+          - 2
+      camera:
+      - u: 0
+        pos:
+        - 3
+        - -9
+        - 16
+        look:
+        - 0
+        - -11
+        - -10
+        fov: 38
+      - u: 1
+        pos:
+        - 5
+        - -8.6
+        - 14
+        look:
+        - 1
+        - -10
+        - -2
+        fov: 38
+      gfx:
+      - type: tag
+        at: sperm+0.6
+        anchor:
+          actor: w
+          point: head
+        text: Sperm whale
+        dir: ne
+  - remotion: Shot3D
+    props:
+      env: &id013
+        kind: sea
+        depth: 0.75
+        water: night
+        exposure: 1.3
+      cast:
+      - id: w
+        model: spermWhale
+        length: 16.0
+        pitch: -14
+        path:
+        - u: 0
+          p:
+          - -14
+          - -60
+          - 0
+        - u: 1
+          p:
+          - 10
+          - -70
+          - 2
+      - id: s0
+        model: squidLo
+        length: 0.5
+        path:
+        - u: 0
+          p:
+          - 6.0
+          - -71.0
+          - 1.0
+        - u: 1
+          p:
+          - 9.0
+          - -70.5
+          - 1.4
+      - id: s1
+        model: squidLo
+        length: 0.5
+        path:
+        - u: 0
+          p:
+          - 7.2
+          - -70.4
+          - 1.8
+        - u: 1
+          p:
+          - 10.2
+          - -69.9
+          - 2.2
+      - id: s2
+        model: squidLo
+        length: 0.5
+        path:
+        - u: 0
+          p:
+          - 8.4
+          - -69.8
+          - 1.0
+        - u: 1
+          p:
+          - 11.4
+          - -69.3
+          - 1.4
+      - id: s3
+        model: squidLo
+        length: 0.5
+        path:
+        - u: 0
+          p:
+          - 9.6
+          - -71.0
+          - 1.8
+        - u: 1
+          p:
+          - 12.6
+          - -70.5
+          - 2.2
+      - id: s4
+        model: squidLo
+        length: 0.5
+        path:
+        - u: 0
+          p:
+          - 10.8
+          - -70.4
+          - 1.0
+        - u: 1
+          p:
+          - 13.8
+          - -69.9
+          - 1.4
+      - id: s5
+        model: squidLo
+        length: 0.5
+        path:
+        - u: 0
+          p:
+          - 12.0
+          - -69.8
+          - 1.8
+        - u: 1
+          p:
+          - 15.0
+          - -69.3
+          - 2.2
+      camera:
+      - u: 0
+        pos:
+        - -4
+        - -58
+        - 22
+        look:
+        - 0
+        - -64
+        - 0
+        fov: 42
+      - u: 1
+        pos:
+        - 2
+        - -62
+        - 20
+        look:
+        - 5
+        - -68
+        - 0
+        fov: 42
+      gfx:
+      - type: line
+        at: squid
+        text: A hunter of squid, far below the surface
+        hi: far below
+    cut: a hunter
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast:
+      - id: w
+        model: spermWhale
+        length: 17.0
+        pos:
+        - 60
+        - -1.25
+        - 2
+        heading: 180
+        pose: still
+        bob: 0.25
+      camera:
+      - u: 0
+        pos:
+        - 76
+        - 1.1
+        - 6
+        look:
+        - 45
+        - 2.5
+        - 0
+        fov: 30
+      - u: 1
+        pos:
+        - 74
+        - 1.0
+        - 5
+        look:
+        - 38
+        - 3
+        - 0
+        fov: 30
+      gfx:
+      - type: line
+        at: why
+        text: Why a wooden ship?
+        hi: Why
+      props:
+      - kind: whaleship
+        id: essex
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 0
+        impactSide: 1
+        sails: top
+    cut: No one
+- text: This is the story of that morning, and of what scientists have learned about the animal since. By the end, you can judge for
+    yourself how terrifying it is.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast: []
+      camera:
+      - u: 0
+        pos:
+        - 70
+        - 6
+        - 60
+        look:
+        - 0
+        - 8
+        - 0
+        fov: 36
+      - u: 1
+        pos:
+        - 55
+        - 5
+        - 62
+        look:
+        - -2
+        - 8
+        - 0
+        fov: 36
+      gfx:
+      - type: stamp
+        at: morning
+        text: '1820'
+        sub: the whaleship Essex
+      props:
+      - kind: whaleship
+        id: essex
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 0
+        impactSide: 1
+        speed: 1.2
+        sails: full
+  - remotion: Shot3D
+    props:
+      env: &id011
+        kind: studio
+      cast:
+      - id: x
+        model: spermWhaleOrgans
+        length: 16.0
+        pos:
+        - 0
+        - 3
+        - 0
+        heading: -25
+        pose: still
+        xray:
+          at: scientists
+          d: 1.2
+      camera:
+      - u: 0
+        pos:
+        - 10
+        - 6
+        - 18
+        look:
+        - 2.5
+        - 3
+        - 0
+        fov: 36
+      - u: 1
+        pos:
+        - 6
+        - 5
+        - 16
+        look:
+        - 3.5
+        - 3
+        - 0
+        fov: 36
+      gfx:
+      - type: line
+        at: learned
+        text: What scientists have learned
+        hi: learned
+    cut: what scientists
+  - remotion: Shot3D
+    props:
+      env: *id010
+      cast:
+      - id: w
+        model: spermWhale
+        length: 16.0
+        heading: 200
+        path:
+        - u: 0
+          p:
+          - 4
+          - -8
+          - -6
+        - u: 1
+          p:
+          - -3
+          - -7.6
+          - -5
+      camera:
+      - u: 0
+        pos:
+        - 6
+        - 1.2
+        - 10
+        rel: w
+        look: w
+        fov: 34
+        point: eye
+      - u: 1
+        pos:
+        - 3
+        - 0.8
+        - 8
+        rel: w
+        look: w
+        fov: 34
+        point: eye
+      gfx:
+      - type: title
+        at: terrifying
+        lines:
+        - How terrifying?
+    cut: By the end
+- chapter: The morning
+  text: The ship was the Essex, a whaleship from the island of Nantucket, off the coast of Massachusetts. Her crew hunted sperm whales
+    for the oil in their heads, which people burned in lamps.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env:
+        kind: map
+        map:
+          bbox:
+          - - -135.0
+            - -58.0
+          - - -40.0
+            - 48.0
+          pins:
+          - lon: -70.1
+            lat: 41.28
+            at: Nantucket
+          - lon: -90.5
+            lat: -0.6
+            at: oil
+          routes:
+          - at: crew
+            points:
+            - - -70.1
+              - 41.28
+            - - -45
+              - 10
+            - - -38
+              - -25
+            - - -62
+              - -58
+            - - -80
+              - -40
+            - - -86
+              - -10
+            - - -90.5
+              - -0.6
+            d: 3.0
+            color: '#FDE302'
+            arc: 0.02
+      cast: []
+      camera:
+      - u: 0
+        over:
+        - -70.1
+        - 41.28
+        dist: 90
+        tilt: 60
+        bearing: 0
+        fov: 34
+      - u: 0.45
+        over:
+        - -78
+        - 10
+        dist: 160
+        tilt: 58
+        bearing: 0
+        fov: 34
+      - u: 1
+        over:
+        - -82
+        - -12
+        dist: 170
+        tilt: 60
+        bearing: 0
+        fov: 34
+      gfx:
+      - type: tag
+        at: Nantucket
+        anchor:
+          geo:
+          - -70.1
+          - 41.28
+          h: 1.4
+        text: Nantucket
+        sub: off Massachusetts
+        dir: ne
+      - type: tag
+        at: oil
+        anchor:
+          geo:
+          - -90.5
+          - -0.6
+          h: 1.4
+        text: Galapagos Islands
+        dir: nw
+      - type: chapter
+        at: 0.25
+        n: '01'
+        text: The morning
+      enter: dip
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast: []
+      camera:
+      - u: 0
+        pos:
+        - 36
+        - 4
+        - 34
+        look:
+        - 0
+        - 6
+        - 0
+        fov: 38
+      - u: 1
+        pos:
+        - 28
+        - 3.5
+        - 30
+        look:
+        - -2
+        - 6
+        - 0
+        fov: 38
+      gfx:
+      - type: tag
+        at: crew
+        anchor:
+          prop: essex
+          point: tryworks
+        text: The Essex
+        sub: a whaleship of Nantucket
+        dir: ne
+        out: oil
+      props:
+      - kind: whaleship
+        id: essex
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 0
+        impactSide: 1
+        speed: 1.0
+        sails: full
+    cut: Her crew
+  - remotion: Shot3D
+    props:
+      env: *id011
+      cast:
+      - id: x
+        model: spermWhaleOrgans
+        length: 16.0
+        pos:
+        - 0
+        - 3
+        - 0
+        heading: -20
+        pose: still
+        xray:
+          at: 0.1
+          d: 0.8
+        parts:
+          spermaceti:
+            at: oil
+            glow: 1.2
+          junk:
+            at: 99
+          skeleton:
+            at: 99
+      camera:
+      - u: 0
+        pos:
+        - 9
+        - 5
+        - 13
+        look:
+        - 4
+        - 3.4
+        - 0
+        fov: 34
+      - u: 1
+        pos:
+        - 7
+        - 4.6
+        - 11
+        look:
+        - 4.5
+        - 3.4
+        - 0
+        fov: 34
+      gfx:
+      - type: tag
+        at: oil+0.3
+        anchor:
+          actor: x
+          point: spermaceti
+        text: Oil in the head
+        sub: burned in lamps
+        dir: ne
+        len: 260
+    cut: for the oil
+- text: The ship itself never chased a whale. Whalers rowed out in small open boats and drove harpoons into the animals from close beside
+    them.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast: []
+      camera:
+      - u: 0
+        pos:
+        - 60
+        - 10
+        - 70
+        look:
+        - 0
+        - 4
+        - 0
+        fov: 34
+      - u: 1
+        pos:
+        - 50
+        - 9
+        - 66
+        look:
+        - 0
+        - 4
+        - 0
+        fov: 34
+      gfx:
+      - type: line
+        at: never
+        text: The ship itself never chased a whale
+        hi: never
+      props:
+      - kind: whaleship
+        id: essex
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 0
+        impactSide: 1
+        sails: top
+      - kind: whaleboat
+        id: b1
+        pos:
+        - 30
+        - 0
+        - 30
+        heading: 30
+        seed: 1
+      - kind: whaleboat
+        id: b2
+        pos:
+        - 38
+        - 0
+        - 18
+        heading: 25
+        seed: 4
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast: []
+      camera:
+      - u: 0
+        pos:
+        - -6
+        - 1.6
+        - 6
+        rel: b1
+        look: b1
+        fov: 40
+      - u: 1
+        pos:
+        - -2
+        - 1.4
+        - 6.5
+        rel: b1
+        look: b1
+        fov: 40
+      gfx:
+      - type: tag
+        at: open
+        anchor:
+          prop: b1
+          point: mid
+        text: Small open boat
+        sub: rowed by hand
+        dir: ne
+      props:
+      - kind: whaleboat
+        id: b1
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 0
+        path:
+        - u: 0
+          p:
+          - -6
+          - 0
+          - 0
+        - u: 1
+          p:
+          - 14
+          - 0
+          - 1
+        stroke: 0.7
+    cut: Whalers
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast:
+      - id: w
+        model: spermWhale
+        length: 16.0
+        amp: 0.3
+        path:
+        - u: 0
+          p:
+          - 9
+          - -0.95
+          - -4
+        - u: 1
+          p:
+          - 15
+          - -0.9
+          - -4.2
+      camera:
+      - u: 0
+        pos:
+        - -6
+        - 3.2
+        - 9
+        look:
+        - 7
+        - 0.4
+        - -2
+        fov: 42
+      - u: 1
+        pos:
+        - -4
+        - 3.0
+        - 8
+        look:
+        - 9
+        - 0.4
+        - -2.4
+        fov: 42
+      gfx:
+      - type: tag
+        at: harpoons+0.4
+        anchor:
+          prop: b1
+          point: harpooner
+        text: Harpoon
+        sub: thrown by hand
+        dir: nw
+      props:
+      - kind: whaleboat
+        id: b1
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 0
+        path:
+        - u: 0
+          p:
+          - 0
+          - 0
+          - 0
+        - u: 1
+          p:
+          - 7
+          - 0
+          - 0.3
+        harpoon: true
+        throwAt: harpoons
+        target:
+        - 11
+        - -0.2
+        - -3.5
+        stroke: 0.6
+    cut: drove harpoons
+- text: On a clear morning in November, near the equator in the middle of the Pacific, a lookout at the top of the mast called out that
+    he saw whales. It was about eight o'clock. The crew lowered all three boats.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env:
+        kind: globe
+        map:
+          pins:
+          - lon: -119.0
+            lat: -0.67
+            at: equator
+      cast: []
+      camera:
+      - u: 0
+        over:
+        - -100
+        - 8
+        dist: 26
+        tilt: 25
+        bearing: 0
+        fov: 34
+      - u: 1
+        over:
+        - -116
+        - 0
+        dist: 22
+        tilt: 30
+        bearing: 0
+        fov: 34
+      gfx:
+      - type: tag
+        at: equator
+        anchor:
+          geo:
+          - -119.0
+          - -0.67
+          h: 1.4
+        text: Near the equator
+        sub: the middle of the Pacific
+        dir: ne
+      - type: stamp
+        at: November
+        text: November 1820
+        sub: a clear morning
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast: []
+      camera:
+      - u: 0
+        pos:
+        - -14
+        - 16
+        - 30
+        look:
+        - 1.2
+        - 24
+        - 0
+        fov: 30
+      - u: 1
+        pos:
+        - -10
+        - 17
+        - 27
+        look:
+        - 1.2
+        - 25
+        - 0
+        fov: 30
+      gfx:
+      - type: tag
+        at: lookout
+        anchor:
+          prop: essex
+          point: lookout
+        text: The lookout
+        sub: at the top of the mast
+        dir: ne
+      props:
+      - kind: whaleship
+        id: essex
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 0
+        impactSide: 1
+        sails: top
+    cut: a lookout
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast:
+      - id: w0
+        model: spermWhaleLo
+        length: 16.0
+        pos:
+        - 150
+        - -1.25
+        - -60
+        heading: 150
+        pose: still
+        bob: 0.3
+      - id: w1
+        model: spermWhaleLo
+        length: 16.0
+        pos:
+        - 175
+        - -1.25
+        - -30
+        heading: 160
+        pose: still
+        bob: 0.3
+      - id: w2
+        model: spermWhaleLo
+        length: 16.0
+        pos:
+        - 200
+        - -1.25
+        - 0
+        heading: 170
+        pose: still
+        bob: 0.3
+      - id: w3
+        model: spermWhaleLo
+        length: 16.0
+        pos:
+        - 225
+        - -1.25
+        - 30
+        heading: 180
+        pose: still
+        bob: 0.3
+      camera:
+      - u: 0
+        pos:
+        - 1.2
+        - 28
+        - 0
+        look:
+        - 140
+        - 0
+        - -20
+        fov: 26
+      - u: 1
+        pos:
+        - 1.2
+        - 28
+        - 0
+        look:
+        - 160
+        - 0
+        - -10
+        fov: 24
+      gfx:
+      - type: stamp
+        at: eight
+        text: About 8 a.m.
+        sub: whales sighted
+      props:
+      - kind: blow
+        id: blow-w0
+        'on':
+          actor: w0
+          point: blowhole
+        times:
+        - at: whales
+        - at: eight
+      - kind: blow
+        id: blow-w1
+        'on':
+          actor: w1
+          point: blowhole
+        times:
+        - at: whales+0.8
+      - kind: blow
+        id: blow-w2
+        'on':
+          actor: w2
+          point: blowhole
+        times:
+        - at: It
+      - kind: blow
+        id: blow-w3
+        'on':
+          actor: w3
+          point: blowhole
+        times:
+        - at: o'clock
+    cut: saw
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast: []
+      camera:
+      - u: 0
+        pos:
+        - 6
+        - 4
+        - -24
+        look:
+        - 0
+        - 2
+        - 0
+        fov: 42
+      - u: 1
+        pos:
+        - 3
+        - 3.6
+        - -21
+        look:
+        - -1
+        - 2
+        - 0
+        fov: 42
+      gfx:
+      - type: line
+        at: lowered
+        text: All three boats lowered
+        hi: three boats
+      props:
+      - kind: whaleship
+        id: essex
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 0
+        impactSide: 1
+        sails: top
+        lowerAt: lowered
+    cut: The crew
+- text: Owen Chase, the first mate, took the second boat and the harpoon. Close to the whales, one rose in front of him, and he struck
+    it. The whale thrashed, and its tail smashed a hole in the boat near the waterline.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast: []
+      camera:
+      - u: 0
+        pos:
+        - 5
+        - 1.8
+        - 6
+        rel: b2
+        look: b2
+        fov: 40
+        point: harpooner
+      - u: 1
+        pos:
+        - 7
+        - 1.7
+        - 4
+        rel: b2
+        look: b2
+        fov: 40
+      gfx:
+      - type: tag
+        at: Chase
+        anchor:
+          prop: b2
+          point: harpooner
+        text: Owen Chase
+        sub: first mate, with the harpoon
+        dir: ne
+      props:
+      - kind: whaleboat
+        id: b2
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 0
+        path:
+        - u: 0
+          p:
+          - -5
+          - 0
+          - 0
+        - u: 1
+          p:
+          - 10
+          - 0
+          - 0
+        harpoon: true
+        seed: 2
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast:
+      - id: w
+        model: spermWhale
+        length: 16.0
+        amp: 0.4
+        path:
+        - u: 0
+          p:
+          - 12
+          - -6
+          - -1
+        - at: rose
+          p:
+          - 11
+          - -1.3
+          - -1.5
+        - u: 1
+          p:
+          - 17
+          - -1.4
+          - -2
+      camera:
+      - u: 0
+        pos:
+        - -3
+        - 2.6
+        - 7
+        look:
+        - 6
+        - 0.6
+        - -1
+        fov: 40
+      - u: 1
+        pos:
+        - -1
+        - 2.4
+        - 6
+        look:
+        - 8
+        - 0.6
+        - -1.4
+        fov: 40
+      gfx:
+      - type: tag
+        at: struck+0.5
+        anchor:
+          actor: w
+          point: back
+        text: Struck
+        dir: ne
+      props:
+      - kind: whaleboat
+        id: b2
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 0
+        path:
+        - u: 0
+          p:
+          - 0
+          - 0
+          - 0
+        - u: 1
+          p:
+          - 4
+          - 0
+          - 0
+        harpoon: true
+        throwAt: struck
+        target:
+        - 12.5
+        - 0.1
+        - -1.6
+        seed: 2
+      - kind: blow
+        id: blow-w
+        'on':
+          actor: w
+          point: blowhole
+        times:
+        - at: rose+0.4
+    cut: Close to
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast:
+      - id: w
+        model: spermWhale
+        length: 16.0
+        beat: 2.6
+        amp: 1.1
+        path:
+        - u: 0
+          p:
+          - 6
+          - -1.5
+          - -5
+        - u: 1
+          p:
+          - -2
+          - -1.8
+          - -9
+      camera:
+      - u: 0
+        pos:
+        - 4
+        - 2.2
+        - 8
+        look:
+        - 0
+        - 0.4
+        - -1
+        fov: 42
+      - u: 1
+        pos:
+        - 3
+        - 2.0
+        - 7
+        look:
+        - 0
+        - 0.3
+        - -1
+        fov: 42
+      gfx:
+      - type: tag
+        at: smashed+0.4
+        anchor:
+          prop: b2
+          point: hole
+        text: A hole near the waterline
+        dir: ne
+      props:
+      - kind: whaleboat
+        id: b2
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 10
+        holeAt: smashed
+        holeSide: 1
+        harpoon: true
+        throwAt: 0.0
+        target:
+        - 6
+        - -0.5
+        - -5
+        rowing: false
+        oars: true
+        seed: 2
+      - kind: spray
+        id: thrash
+        pos:
+        - 1
+        - 0
+        - -5
+        at: thrashed
+        power: 1.2
+        n: 420
+      - kind: spray
+        id: tail
+        pos:
+        - -1
+        - 0
+        - -7
+        at: tail
+        power: 1.6
+        n: 420
+      shake: 2.5
+    cut: The whale thrashed
+- text: Chase cut the harpoon line with a hatchet and stuffed three or four jackets into the hole while one man bailed. They rowed back
+    to the Essex and hauled the boat onto the deck.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast: []
+      camera:
+      - u: 0
+        pos:
+        - 2.8
+        - 1.3
+        - 5.6
+        look:
+        - 0.9
+        - 0.3
+        - 0.8
+        fov: 40
+      - u: 1
+        pos:
+        - 2.2
+        - 1.1
+        - 5.0
+        look:
+        - 0.9
+        - 0.3
+        - 0.9
+        fov: 40
+      gfx:
+      - type: tag
+        at: hatchet
+        anchor:
+          prop: b2
+          point: bow
+        text: Line cut
+        sub: with a hatchet
+        dir: nw
+        out: jackets
+      - type: tag
+        at: jackets+0.5
+        anchor:
+          prop: b2
+          point: hole
+        text: Jackets stuffed in
+        sub: one man bailing
+        dir: ne
+      props:
+      - kind: whaleboat
+        id: b2
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 0
+        holeAt: 0.0
+        holeSide: 1
+        jacketsAt: jackets
+        bail: true
+        harpoon: true
+        throwAt: 0.0
+        cutAt: cut
+        target:
+        - 9
+        - -0.5
+        - -4
+        rowing: false
+        oars: true
+        seed: 2
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast: []
+      camera:
+      - u: 0
+        pos:
+        - -30
+        - 4
+        - 32
+        look:
+        - -14
+        - 3
+        - 10
+        fov: 38
+      - u: 1
+        pos:
+        - -24
+        - 3.6
+        - 28
+        look:
+        - -8
+        - 3
+        - 6
+        fov: 38
+      gfx:
+      - type: line
+        at: rowed
+        text: Back to the Essex
+        hi: Essex
+      props:
+      - kind: whaleship
+        id: essex
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 0
+        impactSide: 1
+        sails: top
+        boats: 1
+      - kind: whaleboat
+        id: b2
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 0
+        path:
+        - u: 0
+          p:
+          - -34
+          - 0
+          - 22
+        - u: 1
+          p:
+          - -20
+          - 0
+          - 9
+        holeAt: 0.0
+        holeSide: 1
+        jacketsAt: 0.0
+        stroke: 0.45
+        seed: 2
+    cut: They rowed
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast: []
+      camera:
+      - u: 0
+        pos:
+        - -14
+        - 9
+        - 13
+        look:
+        - -2
+        - 2.5
+        - 0
+        fov: 42
+      - u: 1
+        pos:
+        - -11
+        - 8
+        - 11
+        look:
+        - -2
+        - 2.2
+        - 0
+        fov: 42
+      gfx:
+      - type: tag
+        at: deck
+        anchor:
+          prop: essex
+          point: deckBoat
+        text: Hauled onto the deck
+        dir: ne
+      props:
+      - kind: whaleship
+        id: essex
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 0
+        impactSide: 1
+        sails: top
+        boats: 1
+        deckBoat: true
+    cut: hauled
+- text: The other two boats kept chasing and harpooned another whale. Chase and some of the crew started nailing canvas over the hole.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast:
+      - id: w0
+        model: spermWhaleLo
+        length: 16.0
+        path:
+        - u: 0
+          p:
+          - 24
+          - -1.0
+          - -6
+        - u: 1
+          p:
+          - 34
+          - -1.0
+          - -8
+      - id: w1
+        model: spermWhaleLo
+        length: 16.0
+        path:
+        - u: 0
+          p:
+          - 34
+          - -1.0
+          - -14
+        - u: 1
+          p:
+          - 44
+          - -1.0
+          - -16
+      camera:
+      - u: 0
+        pos:
+        - -12
+        - 2.4
+        - 12
+        look:
+        - 10
+        - 0.8
+        - -4
+        fov: 40
+      - u: 1
+        pos:
+        - -8
+        - 2.2
+        - 10
+        look:
+        - 16
+        - 0.8
+        - -6
+        fov: 40
+      gfx:
+      - type: tag
+        at: other
+        anchor:
+          prop: b1
+          point: mid
+        text: The other two boats
+        sub: still chasing
+        dir: ne
+        out: harpooned
+      - type: line
+        at: harpooned
+        text: Another whale harpooned
+        hi: another whale
+      props:
+      - kind: blow
+        id: blow-w0
+        'on':
+          actor: w0
+          point: blowhole
+        times:
+        - at: chasing
+        - at: harpooned
+      - kind: whaleboat
+        id: b1
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 0
+        path:
+        - u: 0
+          p:
+          - 0
+          - 0
+          - 0
+        - u: 1
+          p:
+          - 14
+          - 0
+          - -3
+        harpoon: true
+        throwAt: harpooned
+        target:
+        - 30
+        - -0.2
+        - -7
+        seed: 1
+      - kind: whaleboat
+        id: b3
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 0
+        path:
+        - u: 0
+          p:
+          - -4
+          - 0
+          - -12
+        - u: 1
+          p:
+          - 10
+          - 0
+          - -15
+        seed: 5
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast: []
+      camera:
+      - u: 0
+        pos:
+        - -4
+        - 6.5
+        - 7
+        look:
+        - -2
+        - 2.2
+        - 1.5
+        fov: 40
+      - u: 1
+        pos:
+        - -3
+        - 6
+        - 6
+        look:
+        - -2
+        - 2.2
+        - 1.5
+        fov: 40
+      gfx:
+      - type: tag
+        at: canvas+0.4
+        anchor:
+          prop: essex
+          point: deckBoat
+        text: Canvas nailed over the hole
+        dir: ne
+      props:
+      - kind: whaleship
+        id: essex
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 0
+        impactSide: 1
+        sails: top
+        boats: 1
+        deckBoat: true
+        patchAt: canvas
+    cut: Chase and
+- chapter: The whale
+  text: Then Chase looked up. A very large whale had come to the surface about a hundred metres off the front of the ship, lying quietly
+    with its head pointing at her.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast:
+      - id: w
+        model: spermWhale
+        length: 17.0
+        pos:
+        - 118
+        - -1.25
+        - 3
+        heading: 180
+        pose: still
+        bob: 0.2
+      camera:
+      - u: 0
+        pos:
+        - 11
+        - 4.6
+        - 5.5
+        look:
+        - 60
+        - 2
+        - 3
+        fov: 26
+      - u: 1
+        pos:
+        - 12
+        - 4.4
+        - 5.5
+        look:
+        - 110
+        - 0.5
+        - 3
+        fov: 14
+      gfx:
+      - type: chapter
+        at: 0.25
+        n: '02'
+        text: The whale
+      props:
+      - kind: whaleship
+        id: essex
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 0
+        impactSide: 1
+        sails: top
+        boats: 1
+        deckBoat: true
+      enter: dip
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast:
+      - id: w
+        model: spermWhale
+        length: 17.0
+        pos:
+        - 113
+        - -1.25
+        - 3
+        heading: 180
+        pose: still
+        bob: 0.2
+      camera:
+      - u: 0
+        pos:
+        - 62
+        - 34
+        - 98
+        look:
+        - 62
+        - 0
+        - 2
+        fov: 46
+      - u: 1
+        pos:
+        - 62
+        - 30
+        - 90
+        look:
+        - 62
+        - 0
+        - 2
+        fov: 46
+      gfx:
+      - type: measure
+        at: hundred
+        from:
+          world:
+          - 14.5
+          - 0.4
+          - 3
+        to:
+          world:
+          - 104
+          - 0.4
+          - 3
+        value: 100
+        unit: ' m'
+        label: about
+        decimals: 0
+      - type: tag
+        at: pointing
+        anchor:
+          actor: w
+          point: head
+        text: Head toward the ship
+        dir: ne
+      props:
+      - kind: whaleship
+        id: essex
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 0
+        impactSide: 1
+        sails: top
+        boats: 1
+        deckBoat: true
+    cut: A very
+- text: The whale blew a few times and slipped under. Two or three seconds later it came up again, only a ship's length away, and swam
+    straight toward the Essex at about three knots, a brisk walking pace.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast:
+      - id: w
+        model: spermWhale
+        length: 17.0
+        heading: 180
+        amp: 0.3
+        path:
+        - u: 0
+          p:
+          - 96
+          - -1.25
+          - 3
+        - at: slipped
+          p:
+          - 93
+          - -1.25
+          - 3
+        - u: 1
+          p:
+          - 86
+          - -9
+          - 3
+      camera:
+      - u: 0
+        pos:
+        - 116
+        - 2.0
+        - 22
+        look:
+        - 94
+        - 1.5
+        - 3
+        fov: 34
+      - u: 1
+        pos:
+        - 112
+        - 1.6
+        - 20
+        look:
+        - 92
+        - 0.5
+        - 3
+        fov: 34
+      gfx:
+      - type: tag
+        at: blew+0.3
+        anchor:
+          actor: w
+          point: blowhole
+        text: The blow
+        sub: slanting forward and left
+        dir: ne
+        out: slipped
+      props:
+      - kind: blow
+        id: blow-w
+        'on':
+          actor: w
+          point: blowhole
+        times:
+        - at: blew
+        - at: few
+        - at: times
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast:
+      - id: w
+        model: spermWhale
+        length: 17.0
+        amp: 0.5
+        pitch: 3
+        path:
+        - u: 0
+          p:
+          - 48
+          - -4
+          - 4
+        - at: again
+          p:
+          - 42
+          - -0.75
+          - 4
+        - u: 1
+          p:
+          - 20
+          - -0.7
+          - 4
+      camera:
+      - u: 0
+        pos:
+        - 15
+        - 1.6
+        - 7
+        rel: w
+        look: essex
+        fov: 36
+      - u: 1
+        pos:
+        - 13
+        - 1.4
+        - 6
+        rel: w
+        look: essex
+        fov: 36
+      gfx:
+      - type: count
+        at: three
+        to: 3
+        suffix: ' knots'
+        kicker: straight at the ship
+        label: a brisk walking pace
+        x: 0.24
+        y: 0.2
+        size: 130
+      props:
+      - kind: whaleship
+        id: essex
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 0
+        impactSide: 1
+        sails: top
+        boats: 1
+        deckBoat: true
+      - kind: blow
+        id: blow-w
+        'on':
+          actor: w
+          point: blowhole
+        times:
+        - at: again+0.3
+    cut: Two or three
+- text: As the whale came close, Chase shouted to the boy at the helm to turn the ship away. It was too late.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast:
+      - id: w
+        model: spermWhale
+        length: 17.0
+        amp: 0.5
+        path:
+        - u: 0
+          p:
+          - 34
+          - -0.9
+          - 4
+        - u: 1
+          p:
+          - 24
+          - -0.9
+          - 4
+      camera:
+      - u: 0
+        pos:
+        - -16.5
+        - 4.6
+        - 1.2
+        look:
+        - 20
+        - 2.5
+        - 0
+        fov: 50
+      - u: 1
+        pos:
+        - -15.8
+        - 4.5
+        - 0.9
+        look:
+        - 20
+        - 2.5
+        - 0
+        fov: 50
+      gfx:
+      - type: tag
+        at: helm
+        anchor:
+          prop: essex
+          point: helm
+        text: The boy at the helm
+        sub: turn her away
+        dir: ne
+      props:
+      - kind: whaleship
+        id: essex
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 0
+        impactSide: 1
+        sails: top
+        boats: 1
+        deckBoat: true
+        turns:
+        - at: turn
+          by: 8
+          d: 6
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast:
+      - id: w
+        model: spermWhale
+        length: 17.0
+        amp: 0.55
+        path:
+        - u: 0
+          p:
+          - 24
+          - -0.8
+          - 4.2
+        - u: 1
+          p:
+          - 15
+          - -0.8
+          - 4.0
+      camera:
+      - u: 0
+        pos:
+        - 30
+        - 0.6
+        - 9
+        look:
+        - 14
+        - 1.5
+        - 3
+        fov: 36
+      - u: 1
+        pos:
+        - 27
+        - 0.5
+        - 8.5
+        look:
+        - 12
+        - 1.8
+        - 3
+        fov: 36
+      gfx:
+      - type: line
+        at: late
+        text: Too late
+        hi: late
+      props:
+      - kind: whaleship
+        id: essex
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 6
+        impactSide: 1
+        sails: top
+        boats: 1
+        deckBoat: true
+    cut: It was too
+- text: The whale hit the Essex with its head, just ahead of the front rigging. Nearly everyone was thrown onto their faces, and the
+    ship stopped as if she had struck a rock. Chase wrote that she shook for a few seconds like a leaf.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast:
+      - id: w
+        model: spermWhale
+        length: 17.0
+        path:
+        - u: 0
+          p:
+          - 24
+          - -0.9
+          - 4.5
+        - at: hit
+          p:
+          - 12.5
+          - -0.9
+          - 3.9
+        - u: 1
+          p:
+          - 9.0
+          - -4.4
+          - 2.2
+      camera:
+      - u: 0
+        pos:
+        - 24
+        - 3.5
+        - 30
+        look:
+        - 9
+        - 3
+        - 2
+        fov: 38
+      - u: 1
+        pos:
+        - 22
+        - 3.2
+        - 28
+        look:
+        - 9
+        - 3
+        - 2
+        fov: 38
+      gfx:
+      - type: tag
+        at: rigging
+        anchor:
+          prop: essex
+          point: forechains
+        text: Just ahead of the front rigging
+        dir: ne
+      props:
+      - kind: whaleship
+        id: essex
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 6
+        impactSide: 1
+        sails: top
+        boats: 1
+        deckBoat: true
+        hits:
+        - at: hit
+          power: 1.3
+      - kind: spray
+        id: impact
+        pos:
+        - 12
+        - 0
+        - 6.5
+        at: hit
+        power: 1.3
+        n: 420
+      shake: 2.2
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast: []
+      camera:
+      - u: 0
+        pos:
+        - -6
+        - 6.0
+        - 5
+        look:
+        - 8
+        - 3.5
+        - 0
+        fov: 46
+      - u: 1
+        pos:
+        - -5
+        - 5.8
+        - 4.5
+        look:
+        - 8
+        - 3.6
+        - 0
+        fov: 46
+      gfx:
+      - type: line
+        at: rock
+        text: Stopped as if she had struck a rock
+        hi: rock
+      props:
+      - kind: whaleship
+        id: essex
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 6
+        impactSide: 1
+        sails: top
+        boats: 1
+        deckBoat: true
+        hits:
+        - at: 0.05
+          power: 1.4
+      shake: 4.0
+    cut: Nearly
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast: []
+      camera:
+      - u: 0
+        pos:
+        - 44
+        - 5
+        - 50
+        look:
+        - 2
+        - 7
+        - 0
+        fov: 36
+      - u: 1
+        pos:
+        - 40
+        - 4.6
+        - 46
+        look:
+        - 2
+        - 7
+        - 0
+        fov: 36
+      gfx:
+      - type: line
+        at: leaf
+        text: She shook for a few seconds like a leaf
+        hi: like a leaf
+      props:
+      - kind: whaleship
+        id: essex
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 6
+        impactSide: 1
+        sails: top
+        boats: 1
+        deckBoat: true
+        hits:
+        - at: 0.0
+          power: 0.9
+      shake: 2.0
+    cut: Chase wrote
+- text: The whale slid under the hull and came up beside the ship. It lay on the surface for about a minute, as if stunned, and then
+    swam off.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: &id012
+        kind: sea
+        depth: 0.22
+      cast:
+      - id: w
+        model: spermWhale
+        length: 17.0
+        amp: 0.6
+        path:
+        - u: 0
+          p:
+          - 10
+          - -6
+          - 5
+        - u: 1
+          p:
+          - -6
+          - -8
+          - -2
+      camera:
+      - u: 0
+        pos:
+        - 6
+        - -14
+        - 16
+        look:
+        - 2
+        - -4
+        - 0
+        fov: 44
+      - u: 1
+        pos:
+        - 2
+        - -14
+        - 14
+        look:
+        - -2
+        - -5
+        - 0
+        fov: 44
+      gfx:
+      - type: tag
+        at: slid
+        anchor:
+          actor: w
+          point: head
+        text: Under the hull
+        dir: ne
+      props:
+      - kind: whaleship
+        id: essex
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 6
+        impactSide: 1
+        sails: top
+        boats: 1
+        deckBoat: true
+        foam: false
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast:
+      - id: w
+        model: spermWhale
+        length: 17.0
+        heading: 190
+        amp: 0.2
+        beat: 0.3
+        path:
+        - u: 0
+          p:
+          - -4
+          - -1.25
+          - -12
+        - at: swam
+          p:
+          - -5
+          - -1.25
+          - -13
+        - u: 1
+          p:
+          - -20
+          - -1.55
+          - -20
+      camera:
+      - u: 0
+        pos:
+        - 6
+        - 9
+        - -34
+        look:
+        - -4
+        - 1
+        - -8
+        fov: 40
+      - u: 1
+        pos:
+        - 3
+        - 8
+        - -31
+        look:
+        - -6
+        - 1
+        - -9
+        fov: 40
+      gfx:
+      - type: timer
+        at: minute
+        from: 0
+        to: 60
+        d: 2.2
+        label: lying still, as if stunned
+        x: 0.92
+        y: 0.12
+      props:
+      - kind: whaleship
+        id: essex
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 6
+        impactSide: 1
+        sails: top
+        boats: 1
+        deckBoat: true
+    cut: It lay
+- text: Chase guessed it was 85 feet long, about 26 metres. Scientists list 18 metres as the longest a sperm whale grows, so his guess
+    was high. A big male is still about 16 metres long and weighs around 40 tonnes.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id011
+      cast:
+      - id: x
+        model: spermWhale
+        length: 16
+        pos:
+        - 0
+        - 3
+        - 0
+        heading: 0
+        pose: still
+      camera:
+      - u: 0
+        pos:
+        - 0
+        - 5
+        - 34
+        look:
+        - 0
+        - 4
+        - 0
+        fov: 38
+      - u: 1
+        pos:
+        - 1
+        - 4.6
+        - 31
+        look:
+        - 0
+        - 3.8
+        - 0
+        fov: 38
+      gfx:
+      - type: dim
+        at: guessed
+        to: 0.25
+      - type: bars
+        at: '85'
+        title: How long?
+        y: 0.13
+        w: 1300
+        max: 28
+        bars:
+        - label: Chase's guess
+          value: 26
+          show: 26 m (85 ft)
+          at: '85'
+          hot: true
+        - label: Longest that scientists list
+          value: 18
+          show: 18 m
+          at: '18'
+  - remotion: Shot3D
+    props:
+      env: *id011
+      cast:
+      - id: x
+        model: spermWhale
+        length: 16
+        pos:
+        - 0
+        - 3
+        - 0
+        heading: -12
+        pose: still
+      camera:
+      - u: 0
+        pos:
+        - 3
+        - 4.6
+        - 26
+        look:
+        - 0
+        - 3
+        - 0
+        fov: 38
+      - u: 1
+        pos:
+        - 5
+        - 4.4
+        - 24
+        look:
+        - 0
+        - 3
+        - 0
+        fov: 38
+      gfx:
+      - type: measure
+        at: '16'
+        from:
+          world:
+          - -8.0
+          - 0.05
+          - 3.2
+        to:
+          world:
+          - 8.0
+          - 0.05
+          - 3.2
+        value: 16
+        unit: ' m'
+        label: a big male
+        decimals: 0
+      - type: count
+        at: '40'
+        to: 40
+        suffix: ' t'
+        kicker: weighs around
+        label: tonnes
+        x: 0.78
+        y: 0.2
+        size: 140
+    cut: A big male
+- text: Its head makes up about a third of that length, and most of the head is a block of waxy oil and tissue in front of the skull.
+    Some scientists think males use it as a battering ram when they fight each other for females. The idea is still controversial.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id011
+      cast:
+      - id: x
+        model: spermWhaleOrgans
+        length: 16
+        pos:
+        - 0
+        - 3
+        - 0
+        heading: -8
+        pose: still
+        xray:
+          at: block
+          d: 1.0
+        parts:
+          spermaceti:
+            at: waxy
+            glow: 1.1
+          junk:
+            at: tissue
+            glow: 0.9
+          skeleton:
+            at: skull
+            glow: 0.7
+      camera:
+      - u: 0
+        pos:
+        - 2
+        - 4.5
+        - 24
+        look:
+        - 1.5
+        - 3
+        - 0
+        fov: 36
+      - u: 1
+        pos:
+        - 6
+        - 4.2
+        - 15
+        look:
+        - 4
+        - 3.2
+        - 0
+        fov: 36
+      gfx:
+      - type: measure
+        at: third
+        from:
+          world:
+          - 2.7
+          - 0.05
+          - 3.2
+        to:
+          world:
+          - 8.0
+          - 0.05
+          - 3.2
+        value: 5.3
+        unit: ' m'
+        label: about a third of its length
+        decimals: 1
+        out: block
+      - type: tag
+        at: waxy+0.3
+        anchor:
+          actor: x
+          point: spermaceti
+        text: Waxy oil
+        sub: the spermaceti organ
+        dir: ne
+        out: Some
+      - type: tag
+        at: tissue+0.3
+        anchor:
+          actor: x
+          point: junk
+        text: Oil and tissue
+        sub: the junk
+        dir: se
+        out: Some
+      - type: tag
+        at: skull+0.2
+        anchor:
+          actor: x
+          point: skull
+        text: The skull
+        dir: nw
+        out: Some
+  - remotion: Shot3D
+    props:
+      env: *id010
+      cast:
+      - id: m1
+        model: spermWhale
+        length: 16.0
+        beat: 1.6
+        path:
+        - u: 0
+          p:
+          - -16
+          - -8
+          - 0
+        - u: 1
+          p:
+          - -3.6
+          - -8
+          - 0
+      - id: m2
+        model: spermWhale
+        length: 16.0
+        beat: 1.6
+        path:
+        - u: 0
+          p:
+          - 16
+          - -8
+          - 0.4
+        - u: 1
+          p:
+          - 3.6
+          - -8
+          - 0.4
+      camera:
+      - u: 0
+        pos:
+        - 0
+        - -6
+        - 26
+        look:
+        - 0
+        - -8
+        - 0
+        fov: 40
+      - u: 1
+        pos:
+        - 0
+        - -6.5
+        - 20
+        look:
+        - 0
+        - -8
+        - 0
+        fov: 40
+      gfx:
+      - type: line
+        at: ram
+        text: A battering ram?
+        hi: battering ram
+      - type: tag
+        at: females
+        anchor:
+          actor: m1
+          point: head
+        text: Males fighting
+        sub: over females
+        dir: nw
+    cut: Some scientists
+  - remotion: Shot3D
+    props:
+      env: *id010
+      cast:
+      - id: w
+        model: spermWhale
+        length: 16.0
+        heading: 200
+        path:
+        - u: 0
+          p:
+          - 5
+          - -7
+          - -4
+        - u: 1
+          p:
+          - -2
+          - -6.6
+          - -3
+      camera:
+      - u: 0
+        pos:
+        - 7
+        - 0.5
+        - 6
+        rel: w
+        look: w
+        fov: 34
+        point: forehead
+      - u: 1
+        pos:
+        - 5
+        - 0.3
+        - 5
+        rel: w
+        look: w
+        fov: 34
+        point: forehead
+      gfx:
+      - type: line
+        at: controversial
+        text: The idea is still controversial
+        hi: controversial
+    cut: The idea
+- chapter: The deep
+  text: Chase ordered the pumps rigged, and within a minute the Essex began to sink at the front. He looked downwind and saw the whale
+    about 500 metres away, thrashing in the water and snapping its jaws together. To Chase it looked like rage.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast: []
+      camera:
+      - u: 0
+        pos:
+        - -1
+        - 6.2
+        - 6
+        look:
+        - 1
+        - 2.4
+        - 0
+        fov: 44
+      - u: 1
+        pos:
+        - 0
+        - 6.0
+        - 5.5
+        look:
+        - 1
+        - 2.4
+        - 0
+        fov: 44
+      gfx:
+      - type: chapter
+        at: 0.25
+        n: '03'
+        text: The deep
+      - type: tag
+        at: pumps
+        anchor:
+          prop: essex
+          point: pumps
+        text: The pumps
+        dir: ne
+      props:
+      - kind: whaleship
+        id: essex
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 6
+        impactSide: 1
+        sails: top
+        boats: 1
+        deckBoat: true
+        pumps: true
+        stoveAt: 0.0
+        sink:
+          at: sink
+          d: 14
+          pitch: 3
+          settle: 0.8
+      enter: dip
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast:
+      - id: w
+        model: spermWhale
+        length: 17.0
+        heading: 200
+        beat: 2.4
+        amp: 1.0
+        pose: swim
+        path:
+        - u: 0
+          p:
+          - 2
+          - -1.0
+          - 0
+        - u: 1
+          p:
+          - -4
+          - -1.0
+          - -1
+      camera:
+      - u: 0
+        pos:
+        - 16
+        - 2.4
+        - 22
+        look:
+        - 0
+        - 0.5
+        - 0
+        fov: 38
+      - u: 1
+        pos:
+        - 13
+        - 2.2
+        - 19
+        look:
+        - -2
+        - 0.5
+        - 0
+        fov: 38
+      gfx:
+      - type: tag
+        at: '500'
+        anchor:
+          actor: w
+          point: head
+        text: About 500 m from the ship
+        sub: downwind
+        dir: ne
+      props:
+      - kind: spray
+        id: t1
+        pos:
+        - -4
+        - 0
+        - -1
+        at: thrashing
+        power: 1.6
+        n: 600
+      - kind: spray
+        id: t2
+        pos:
+        - 3
+        - 0
+        - 1
+        at: snapping
+        power: 1.4
+        n: 600
+    cut: He looked
+  - remotion: Shot3D
+    props:
+      env: *id012
+      cast:
+      - id: g
+        model: spermWhaleGape
+        length: 17.0
+        pitch: 6
+        beat: 1.8
+        amp: 0.8
+        path:
+        - u: 0
+          p:
+          - 6
+          - -3.6
+          - 0
+        - u: 1
+          p:
+          - 4
+          - -3.4
+          - 0.3
+      camera:
+      - u: 0
+        pos:
+        - -2
+        - -3.0
+        - 13
+        look:
+        - -3
+        - -4.4
+        - 0
+        fov: 40
+      - u: 1
+        pos:
+        - -3
+        - -3.1
+        - 11.5
+        look:
+        - -3.5
+        - -4.4
+        - 0
+        fov: 40
+      gfx:
+      - type: tag
+        at: jaws
+        anchor:
+          actor: g
+          point: teeth
+        text: Snapping its jaws
+        dir: ne
+        out: rage
+      - type: line
+        at: rage
+        text: To Chase, it looked like rage
+        hi: rage
+      props:
+      - kind: bubbles
+        id: bub
+        'on':
+          actor: g
+          point: jaw
+        at: jaws
+        n: 120
+    cut: snapping
+- text: Think about where this animal normally lives. A sperm whale spends most of its life far below the surface. Its hunting dives
+    often reach about a kilometre and last around 45 minutes, and the deepest on record go past two kilometres.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast:
+      - id: w
+        model: spermWhale
+        length: 16.0
+        amp: 0.4
+        path:
+        - u: 0
+          p:
+          - -6
+          - -1.0
+          - 0
+        - u: 0.4
+          p:
+          - 0
+          - -1.2
+          - 0
+        - u: 0.7
+          p:
+          - 2
+          - -6
+          - 0
+        - u: 1
+          p:
+          - 3
+          - -20
+          - 0
+      camera:
+      - u: 0
+        pos:
+        - -26
+        - 1.3
+        - 12
+        look:
+        - -2
+        - 1.2
+        - 0
+        fov: 34
+      - u: 1
+        pos:
+        - -24
+        - 1.1
+        - 11
+        look:
+        - 0
+        - 1.0
+        - 0
+        fov: 34
+      gfx:
+      - type: line
+        at: lives
+        text: Where it normally lives
+        hi: normally lives
+  - remotion: Shot3D
+    props:
+      env: *id010
+      cast:
+      - id: w
+        model: spermWhale
+        length: 16.0
+        pitch: -30
+        path:
+        - u: 0
+          p:
+          - -8
+          - -20
+          - 0
+        - u: 1
+          p:
+          - 8
+          - -38
+          - 1
+      camera:
+      - u: 0
+        pos:
+        - -6
+        - -16
+        - 22
+        look:
+        - 0
+        - -26
+        - 0
+        fov: 40
+      - u: 1
+        pos:
+        - 2
+        - -24
+        - 22
+        look:
+        - 4
+        - -34
+        - 0
+        fov: 40
+      gfx:
+      - type: line
+        at: below
+        text: Most of its life, far below the surface
+        hi: far below
+    cut: A sperm whale spends
+  - remotion: Shot3D
+    props:
+      env: *id013
+      cast:
+      - id: w
+        model: spermWhale
+        length: 16.0
+        pitch: -22
+        path:
+        - u: 0
+          p:
+          - -10
+          - -90
+          - 0
+        - u: 1
+          p:
+          - 10
+          - -110
+          - 2
+      camera:
+      - u: 0
+        pos:
+        - -6
+        - -84
+        - 24
+        look:
+        - 0
+        - -96
+        - 0
+        fov: 40
+      - u: 1
+        pos:
+        - 4
+        - -96
+        - 24
+        look:
+        - 6
+        - -106
+        - 0
+        fov: 40
+      gfx:
+      - type: depth
+        at: dives
+        max: 2500
+        ticks:
+        - 0
+        - 500
+        - 1000
+        - 1500
+        - 2000
+        - 2500
+        x: 0.86
+        y: 0.12
+        h: 0.74
+        marks:
+        - v: 1000
+          label: About 1 km
+          sub: a usual hunting dive
+          at: kilometre
+        - v: 2100
+          label: Past 2 km
+          sub: the deepest on record
+          at: two
+          hot: true
+      - type: timer
+        at: '45'
+        from: 0
+        to: 2700
+        d: 2.4
+        label: a dive lasts around
+        x: 0.06
+        y: 0.12
+        align: left
+    cut: Its hunting
+- text: Down there it is completely dark, so the whale finds its way with sound. Its clicks are the loudest recorded from any animal,
+    up to 236 decibels underwater, and other whales can hear them tens of kilometres away.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: &id019
+        kind: sea
+        depth: 1.0
+        water: night
+        exposure: 0.75
+      cast:
+      - id: w
+        model: spermWhale
+        length: 16.0
+        shadow: 0.6
+        path:
+        - u: 0
+          p:
+          - -10
+          - -900
+          - 0
+        - u: 1
+          p:
+          - 8
+          - -902
+          - 1
+      camera:
+      - u: 0
+        pos:
+        - -2
+        - -896
+        - 22
+        look:
+        - 0
+        - -900
+        - 0
+        fov: 42
+      - u: 1
+        pos:
+        - 3
+        - -897
+        - 20
+        look:
+        - 3
+        - -900
+        - 0
+        fov: 42
+      gfx:
+      - type: line
+        at: dark
+        text: Completely dark
+        hi: dark
+      props:
+      - kind: clicks
+        id: ck
+        'on':
+          actor: w
+          point: nose
+        at: sound
+        every: 0.7
+        dir:
+        - 1
+        - 0
+        - 0
+        spread: 50
+  - remotion: Shot3D
+    props:
+      env: *id013
+      cast:
+      - id: w
+        model: spermWhale
+        length: 16.0
+        path:
+        - u: 0
+          p:
+          - -6
+          - -300
+          - 0
+        - u: 1
+          p:
+          - 4
+          - -300.5
+          - 0.5
+      - id: far
+        model: spermWhaleLo
+        length: 16.0
+        shadow: 0.7
+        path:
+        - u: 0
+          p:
+          - 70
+          - -306
+          - -60
+        - u: 1
+          p:
+          - 74
+          - -306
+          - -58
+      camera:
+      - u: 0
+        pos:
+        - -10
+        - -296
+        - 26
+        look:
+        - 8
+        - -300
+        - -10
+        fov: 48
+      - u: 1
+        pos:
+        - -8
+        - -296
+        - 24
+        look:
+        - 14
+        - -301
+        - -14
+        fov: 48
+      gfx:
+      - type: count
+        at: '236'
+        to: 236
+        suffix: ' dB'
+        kicker: the loudest of any animal
+        label: underwater
+        x: 0.26
+        y: 0.2
+        size: 150
+      - type: tag
+        at: tens
+        anchor:
+          actor: far
+          point: head
+        text: Heard tens of km away
+        dir: ne
+      props:
+      - kind: clicks
+        id: ck
+        'on':
+          actor: w
+          point: nose
+        at: clicks
+        every: 0.6
+    cut: Its clicks
+- text: The dives leave marks. Researchers who examined 16 sperm whale skeletons from museums found patches of dead bone in the larger,
+    older whales. Only the calves looked normal. The most likely cause is nitrogen bubbles, the same problem that gives human divers
+    the bends.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id011
+      cast:
+      - id: k0
+        model: spermWhaleBones
+        length: 14
+        pos:
+        - -9
+        - 2.6
+        - -7
+        heading: -8
+        pose: still
+        xray:
+          at: 0
+          d: 0.01
+        parts:
+          skeleton:
+            at: 0
+            glow: 0.5
+          necrosis:
+            at: dead
+            glow: 1.6
+      - id: k1
+        model: spermWhaleBones
+        length: 14
+        pos:
+        - -9
+        - 2.6
+        - 6
+        heading: -8
+        pose: still
+        xray:
+          at: 0
+          d: 0.01
+        parts:
+          skeleton:
+            at: 0
+            glow: 0.5
+          necrosis:
+            at: dead
+            glow: 1.6
+      - id: k2
+        model: spermWhaleBones
+        length: 14
+        pos:
+        - 9
+        - 2.6
+        - -7
+        heading: -8
+        pose: still
+        xray:
+          at: 0
+          d: 0.01
+        parts:
+          skeleton:
+            at: 0
+            glow: 0.5
+          necrosis:
+            at: dead
+            glow: 1.6
+      - id: k3
+        model: spermWhaleBones
+        length: 14
+        pos:
+        - 9
+        - 2.6
+        - 6
+        heading: -8
+        pose: still
+        xray:
+          at: 0
+          d: 0.01
+        parts:
+          skeleton:
+            at: 0
+            glow: 0.5
+          necrosis:
+            at: dead
+            glow: 1.6
+      - id: k4
+        model: spermWhaleBones
+        length: 12
+        pos:
+        - 0
+        - 2.6
+        - -0.5
+        heading: -8
+        pose: still
+        xray:
+          at: 0
+          d: 0.01
+        parts:
+          skeleton:
+            at: 0
+            glow: 0.5
+          necrosis:
+            at: 999
+      camera:
+      - u: 0
+        pos:
+        - -6
+        - 22
+        - 30
+        look:
+        - 0
+        - 1.5
+        - 0
+        fov: 46
+      - u: 1
+        pos:
+        - 4
+        - 20
+        - 27
+        look:
+        - 0
+        - 1.5
+        - 0
+        fov: 46
+      gfx:
+      - type: count
+        at: '16'
+        to: 16
+        kicker: skeletons from museums
+        x: 0.22
+        y: 0.18
+        size: 150
+      - type: tag
+        at: dead+0.4
+        anchor:
+          actor: k1
+          point: necrosis
+        text: Dead bone
+        sub: in the larger, older whales
+        dir: ne
+    cut: Researchers
+  - remotion: Shot3D
+    props:
+      env: *id011
+      cast:
+      - id: c
+        model: spermWhaleBones
+        length: 4.6
+        pos:
+        - 0
+        - 2.4
+        - 0
+        heading: -15
+        pose: still
+        xray:
+          at: 0
+          d: 0.01
+        parts:
+          skeleton:
+            at: 0
+            glow: 0.5
+          necrosis:
+            at: 999
+      camera:
+      - u: 0
+        pos:
+        - 1.5
+        - 3.4
+        - 8
+        look:
+        - 0
+        - 2.4
+        - 0
+        fov: 38
+      - u: 1
+        pos:
+        - 2.5
+        - 3.2
+        - 7
+        look:
+        - 0
+        - 2.4
+        - 0
+        fov: 38
+      gfx:
+      - type: tag
+        at: calves
+        anchor:
+          actor: c
+          point: spine
+        text: A calf
+        sub: normal bone
+        dir: ne
+    cut: Only the calves
+  - remotion: Shot3D
+    props:
+      env: *id013
+      cast:
+      - id: w
+        model: spermWhaleBones
+        length: 16.0
+        pitch: 26
+        xray:
+          at: nitrogen
+          d: 1.0
+        parts:
+          skeleton:
+            at: nitrogen
+            glow: 0.5
+          necrosis:
+            at: bubbles
+            glow: 1.6
+        path:
+        - u: 0
+          p:
+          - -6
+          - -60
+          - 0
+        - u: 1
+          p:
+          - 4
+          - -48
+          - 1
+      camera:
+      - u: 0
+        pos:
+        - -4
+        - -56
+        - 20
+        look:
+        - 0
+        - -56
+        - 0
+        fov: 40
+      - u: 1
+        pos:
+        - 2
+        - -48
+        - 18
+        look:
+        - 3
+        - -50
+        - 0
+        fov: 40
+      gfx:
+      - type: line
+        at: bends
+        text: 'Nitrogen bubbles: the bends'
+        hi: bends
+      props:
+      - kind: bubbles
+        id: bub
+        'on':
+          actor: w
+          point: spine
+        at: bubbles
+        n: 160
+    cut: The most likely
+- text: In that darkness it hunts mostly squid about half a metre long, weighing one to three kilograms. Now and then it meets a giant
+    squid, which is why some sperm whales carry round scars that look like sucker marks.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id013
+      cast:
+      - id: w
+        model: spermWhale
+        length: 16.0
+        path:
+        - u: 0
+          p:
+          - -16
+          - -500
+          - 0
+        - u: 1
+          p:
+          - -4
+          - -500.5
+          - 0.5
+      - id: s0
+        model: squidLo
+        length: 0.6
+        path:
+        - u: 0
+          p:
+          - 2.0
+          - -500.0
+          - -1.0
+        - u: 1
+          p:
+          - 4.5
+          - -499.7
+          - -0.6
+      - id: s1
+        model: squidLo
+        length: 0.6
+        path:
+        - u: 0
+          p:
+          - 2.9
+          - -499.4
+          - -0.19999999999999996
+        - u: 1
+          p:
+          - 5.4
+          - -499.09999999999997
+          - 0.20000000000000007
+      - id: s2
+        model: squidLo
+        length: 0.6
+        path:
+        - u: 0
+          p:
+          - 3.8
+          - -498.8
+          - -1.0
+        - u: 1
+          p:
+          - 6.3
+          - -498.5
+          - -0.6
+      - id: s3
+        model: squidLo
+        length: 0.6
+        path:
+        - u: 0
+          p:
+          - 4.7
+          - -500.0
+          - -0.19999999999999996
+        - u: 1
+          p:
+          - 7.2
+          - -499.7
+          - 0.20000000000000007
+      - id: s4
+        model: squidLo
+        length: 0.6
+        path:
+        - u: 0
+          p:
+          - 5.6
+          - -499.4
+          - -1.0
+        - u: 1
+          p:
+          - 8.1
+          - -499.09999999999997
+          - -0.6
+      - id: s5
+        model: squidLo
+        length: 0.6
+        path:
+        - u: 0
+          p:
+          - 6.5
+          - -498.8
+          - -0.19999999999999996
+        - u: 1
+          p:
+          - 9.0
+          - -498.5
+          - 0.20000000000000007
+      - id: s6
+        model: squidLo
+        length: 0.6
+        path:
+        - u: 0
+          p:
+          - 7.4
+          - -500.0
+          - -1.0
+        - u: 1
+          p:
+          - 9.9
+          - -499.7
+          - -0.6
+      - id: s7
+        model: squidLo
+        length: 0.6
+        path:
+        - u: 0
+          p:
+          - 8.3
+          - -499.4
+          - -0.19999999999999996
+        - u: 1
+          p:
+          - 10.8
+          - -499.09999999999997
+          - 0.20000000000000007
+      camera:
+      - u: 0
+        pos:
+        - 3
+        - -498.8
+        - 6
+        look:
+        - 5
+        - -499.8
+        - 0
+        fov: 44
+      - u: 1
+        pos:
+        - 5
+        - -499
+        - 5.5
+        look:
+        - 8
+        - -499.8
+        - 0
+        fov: 44
+      gfx:
+      - type: tag
+        at: half
+        anchor:
+          actor: s3
+          point: mantle
+        text: Squid
+        sub: half a metre, 1–3 kg
+        dir: ne
+  - remotion: Shot3D
+    props:
+      env: &id014
+        kind: sea
+        depth: 0.9
+        water: night
+        exposure: 1.05
+      cast:
+      - id: g
+        model: giantSquid
+        length: 10.0
+        shadow:
+          from: 1
+          to: 0.15
+          at: giant
+          d: 1.5
+        path:
+        - u: 0
+          p:
+          - 6
+          - -800
+          - -6
+        - u: 1
+          p:
+          - 0
+          - -799
+          - -3
+      - id: w
+        model: spermWhale
+        length: 16.0
+        shadow: 0.5
+        path:
+        - u: 0
+          p:
+          - -30
+          - -801
+          - 4
+        - u: 1
+          p:
+          - -16
+          - -800
+          - 2
+      camera:
+      - u: 0
+        pos:
+        - 4
+        - -796
+        - 12
+        look:
+        - 2
+        - -800
+        - -4
+        fov: 42
+      - u: 1
+        pos:
+        - 2
+        - -797
+        - 10
+        look:
+        - 0
+        - -800
+        - -3
+        fov: 42
+      gfx:
+      - type: tag
+        at: giant+0.5
+        anchor:
+          actor: g
+          point: mantle
+        text: Giant squid
+        dir: ne
+    cut: Now and then
+  - remotion: Shot3D
+    props:
+      env: *id010
+      cast:
+      - id: s
+        model: spermWhaleScarred
+        length: 16.0
+        heading: 200
+        path:
+        - u: 0
+          p:
+          - 3
+          - -6
+          - -1
+        - u: 1
+          p:
+          - -1
+          - -5.8
+          - -0.6
+      camera:
+      - u: 0
+        pos:
+        - 8
+        - 0.8
+        - 7
+        rel: s
+        look: s
+        fov: 32
+        point: scars
+      - u: 1
+        pos:
+        - 6
+        - 0.6
+        - 5
+        rel: s
+        look: s
+        fov: 32
+        point: scars
+      gfx:
+      - type: tag
+        at: scars
+        anchor:
+          actor: s
+          point: scars
+        text: Round scars
+        sub: like sucker marks
+        dir: ne
+    cut: which is why
+- text: Nobody had ever photographed a live giant squid in the wild until 2004, when two Japanese researchers went to waters where fishing
+    boat captains and tourists had seen those scars. They lowered a line with a camera and a small squid as bait, and at 900 metres
+    a giant squid attacked it. The whales had pointed them to it.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env:
+        kind: map
+        map:
+          bbox:
+          - - 135.0
+            - 24.0
+          - - 146.5
+            - 36.5
+          pins:
+          - lon: 142.2
+            lat: 27.1
+            at: Japanese
+      cast: []
+      camera:
+      - u: 0
+        over:
+        - 140.5
+        - 30
+        dist: 160
+        tilt: 62
+        bearing: 0
+        fov: 34
+      - u: 1
+        over:
+        - 141.5
+        - 28.5
+        dist: 120
+        tilt: 56
+        bearing: 4
+        fov: 34
+      gfx:
+      - type: tag
+        at: Japanese
+        anchor:
+          geo:
+          - 142.2
+          - 27.1
+          h: 1.4
+        text: Ogasawara Islands
+        sub: Japan
+        dir: ne
+      - type: stamp
+        at: '2004'
+        text: '2004'
+        sub: the first photographs of a live giant squid
+  - remotion: Shot3D
+    props:
+      env: *id014
+      cast:
+      - id: bait
+        model: squidLo
+        length: 0.5
+        pos:
+        - 0
+        - -902.6
+        - 0
+        heading: 90
+        pitch: -80
+        pose: still
+      camera:
+      - u: 0
+        pos:
+        - 2.0
+        - -900.9
+        - 4.8
+        look:
+        - 0
+        - -901.3
+        - 0
+        fov: 44
+      - u: 1
+        pos:
+        - 1.6
+        - -901.2
+        - 4.3
+        look:
+        - 0
+        - -901.6
+        - 0
+        fov: 44
+      gfx:
+      - type: tag
+        at: camera
+        anchor:
+          prop: cr
+          point: camera
+        text: A camera on a line
+        dir: ne
+        out: bait
+      - type: tag
+        at: bait+0.2
+        anchor:
+          actor: bait
+          point: mantle
+        text: A small squid
+        sub: as bait
+        dir: se
+      - type: depth
+        at: '900'
+        max: 1200
+        ticks:
+        - 0
+        - 300
+        - 600
+        - 900
+        - 1200
+        x: 0.86
+        y: 0.12
+        h: 0.72
+        marks:
+        - v: 900
+          label: 900 m
+          at: '900'
+          hot: true
+      props:
+      - kind: camrig
+        id: cr
+        pos:
+        - 0
+        - -900
+        - 0
+        drop: 2.4
+        firstAt: camera
+        every: 2.4
+    cut: They lowered
+  - remotion: Shot3D
+    props:
+      env: *id014
+      cast:
+      - id: bait
+        model: squidLo
+        length: 0.5
+        pos:
+        - 0
+        - -902.6
+        - 0
+        heading: 90
+        pitch: -80
+        pose: still
+      - id: g
+        model: giantSquid
+        length: 10.0
+        heading: 150
+        path:
+        - u: 0
+          p:
+          - 9
+          - -904.3
+          - -5
+        - u: 1
+          p:
+          - 1.5
+          - -902.8
+          - -0.6
+      camera:
+      - u: 0
+        pos:
+        - 5
+        - -900.8
+        - 11
+        look:
+        - 3
+        - -902.8
+        - -1.5
+        fov: 46
+      - u: 1
+        pos:
+        - 4
+        - -901.2
+        - 9.5
+        look:
+        - 1.5
+        - -902.7
+        - -0.8
+        fov: 44
+      gfx:
+      - type: tag
+        at: attacked+0.3
+        anchor:
+          actor: g
+          point: eye
+        text: Giant squid
+        sub: 900 metres down
+        dir: ne
+      props:
+      - kind: camrig
+        id: cr
+        pos:
+        - 0
+        - -900
+        - 0
+        drop: 2.4
+        firstAt: attacked
+        every: 1.6
+    cut: a giant squid attacked
+  - remotion: Shot3D
+    props:
+      env: *id013
+      cast:
+      - id: s
+        model: spermWhaleScarred
+        length: 16.0
+        path:
+        - u: 0
+          p:
+          - -14
+          - -700
+          - 0
+        - u: 1
+          p:
+          - 6
+          - -701
+          - 1
+      camera:
+      - u: 0
+        pos:
+        - -6
+        - -697
+        - 18
+        look:
+        - 0
+        - -700
+        - 0
+        fov: 40
+      - u: 1
+        pos:
+        - 2
+        - -698
+        - 16
+        look:
+        - 4
+        - -700.5
+        - 0
+        fov: 40
+      gfx:
+      - type: line
+        at: pointed
+        text: The whales had pointed the way
+        hi: pointed
+    cut: The whales had
+- text: 'That is the animal that swam toward the Essex: a hunter of small squid, with the biggest brain of any animal alive.'
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id012
+      cast:
+      - id: w
+        model: spermWhale
+        length: 17.0
+        pitch: 12
+        amp: 0.5
+        path:
+        - u: 0
+          p:
+          - 40
+          - -10
+          - 3
+        - u: 1
+          p:
+          - 22
+          - -3
+          - 3
+      camera:
+      - u: 0
+        pos:
+        - 48
+        - -14
+        - 18
+        look:
+        - 22
+        - -2
+        - 2
+        fov: 42
+      - u: 1
+        pos:
+        - 40
+        - -12
+        - 16
+        look:
+        - 16
+        - -1
+        - 2
+        fov: 42
+      gfx:
+      - type: line
+        at: Essex
+        text: The animal that swam toward the Essex
+        hi: Essex
+      props:
+      - kind: whaleship
+        id: essex
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 6
+        impactSide: 1
+        sails: top
+        boats: 1
+        deckBoat: true
+        foam: false
+  - remotion: Shot3D
+    props:
+      env: *id010
+      cast:
+      - id: w
+        model: spermWhale
+        length: 16.0
+        heading: 200
+        path:
+        - u: 0
+          p:
+          - 4
+          - -6
+          - -2
+        - u: 1
+          p:
+          - -2
+          - -5.7
+          - -1.4
+      camera:
+      - u: 0
+        pos:
+        - 6
+        - 1.2
+        - 6
+        rel: w
+        look: w
+        fov: 34
+        point: head
+      - u: 1
+        pos:
+        - 5
+        - 1.0
+        - 4.5
+        rel: w
+        look: w
+        fov: 34
+        point: head
+      gfx:
+      - type: tag
+        at: brain
+        anchor:
+          actor: w
+          point: head
+        text: The biggest brain
+        sub: of any animal alive
+        dir: ne
+    cut: with the biggest
+- chapter: The second blow
+  text: The whale left the Essex's side and crossed in front of her bow. Chase kept the men at the pumps.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast:
+      - id: w
+        model: spermWhale
+        length: 17.0
+        amp: 0.4
+        path:
+        - u: 0
+          p:
+          - 6
+          - -0.6
+          - 26
+        - u: 1
+          p:
+          - 30
+          - -0.6
+          - -14
+      camera:
+      - u: 0
+        pos:
+        - -12
+        - 30
+        - 34
+        look:
+        - 10
+        - 0
+        - 4
+        fov: 44
+      - u: 1
+        pos:
+        - -6
+        - 28
+        - 30
+        look:
+        - 14
+        - 0
+        - 2
+        fov: 44
+      gfx:
+      - type: chapter
+        at: 0.25
+        n: '04'
+        text: The second blow
+      props:
+      - kind: whaleship
+        id: essex
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 6
+        impactSide: 1
+        sails: top
+        boats: 1
+        deckBoat: true
+        pumps: true
+        stoveAt: 0.0
+        sink:
+          at: 0
+          d: 1
+          pitch: 3
+          settle: 0.8
+      enter: dip
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast: []
+      camera:
+      - u: 0
+        pos:
+        - -1.5
+        - 6.0
+        - 5.5
+        look:
+        - 1
+        - 2.4
+        - 0
+        fov: 44
+      - u: 1
+        pos:
+        - -0.5
+        - 5.8
+        - 5
+        look:
+        - 1
+        - 2.4
+        - 0
+        fov: 44
+      gfx:
+      - type: tag
+        at: pumps
+        anchor:
+          prop: essex
+          point: pumps
+        text: Still at the pumps
+        dir: ne
+      props:
+      - kind: whaleship
+        id: essex
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 6
+        impactSide: 1
+        sails: top
+        boats: 1
+        deckBoat: true
+        pumps: true
+        stoveAt: 0.0
+        sink:
+          at: 0
+          d: 1
+          pitch: 3.2
+          settle: 0.9
+    cut: Chase kept
+- text: Then the whale was seen again, about 500 metres straight ahead, coming back. By Chase's judgment it moved at twice its usual
+    speed, with its head half out of the water.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast:
+      - id: w
+        model: spermWhale
+        length: 17.0
+        amp: 0.6
+        path:
+        - u: 0
+          p:
+          - 160
+          - -0.7
+          - 6
+        - u: 1
+          p:
+          - 128
+          - -0.7
+          - 6
+      camera:
+      - u: 0
+        pos:
+        - 16
+        - 5.0
+        - 1.5
+        look:
+        - 160
+        - 0
+        - 6
+        fov: 9
+      - u: 1
+        pos:
+        - 16
+        - 5.0
+        - 1.5
+        look:
+        - 130
+        - 0
+        - 6
+        fov: 9
+      gfx:
+      - type: tag
+        at: ahead
+        anchor:
+          actor: w
+          point: head
+        text: 500 m straight ahead
+        sub: coming back
+        dir: ne
+      props:
+      - kind: spray
+        id: bw1
+        pos:
+        - 140
+        - 0
+        - 6
+        at: coming
+        power: 0.8
+        n: 300
+      - kind: blow
+        id: blow-w
+        'on':
+          actor: w
+          point: blowhole
+        times:
+        - at: seen
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast:
+      - id: w
+        model: spermWhale
+        length: 17.0
+        pitch: 5
+        beat: 2.0
+        amp: 0.8
+        path:
+        - u: 0
+          p:
+          - 80
+          - -0.55
+          - 6
+        - u: 1
+          p:
+          - 36
+          - -0.55
+          - 6
+      camera:
+      - u: 0
+        pos:
+        - 10
+        - 1.6
+        - 12
+        rel: w
+        look: w
+        fov: 36
+        point: head
+      - u: 1
+        pos:
+        - 6
+        - 1.3
+        - 11
+        rel: w
+        look: w
+        fov: 36
+        point: head
+      gfx:
+      - type: count
+        at: twice
+        to: 2
+        suffix: ×
+        kicker: its usual speed
+        label: by Chase's judgment
+        x: 0.24
+        y: 0.2
+        size: 140
+      - type: tag
+        at: half
+        anchor:
+          actor: w
+          point: forehead
+        text: Head half out of the water
+        dir: ne
+      props:
+      - kind: spray
+        id: bow1
+        pos:
+        - 70
+        - 0
+        - 6
+        at: judgment
+        power: 0.7
+        n: 300
+      - kind: spray
+        id: bow2
+        pos:
+        - 52
+        - 0
+        - 6
+        at: half
+        power: 0.8
+        n: 300
+    cut: By Chase's
+- text: Chase shouted for the helm to go hard up. The ship had turned only a little when the whale hit her again, at the bow, and stove
+    it in.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast: []
+      camera:
+      - u: 0
+        pos:
+        - -16.5
+        - 4.6
+        - 1.2
+        look:
+        - 20
+        - 2.5
+        - 0
+        fov: 50
+      - u: 1
+        pos:
+        - -15.8
+        - 4.5
+        - 0.9
+        look:
+        - 20
+        - 2.5
+        - 0
+        fov: 50
+      gfx:
+      - type: tag
+        at: helm
+        anchor:
+          prop: essex
+          point: helm
+        text: Hard up!
+        sub: the helm
+        dir: ne
+      props:
+      - kind: whaleship
+        id: essex
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 6
+        impactSide: 1
+        sails: top
+        boats: 1
+        deckBoat: true
+        stoveAt: 0.0
+        sink:
+          at: 0
+          d: 1
+          pitch: 3.4
+          settle: 1.0
+        turns:
+        - at: hard
+          by: 10
+          d: 6
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast:
+      - id: w
+        model: spermWhale
+        length: 17.0
+        pitch: 4
+        path:
+        - u: 0
+          p:
+          - 36
+          - -0.6
+          - 1
+        - at: hit
+          p:
+          - 16.2
+          - -0.6
+          - 0.5
+        - u: 1
+          p:
+          - 13
+          - -4.5
+          - -0.5
+      camera:
+      - u: 0
+        pos:
+        - 34
+        - 2.6
+        - 22
+        look:
+        - 12
+        - 1.8
+        - 0
+        fov: 38
+      - u: 1
+        pos:
+        - 31
+        - 2.4
+        - 20
+        look:
+        - 12
+        - 1.6
+        - 0
+        fov: 38
+      gfx:
+      - type: tag
+        at: stove+0.4
+        anchor:
+          prop: essex
+          point: bow
+        text: The bow stove in
+        dir: ne
+      props:
+      - kind: whaleship
+        id: essex
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 10
+        impactSide: 1
+        sails: top
+        boats: 1
+        deckBoat: true
+        hits:
+        - at: hit
+          power: 1.5
+        stoveAt: stove
+        sink:
+          at: stove
+          d: 16
+          pitch: 7
+          settle: 2.0
+      - kind: spray
+        id: impact2
+        pos:
+        - 15
+        - 0
+        - 1
+        at: hit
+        power: 1.6
+        n: 600
+      shake: 2.6
+    cut: The ship had
+- text: It passed under the ship once more and swam off downwind. The crew never saw it again.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id012
+      cast:
+      - id: w
+        model: spermWhale
+        length: 17.0
+        amp: 0.6
+        path:
+        - u: 0
+          p:
+          - 14
+          - -7
+          - 6
+        - u: 1
+          p:
+          - -10
+          - -9
+          - -6
+      camera:
+      - u: 0
+        pos:
+        - 8
+        - -16
+        - 18
+        look:
+        - 2
+        - -5
+        - 0
+        fov: 46
+      - u: 1
+        pos:
+        - 2
+        - -16
+        - 16
+        look:
+        - -4
+        - -6
+        - 0
+        fov: 46
+      gfx:
+      - type: line
+        at: downwind
+        text: Away downwind
+        hi: downwind
+      props:
+      - kind: whaleship
+        id: essex
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 10
+        impactSide: 1
+        sails: top
+        boats: 1
+        deckBoat: true
+        stoveAt: 0.0
+        sink:
+          at: 0
+          d: 1
+          pitch: 7
+          settle: 2.0
+        foam: false
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast:
+      - id: w
+        model: spermWhale
+        length: 17.0
+        amp: 0.4
+        path:
+        - u: 0
+          p:
+          - -60
+          - -1.25
+          - -50
+        - u: 1
+          p:
+          - -110
+          - -1.25
+          - -80
+      camera:
+      - u: 0
+        pos:
+        - 30
+        - 5
+        - 34
+        look:
+        - -40
+        - 2
+        - -30
+        fov: 34
+      - u: 1
+        pos:
+        - 28
+        - 4.6
+        - 32
+        look:
+        - -55
+        - 1.5
+        - -40
+        fov: 34
+      gfx:
+      - type: line
+        at: never
+        text: Never seen again
+        hi: Never
+      props:
+      - kind: whaleship
+        id: essex
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 10
+        impactSide: 1
+        sails: top
+        boats: 1
+        deckBoat: true
+        stoveAt: 0.0
+        sink:
+          at: 0
+          d: 1
+          pitch: 8
+          settle: 2.4
+      - kind: blow
+        id: blow-w
+        'on':
+          actor: w
+          point: blowhole
+        times:
+        - at: crew
+    cut: The crew never
+- text: Chase told the men to save themselves. The steward saved two quadrants and two navigation books, and Chase took two compasses.
+    Soon afterward the Essex capsized.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast: []
+      camera:
+      - u: 0
+        pos:
+        - -8
+        - 7
+        - 12
+        look:
+        - 2
+        - 2.5
+        - 0
+        fov: 44
+      - u: 1
+        pos:
+        - -6
+        - 6.5
+        - 10
+        look:
+        - 2
+        - 2.5
+        - 0
+        fov: 44
+      gfx:
+      - type: dim
+        at: steward
+        to: 0.3
+      - type: rows
+        at: steward
+        title: Saved from the ship
+        side: left
+        y: 0.2
+        w: 660
+        rows:
+        - k: Quadrants
+          v: '2'
+          at: quadrants
+        - k: Navigation books
+          v: '2'
+          at: books
+        - k: Compasses
+          v: '2'
+          at: compasses
+          hot: true
+      props:
+      - kind: whaleship
+        id: essex
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 10
+        impactSide: 1
+        sails: top
+        boats: 1
+        deckBoat: true
+        stoveAt: 0.0
+        sink:
+          at: 0
+          d: 14
+          pitch: 9
+          settle: 3.0
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast: []
+      camera:
+      - u: 0
+        pos:
+        - 24
+        - 6
+        - 52
+        look:
+        - 0
+        - 1
+        - 0
+        fov: 36
+      - u: 1
+        pos:
+        - 20
+        - 5
+        - 48
+        look:
+        - 0
+        - 0.5
+        - 0
+        fov: 36
+      gfx:
+      - type: line
+        at: capsized
+        text: The Essex capsized
+        hi: capsized
+      props:
+      - kind: whaleship
+        id: essex
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 10
+        impactSide: 1
+        sails: furled
+        boats: 0
+        stoveAt: 0.0
+        sink:
+          at: 0
+          d: 1
+          pitch: 9
+          settle: 3.0
+        capsize:
+          at: capsized
+          d: 5
+          side: -1
+      - kind: whaleboat
+        id: b2
+        pos:
+        - 12
+        - 0
+        - 22
+        heading: 160
+        holeAt: 0.0
+        holeSide: 1
+        jacketsAt: 0.0
+        rowing: false
+        oars: true
+        seed: 2
+    cut: Soon
+- text: The captain's boat came rowing back. Captain George Pollard sat down in it, pale and without a word. Then he asked what was
+    the matter. Chase told him a whale had stove in the ship.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast: []
+      camera:
+      - u: 0
+        pos:
+        - 36
+        - 3
+        - 30
+        look:
+        - 10
+        - 1
+        - 10
+        fov: 38
+      - u: 1
+        pos:
+        - 30
+        - 2.6
+        - 26
+        look:
+        - 6
+        - 1
+        - 8
+        fov: 38
+      gfx:
+      - type: tag
+        at: captain
+        anchor:
+          prop: b1
+          point: officer
+        text: The captain's boat
+        dir: ne
+      props:
+      - kind: whaleship
+        id: essex
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 10
+        impactSide: 1
+        sails: furled
+        boats: 0
+        capsize:
+          at: 0
+          d: 0.5
+          side: -1
+      - kind: whaleboat
+        id: b1
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 0
+        path:
+        - u: 0
+          p:
+          - 60
+          - 0
+          - 26
+        - u: 1
+          p:
+          - 34
+          - 0
+          - 18
+        stroke: 0.6
+        seed: 1
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast: []
+      camera:
+      - u: 0
+        pos:
+        - 4
+        - 2.6
+        - 6
+        look:
+        - -2.5
+        - 1.3
+        - 0
+        fov: 38
+      - u: 1
+        pos:
+        - 3
+        - 2.4
+        - 5
+        look:
+        - -3
+        - 1.3
+        - 0
+        fov: 38
+      gfx:
+      - type: tag
+        at: Pollard
+        anchor:
+          prop: b1
+          point: officer
+        text: Captain George Pollard
+        sub: pale, without a word
+        dir: ne
+      props:
+      - kind: whaleboat
+        id: b1
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 0
+        rowing: false
+        oars: true
+        seed: 1
+    cut: Captain George
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast: []
+      camera:
+      - u: 0
+        pos:
+        - 16
+        - 6
+        - 24
+        look:
+        - 2
+        - 0.5
+        - 0
+        fov: 40
+      - u: 1
+        pos:
+        - 13
+        - 5.4
+        - 21
+        look:
+        - 2
+        - 0.5
+        - 0
+        fov: 40
+      gfx:
+      - type: line
+        at: stove
+        text: A whale had stove in the ship
+        hi: whale
+      props:
+      - kind: whaleship
+        id: essex
+        pos:
+        - -30
+        - 0
+        - -26
+        heading: 10
+        impactSide: 1
+        sails: furled
+        boats: 0
+        capsize:
+          at: 0
+          d: 0.5
+          side: -1
+      - kind: whaleboat
+        id: b1
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: -20
+        rowing: false
+        oars: true
+        seed: 1
+      - kind: whaleboat
+        id: b2
+        pos:
+        - 2.5
+        - 0
+        - 3.4
+        heading: -10
+        holeAt: 0.0
+        holeSide: 1
+        jacketsAt: 0.0
+        rowing: false
+        oars: true
+        seed: 2
+    cut: Then he asked
+- chapter: Why did it do it?
+  text: Why did the whale do it? Chase thought it had acted on purpose. Back in Nantucket he wrote the story down, and thirty years
+    later the novelist Herman Melville used it for Moby-Dick, a book about a whale with a grudge.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id010
+      cast:
+      - id: w
+        model: spermWhale
+        length: 16.0
+        heading: 200
+        path:
+        - u: 0
+          p:
+          - 3
+          - -7
+          - -1
+        - u: 1
+          p:
+          - -1
+          - -6.8
+          - -0.5
+      camera:
+      - u: 0
+        pos:
+        - 5
+        - 0.6
+        - 4.5
+        rel: w
+        look: w
+        fov: 32
+        point: eye
+      - u: 1
+        pos:
+        - 4
+        - 0.5
+        - 3.6
+        rel: w
+        look: w
+        fov: 32
+        point: eye
+      gfx:
+      - type: chapter
+        at: 0.25
+        n: '05'
+        text: Why did it do it?
+      - type: title
+        at: Why
+        lines:
+        - Why?
+      enter: dip
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast:
+      - id: w
+        model: spermWhale
+        length: 17.0
+        amp: 0.5
+        path:
+        - u: 0
+          p:
+          - 40
+          - -0.8
+          - 4
+        - u: 1
+          p:
+          - 26
+          - -0.8
+          - 4
+      camera:
+      - u: 0
+        pos:
+        - 52
+        - 0.8
+        - 10
+        look:
+        - 20
+        - 2.5
+        - 2
+        fov: 34
+      - u: 1
+        pos:
+        - 46
+        - 0.7
+        - 9
+        look:
+        - 16
+        - 2.5
+        - 2
+        fov: 34
+      gfx:
+      - type: line
+        at: purpose
+        text: On purpose, Chase thought
+        hi: purpose
+      props:
+      - kind: whaleship
+        id: essex
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 6
+        impactSide: 1
+        sails: top
+        boats: 1
+        deckBoat: true
+    cut: Chase thought
+  - remotion: Shot3D
+    props:
+      env: *id011
+      cast: []
+      camera:
+      - u: 0
+        pos:
+        - 0
+        - 1.42
+        - 1.05
+        look:
+        - 0
+        - 1.17
+        - 0
+        fov: 36
+      - u: 1
+        pos:
+        - 0.12
+        - 1.38
+        - 0.9
+        look:
+        - 0
+        - 1.17
+        - 0
+        fov: 36
+      gfx:
+      - type: note
+        at: wrote+0.4
+        anchor:
+          prop: chase
+          point: top
+        text: Owen Chase, 1821
+        dy: -70
+      - type: note
+        at: Melville+0.4
+        anchor:
+          prop: moby
+          point: top
+        text: Herman Melville, 1851
+        dy: -70
+      - type: line
+        at: grudge
+        text: A book about a whale with a grudge
+        hi: grudge
+      props:
+      - kind: plinth
+        id: p1
+        pos:
+        - -0.32
+        - 0
+        - 0
+        width: 0.5
+      - kind: plinth
+        id: p2
+        pos:
+        - 0.32
+        - 0
+        - 0
+        width: 0.5
+      - kind: book
+        id: chase
+        pos:
+        - -0.32
+        - 1.06
+        - 0
+        title: NARRATIVE|OF THE MOST|EXTRAORDINARY|AND DISTRESSING|SHIPWRECK|OF THE|WHALE-SHIP|ESSEX
+        titleSize: 34
+        author: Owen Chase
+        year: 1821
+        cover: '#3b2a1f'
+        heading: 12
+        showAt: wrote
+      - kind: book
+        id: moby
+        pos:
+        - 0.32
+        - 1.06
+        - 0
+        title: MOBY-DICK|or,|THE WHALE
+        author: Herman Melville
+        year: 1851
+        cover: '#23384a'
+        heading: -12
+        showAt: Melville
+    cut: Back in
+- text: Scientists have not settled the question. The battering ram is one idea. What they do know is how sperm whales live.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id011
+      cast:
+      - id: x
+        model: spermWhaleOrgans
+        length: 16.0
+        pos:
+        - 0
+        - 3
+        - 0
+        heading: -20
+        pose: still
+        xray:
+          at: 0.1
+          d: 0.6
+        parts:
+          spermaceti:
+            at: 0.2
+          junk:
+            at: 0.2
+          skeleton:
+            at: 0.2
+      camera:
+      - u: 0
+        pos:
+        - 8
+        - 4.6
+        - 14
+        look:
+        - 3.5
+        - 3
+        - 0
+        fov: 36
+      - u: 1
+        pos:
+        - 6
+        - 4.4
+        - 12
+        look:
+        - 4
+        - 3
+        - 0
+        fov: 36
+      gfx:
+      - type: line
+        at: settled
+        text: Not settled
+        hi: settled
+  - remotion: Shot3D
+    props:
+      env: *id010
+      cast:
+      - id: m1
+        model: spermWhale
+        length: 16.0
+        beat: 1.6
+        path:
+        - u: 0
+          p:
+          - -15
+          - -8
+          - 0
+        - u: 1
+          p:
+          - -3.8
+          - -8
+          - 0
+      - id: m2
+        model: spermWhale
+        length: 16.0
+        beat: 1.6
+        path:
+        - u: 0
+          p:
+          - 15
+          - -8
+          - 0.4
+        - u: 1
+          p:
+          - 3.8
+          - -8
+          - 0.4
+      camera:
+      - u: 0
+        pos:
+        - 6
+        - -7
+        - 22
+        look:
+        - 0
+        - -8
+        - 0
+        fov: 40
+      - u: 1
+        pos:
+        - 3
+        - -7
+        - 18
+        look:
+        - 0
+        - -8
+        - 0
+        fov: 40
+      gfx:
+      - type: line
+        at: idea
+        text: 'The battering ram: one idea'
+        hi: one idea
+    cut: The battering
+  - remotion: Shot3D
+    props:
+      env: *id010
+      cast:
+      - id: f0
+        model: spermWhaleFemaleLo
+        length: 10.0
+        path:
+        - u: 0
+          p:
+          - -8.5
+          - -10.0
+          - -2.1
+        - u: 1
+          p:
+          - 1.5
+          - -9.7
+          - -1.5
+      - id: fc0
+        model: spermWhaleFemaleLo
+        length: 4.6
+        path:
+        - u: 0
+          p:
+          - -6.5
+          - -11.6
+          - 0.1
+        - u: 1
+          p:
+          - 3.5
+          - -11.3
+          - 0.5
+      - id: f1
+        model: spermWhaleFemaleLo
+        length: 10.4
+        path:
+        - u: 0
+          p:
+          - -5.91
+          - -9.14
+          - 2.17
+        - u: 1
+          p:
+          - 4.09
+          - -8.84
+          - 2.77
+      - id: fc1
+        model: spermWhaleFemaleLo
+        length: 4.6
+        path:
+        - u: 0
+          p:
+          - -3.91
+          - -10.74
+          - 4.37
+        - u: 1
+          p:
+          - 6.09
+          - -10.44
+          - 4.77
+      - id: f2
+        model: spermWhaleFemaleLo
+        length: 10.9
+        path:
+        - u: 0
+          p:
+          - -3.32
+          - -8.28
+          - -0.56
+        - u: 1
+          p:
+          - 6.68
+          - -7.98
+          - 0.04
+      - id: f3
+        model: spermWhaleFemaleLo
+        length: 11.3
+        path:
+        - u: 0
+          p:
+          - -7.73
+          - -9.42
+          - -3.29
+        - u: 1
+          p:
+          - 2.27
+          - -9.12
+          - -2.69
+      camera:
+      - u: 0
+        pos:
+        - 0
+        - -8
+        - 26
+        look:
+        - 0
+        - -9
+        - 0
+        fov: 42
+      - u: 1
+        pos:
+        - 3
+        - -8
+        - 24
+        look:
+        - 2
+        - -9
+        - 0
+        fov: 42
+      gfx:
+      - type: line
+        at: live
+        text: How sperm whales live
+        hi: live
+    cut: What they do
+- text: Females stay in family groups, and researchers who follow these families off the island of Dominica have found that each one
+    belongs to a clan with its own dialect of clicks. The clicks come in short patterns called codas, a little like Morse code.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env:
+        kind: map
+        map:
+          bbox:
+          - - -66.5
+            - 11.5
+          - - -57.5
+            - 19.0
+          pins:
+          - lon: -61.37
+            lat: 15.41
+            at: Dominica
+      cast: []
+      camera:
+      - u: 0
+        over:
+        - -62
+        - 15.2
+        dist: 160
+        tilt: 62
+        bearing: 0
+        fov: 34
+      - u: 1
+        over:
+        - -61.5
+        - 15.3
+        dist: 110
+        tilt: 54
+        bearing: 4
+        fov: 34
+      gfx:
+      - type: tag
+        at: Dominica
+        anchor:
+          geo:
+          - -61.37
+          - 15.41
+          h: 1.4
+        text: Dominica
+        sub: families followed by researchers
+        dir: ne
+      - type: line
+        at: groups
+        text: Females stay in family groups
+        hi: family groups
+  - remotion: Shot3D
+    props:
+      env: *id010
+      cast:
+      - id: f0
+        model: spermWhaleFemaleLo
+        length: 10.0
+        path:
+        - u: 0
+          p:
+          - -7.5
+          - -10.0
+          - -2.1
+        - u: 1
+          p:
+          - 0.5
+          - -9.7
+          - -1.5
+      - id: fc0
+        model: spermWhaleFemaleLo
+        length: 4.6
+        path:
+        - u: 0
+          p:
+          - -5.5
+          - -11.6
+          - 0.1
+        - u: 1
+          p:
+          - 2.5
+          - -11.3
+          - 0.5
+      - id: f1
+        model: spermWhaleFemaleLo
+        length: 10.4
+        path:
+        - u: 0
+          p:
+          - -4.91
+          - -9.14
+          - 2.17
+        - u: 1
+          p:
+          - 3.09
+          - -8.84
+          - 2.77
+      - id: fc1
+        model: spermWhaleFemaleLo
+        length: 4.6
+        path:
+        - u: 0
+          p:
+          - -2.91
+          - -10.74
+          - 4.37
+        - u: 1
+          p:
+          - 5.09
+          - -10.44
+          - 4.77
+      - id: f2
+        model: spermWhaleFemaleLo
+        length: 10.9
+        path:
+        - u: 0
+          p:
+          - -2.32
+          - -8.28
+          - -0.56
+        - u: 1
+          p:
+          - 5.68
+          - -7.98
+          - 0.04
+      - id: f3
+        model: spermWhaleFemaleLo
+        length: 11.3
+        path:
+        - u: 0
+          p:
+          - -6.73
+          - -9.42
+          - -3.29
+        - u: 1
+          p:
+          - 1.27
+          - -9.12
+          - -2.69
+      - id: f4
+        model: spermWhaleFemaleLo
+        length: 10.2
+        path:
+        - u: 0
+          p:
+          - -4.14
+          - -8.56
+          - 0.98
+        - u: 1
+          p:
+          - 3.86
+          - -8.26
+          - 1.58
+      camera:
+      - u: 0
+        pos:
+        - -4
+        - -8
+        - 24
+        look:
+        - 0
+        - -9
+        - 0
+        fov: 42
+      - u: 1
+        pos:
+        - 0
+        - -8
+        - 22
+        look:
+        - 2
+        - -9
+        - 0
+        fov: 42
+      gfx:
+      - type: tag
+        at: clan
+        anchor:
+          actor: f1
+          point: head
+        text: A clan
+        sub: with its own dialect of clicks
+        dir: ne
+      props:
+      - kind: clicks
+        id: c1
+        'on':
+          actor: f0
+          point: nose
+        at: dialect
+        every: 0.9
+      - kind: clicks
+        id: c2
+        'on':
+          actor: f2
+          point: nose
+        at: clicks
+        every: 1.1
+    cut: each one
+  - remotion: Shot3D
+    props:
+      env: *id010
+      cast:
+      - id: a
+        model: spermWhaleFemale
+        length: 11.0
+        pos:
+        - -6
+        - -8
+        - 0
+        heading: 0
+        pose: still
+        bob: 0.1
+      - id: b
+        model: spermWhaleFemale
+        length: 11.0
+        pos:
+        - 6
+        - -8
+        - 0.4
+        heading: 180
+        pose: still
+        bob: 0.1
+      camera:
+      - u: 0
+        pos:
+        - 0
+        - -7
+        - 15
+        look:
+        - 0
+        - -8
+        - 0
+        fov: 42
+      - u: 1
+        pos:
+        - 0
+        - -7.2
+        - 13
+        look:
+        - 0
+        - -8
+        - 0
+        fov: 42
+      gfx:
+      - type: pulses
+        at: codas
+        title: Codas
+        sub: short patterns of clicks
+        x: 0.5
+        y: 0.6
+        w: 760
+        rows:
+        - clicks:
+          - 0
+          - 0.18
+          - 0.36
+          - 0.54
+          - 0.9
+        - clicks:
+          - 0
+          - 0.34
+          - 0.5
+          - 0.66
+          - 0.82
+          at: Morse
+      props:
+      - kind: clicks
+        id: c1
+        'on':
+          actor: a
+          point: nose
+        at: codas
+        every: 0.75
+        dir:
+        - 1
+        - 0
+        - 0
+        spread: 40
+      - kind: clicks
+        id: c2
+        'on':
+          actor: b
+          point: nose
+        at: Morse
+        every: 0.75
+        dir:
+        - 1
+        - 0
+        - 0
+        spread: 40
+    cut: The clicks
+- text: Researchers know at least 150 of them, and they have found that the whales build codas from smaller parts, a little like the
+    sounds that make up human words. Nobody knows yet what the whales are saying.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id010
+      cast:
+      - id: f0
+        model: spermWhaleFemaleLo
+        length: 10.0
+        path:
+        - u: 0
+          p:
+          - -6.5
+          - -10.0
+          - -2.1
+        - u: 1
+          p:
+          - -0.5
+          - -9.7
+          - -1.5
+      - id: fc0
+        model: spermWhaleFemaleLo
+        length: 4.6
+        path:
+        - u: 0
+          p:
+          - -4.5
+          - -11.6
+          - 0.1
+        - u: 1
+          p:
+          - 1.5
+          - -11.3
+          - 0.5
+      - id: f1
+        model: spermWhaleFemaleLo
+        length: 10.4
+        path:
+        - u: 0
+          p:
+          - -3.91
+          - -9.14
+          - 2.17
+        - u: 1
+          p:
+          - 2.09
+          - -8.84
+          - 2.77
+      - id: f2
+        model: spermWhaleFemaleLo
+        length: 10.9
+        path:
+        - u: 0
+          p:
+          - -1.32
+          - -8.28
+          - -0.56
+        - u: 1
+          p:
+          - 4.68
+          - -7.98
+          - 0.04
+      - id: f3
+        model: spermWhaleFemaleLo
+        length: 11.3
+        path:
+        - u: 0
+          p:
+          - -5.73
+          - -9.42
+          - -3.29
+        - u: 1
+          p:
+          - 0.27
+          - -9.12
+          - -2.69
+      camera:
+      - u: 0
+        pos:
+        - 2
+        - -8
+        - 22
+        look:
+        - 0
+        - -9
+        - 0
+        fov: 42
+      - u: 1
+        pos:
+        - -1
+        - -8
+        - 20
+        look:
+        - 0
+        - -9
+        - 0
+        fov: 42
+      gfx:
+      - type: dim
+        at: '150'
+        to: 0.36
+      - type: count
+        at: '150'
+        to: 150
+        prefix: ''
+        suffix: +
+        kicker: codas known
+        x: 0.5
+        y: 0.16
+        size: 150
+      - type: pulses
+        at: parts
+        title: Built from smaller parts
+        x: 0.5
+        y: 0.5
+        w: 800
+        titleSize: 44
+        rows:
+        - clicks:
+          - 0
+          - 0.2
+          - 0.4
+          - 0.6
+          - 1.0
+        - clicks:
+          - 0
+          - 0.2
+          - 0.4
+          - 0.6
+          - 1.25
+        - clicks:
+          - 0
+          - 0.15
+          - 0.3
+          - 0.45
+          - 1.0
+  - remotion: Shot3D
+    props:
+      env: *id010
+      cast:
+      - id: a
+        model: spermWhaleFemale
+        length: 11.0
+        path:
+        - u: 0
+          p:
+          - -8
+          - -7
+          - 0
+        - u: 1
+          p:
+          - 4
+          - -6.6
+          - 0.5
+      camera:
+      - u: 0
+        pos:
+        - 6
+        - 1.0
+        - 9
+        rel: a
+        look: a
+        fov: 36
+      - u: 1
+        pos:
+        - 4
+        - 0.8
+        - 7
+        rel: a
+        look: a
+        fov: 36
+      gfx:
+      - type: line
+        at: saying
+        text: What are they saying?
+        hi: saying
+    cut: Nobody
+- text: A family needs those bonds, because sperm whales have enemies. In 1997, scientists watched about 35 killer whales attack nine
+    sperm whales for four hours, 130 kilometres off California.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id010
+      cast:
+      - id: f0
+        model: spermWhaleFemaleLo
+        length: 10.0
+        path:
+        - u: 0
+          p:
+          - -5.5
+          - -10.0
+          - -2.1
+        - u: 1
+          p:
+          - -1.5
+          - -9.7
+          - -1.5
+      - id: fc0
+        model: spermWhaleFemaleLo
+        length: 4.6
+        path:
+        - u: 0
+          p:
+          - -3.5
+          - -11.6
+          - 0.1
+        - u: 1
+          p:
+          - 0.5
+          - -11.3
+          - 0.5
+      - id: f1
+        model: spermWhaleFemaleLo
+        length: 10.4
+        path:
+        - u: 0
+          p:
+          - -2.91
+          - -9.14
+          - 2.17
+        - u: 1
+          p:
+          - 1.09
+          - -8.84
+          - 2.77
+      - id: f2
+        model: spermWhaleFemaleLo
+        length: 10.9
+        path:
+        - u: 0
+          p:
+          - -0.32
+          - -8.28
+          - -0.56
+        - u: 1
+          p:
+          - 3.68
+          - -7.98
+          - 0.04
+      - id: f3
+        model: spermWhaleFemaleLo
+        length: 11.3
+        path:
+        - u: 0
+          p:
+          - -4.73
+          - -9.42
+          - -3.29
+        - u: 1
+          p:
+          - -0.73
+          - -9.12
+          - -2.69
+      - id: o0
+        model: orcaLo
+        length: 7.0
+        shadow:
+          from: 1
+          to: 0.3
+          at: enemies
+          d: 1.4
+        path:
+        - u: 0
+          p:
+          - -30
+          - -8
+          - -20
+        - u: 1
+          p:
+          - -16
+          - -8.5
+          - -14
+      - id: o1
+        model: orcaLo
+        length: 7.0
+        shadow:
+          from: 1
+          to: 0.3
+          at: enemies
+          d: 1.4
+        path:
+        - u: 0
+          p:
+          - -26
+          - -10
+          - -20
+        - u: 1
+          p:
+          - -12
+          - -10.5
+          - -14
+      - id: o2
+        model: orcaLo
+        length: 7.0
+        shadow:
+          from: 1
+          to: 0.3
+          at: enemies
+          d: 1.4
+        path:
+        - u: 0
+          p:
+          - -22
+          - -8
+          - -20
+        - u: 1
+          p:
+          - -8
+          - -8.5
+          - -14
+      - id: o3
+        model: orcaLo
+        length: 7.0
+        shadow:
+          from: 1
+          to: 0.3
+          at: enemies
+          d: 1.4
+        path:
+        - u: 0
+          p:
+          - -18
+          - -10
+          - -20
+        - u: 1
+          p:
+          - -4
+          - -10.5
+          - -14
+      camera:
+      - u: 0
+        pos:
+        - 6
+        - -7
+        - 26
+        look:
+        - -4
+        - -9
+        - -6
+        fov: 46
+      - u: 1
+        pos:
+        - 4
+        - -7.5
+        - 24
+        look:
+        - -6
+        - -9
+        - -8
+        fov: 46
+      gfx:
+      - type: line
+        at: enemies
+        text: Sperm whales have enemies
+        hi: enemies
+  - remotion: Shot3D
+    props:
+      env:
+        kind: map
+        map:
+          bbox:
+          - - -127.5
+            - 31.5
+          - - -116.0
+            - 38.5
+          pins:
+          - lon: -122.4
+            lat: 34.6
+            at: '130'
+      cast: []
+      camera:
+      - u: 0
+        over:
+        - -121.5
+        - 35
+        dist: 160
+        tilt: 62
+        bearing: 0
+        fov: 34
+      - u: 1
+        over:
+        - -122
+        - 34.8
+        dist: 120
+        tilt: 56
+        bearing: 4
+        fov: 34
+      gfx:
+      - type: tag
+        at: '130'
+        anchor:
+          geo:
+          - -122.4
+          - 34.6
+          h: 1.4
+        text: 130 km off California
+        dir: nw
+      - type: stamp
+        at: '1997'
+        text: '1997'
+        sub: off California
+      - type: rows
+        at: '35'
+        title: Four hours
+        side: right
+        y: 0.18
+        w: 560
+        rows:
+        - k: Killer whales
+          v: about 35
+          at: '35'
+        - k: Sperm whales
+          v: '9'
+          at: nine
+          hot: true
+        - k: The attack lasted
+          v: 4 hours
+          at: four
+    cut: In 1997
+- text: The sperm whales formed a circle with their heads together and their tails pointing out. One was killed and eaten, and the rest
+    were badly wounded.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: &id018
+        kind: aerial
+        water: blue
+      cast:
+      - id: m0
+        model: spermWhaleFemaleLo
+        length: 10.5
+        pos:
+        - 8.5
+        - -1.3
+        - 0.0
+        heading: 180.0
+        pose: swim
+        beat: 0.4
+        amp: 0.35
+        bob: 0.3
+      - id: m1
+        model: spermWhaleFemaleLo
+        length: 10.5
+        pos:
+        - 6.51
+        - -1.3
+        - 5.46
+        heading: 140.0
+        pose: swim
+        beat: 0.4
+        amp: 0.35
+        bob: 0.3
+      - id: m2
+        model: spermWhaleFemaleLo
+        length: 10.5
+        pos:
+        - 1.48
+        - -1.3
+        - 8.37
+        heading: 100.0
+        pose: swim
+        beat: 0.4
+        amp: 0.35
+        bob: 0.3
+      - id: m3
+        model: spermWhaleFemaleLo
+        length: 10.5
+        pos:
+        - -4.25
+        - -1.3
+        - 7.36
+        heading: 60.0
+        pose: swim
+        beat: 0.4
+        amp: 0.35
+        bob: 0.3
+      - id: m4
+        model: spermWhaleFemaleLo
+        length: 10.5
+        pos:
+        - -7.99
+        - -1.3
+        - 2.91
+        heading: 20.0
+        pose: swim
+        beat: 0.4
+        amp: 0.35
+        bob: 0.3
+      - id: m5
+        model: spermWhaleFemaleLo
+        length: 10.5
+        pos:
+        - -7.99
+        - -1.3
+        - -2.91
+        heading: -20.0
+        pose: swim
+        beat: 0.4
+        amp: 0.35
+        bob: 0.3
+      - id: m6
+        model: spermWhaleFemaleLo
+        length: 10.5
+        pos:
+        - -4.25
+        - -1.3
+        - -7.36
+        heading: -60.0
+        pose: swim
+        beat: 0.4
+        amp: 0.35
+        bob: 0.3
+      - id: m7
+        model: spermWhaleFemaleLo
+        length: 10.5
+        pos:
+        - 1.48
+        - -1.3
+        - -8.37
+        heading: -100.0
+        pose: swim
+        beat: 0.4
+        amp: 0.35
+        bob: 0.3
+      - id: m8
+        model: spermWhaleFemaleLo
+        length: 10.5
+        pos:
+        - 6.51
+        - -1.3
+        - -5.46
+        heading: -140.0
+        pose: swim
+        beat: 0.4
+        amp: 0.35
+        bob: 0.3
+      - id: o0
+        model: orcaMaleLo
+        length: 8.0
+        path:
+        - u: 0.0
+          p:
+          - 22.0
+          - -1.0
+          - 0.0
+        - u: 0.16666666666666666
+          p:
+          - 22.88
+          - -1.0
+          - 6.13
+        - u: 0.3333333333333333
+          p:
+          - 20.63
+          - -1.0
+          - 11.91
+        - u: 0.5
+          p:
+          - 15.76
+          - -1.0
+          - 15.76
+        - u: 0.6666666666666666
+          p:
+          - 10.24
+          - -1.0
+          - 17.74
+        - u: 0.8333333333333334
+          p:
+          - 5.2
+          - -1.0
+          - 19.4
+        - u: 1.0
+          p:
+          - 0.0
+          - -1.0
+          - 21.44
+      - id: o1
+        model: orcaLo
+        length: 6.5
+        path:
+        - u: 0.0
+          p:
+          - 20.72
+          - -1.6
+          - 11.96
+        - u: 0.16666666666666666
+          p:
+          - 16.61
+          - -1.6
+          - 16.61
+        - u: 0.3333333333333333
+          p:
+          - 10.84
+          - -1.6
+          - 18.78
+        - u: 0.5
+          p:
+          - 5.22
+          - -1.6
+          - 19.48
+        - u: 0.6666666666666666
+          p:
+          - 0.0
+          - -1.6
+          - 20.34
+        - u: 0.8333333333333334
+          p:
+          - -5.7
+          - -1.6
+          - 21.28
+        - u: 1.0
+          p:
+          - -11.85
+          - -1.6
+          - 20.53
+      - id: o2
+        model: orcaLo
+        length: 6.5
+        path:
+        - u: 0.0
+          p:
+          - 11.52
+          - -2.2
+          - 19.95
+        - u: 0.16666666666666666
+          p:
+          - 5.46
+          - -2.2
+          - 20.4
+        - u: 0.3333333333333333
+          p:
+          - 0.0
+          - -2.2
+          - 20.01
+        - u: 0.5
+          p:
+          - -5.37
+          - -2.2
+          - 20.03
+        - u: 0.6666666666666666
+          p:
+          - -11.31
+          - -2.2
+          - 19.59
+        - u: 0.8333333333333334
+          p:
+          - -16.93
+          - -2.2
+          - 16.93
+        - u: 1.0
+          p:
+          - -20.32
+          - -2.2
+          - 11.73
+      - id: o3
+        model: orcaLo
+        length: 6.5
+        path:
+        - u: 0.0
+          p:
+          - 0.0
+          - -1.0
+          - 20.62
+        - u: 0.16666666666666666
+          p:
+          - -5.19
+          - -1.0
+          - 19.35
+        - u: 0.3333333333333333
+          p:
+          - -10.63
+          - -1.0
+          - 18.4
+        - u: 0.5
+          p:
+          - -16.37
+          - -1.0
+          - 16.37
+        - u: 0.6666666666666666
+          p:
+          - -20.78
+          - -1.0
+          - 12.0
+        - u: 0.8333333333333334
+          p:
+          - -22.22
+          - -1.0
+          - 5.95
+        - u: 1.0
+          p:
+          - -21.08
+          - -1.0
+          - 0.0
+      - id: o4
+        model: orcaMaleLo
+        length: 8.0
+        path:
+        - u: 0.0
+          p:
+          - -10.12
+          - -1.6
+          - 17.52
+        - u: 0.16666666666666666
+          p:
+          - -15.44
+          - -1.6
+          - 15.44
+        - u: 0.3333333333333333
+          p:
+          - -20.43
+          - -1.6
+          - 11.79
+        - u: 0.5
+          p:
+          - -23.07
+          - -1.6
+          - 6.18
+        - u: 0.6666666666666666
+          p:
+          - -22.45
+          - -1.6
+          - 0.0
+        - u: 0.8333333333333334
+          p:
+          - -19.9
+          - -1.6
+          - -5.33
+        - u: 1.0
+          p:
+          - -17.36
+          - -1.6
+          - -10.02
+      - id: o5
+        model: orcaLo
+        length: 6.5
+        path:
+        - u: 0.0
+          p:
+          - -19.43
+          - -2.2
+          - 11.22
+        - u: 0.16666666666666666
+          p:
+          - -23.06
+          - -2.2
+          - 6.18
+        - u: 0.3333333333333333
+          p:
+          - -23.6
+          - -2.2
+          - 0.0
+        - u: 0.5
+          p:
+          - -21.11
+          - -2.2
+          - -5.66
+        - u: 0.6666666666666666
+          p:
+          - -17.53
+          - -2.2
+          - -10.12
+        - u: 0.8333333333333334
+          p:
+          - -14.32
+          - -2.2
+          - -14.32
+        - u: 1.0
+          p:
+          - -10.93
+          - -2.2
+          - -18.94
+      - id: o6
+        model: orcaLo
+        length: 6.5
+        path:
+        - u: 0.0
+          p:
+          - -24.0
+          - -1.0
+          - 0.0
+        - u: 0.16666666666666666
+          p:
+          - -22.38
+          - -1.0
+          - -6.0
+        - u: 0.3333333333333333
+          p:
+          - -18.42
+          - -1.0
+          - -10.63
+        - u: 0.5
+          p:
+          - -14.17
+          - -1.0
+          - -14.17
+        - u: 0.6666666666666666
+          p:
+          - -10.31
+          - -1.0
+          - -17.85
+        - u: 0.8333333333333334
+          p:
+          - -5.81
+          - -1.0
+          - -21.7
+        - u: 1.0
+          p:
+          - -0.0
+          - -1.0
+          - -23.89
+      - id: o7
+        model: orcaLo
+        length: 6.5
+        path:
+        - u: 0.0
+          p:
+          - -19.61
+          - -1.6
+          - -11.32
+        - u: 0.16666666666666666
+          p:
+          - -14.67
+          - -1.6
+          - -14.67
+        - u: 0.3333333333333333
+          p:
+          - -10.01
+          - -1.6
+          - -17.33
+        - u: 0.5
+          p:
+          - -5.46
+          - -1.6
+          - -20.38
+        - u: 0.6666666666666666
+          p:
+          - -0.0
+          - -1.6
+          - -23.02
+        - u: 0.8333333333333334
+          p:
+          - 6.21
+          - -1.6
+          - -23.18
+        - u: 1.0
+          p:
+          - 11.57
+          - -1.6
+          - -20.04
+      - id: o8
+        model: orcaMaleLo
+        length: 8.0
+        path:
+        - u: 0.0
+          p:
+          - -10.17
+          - -2.2
+          - -17.62
+        - u: 0.16666666666666666
+          p:
+          - -5.22
+          - -2.2
+          - -19.47
+        - u: 0.3333333333333333
+          p:
+          - -0.0
+          - -2.2
+          - -21.67
+        - u: 0.5
+          p:
+          - 6.08
+          - -2.2
+          - -22.68
+        - u: 0.6666666666666666
+          p:
+          - 11.97
+          - -2.2
+          - -20.73
+        - u: 0.8333333333333334
+          p:
+          - 15.99
+          - -2.2
+          - -15.99
+        - u: 1.0
+          p:
+          - 17.95
+          - -2.2
+          - -10.36
+      - id: o9
+        model: orcaLo
+        length: 6.5
+        path:
+        - u: 0.0
+          p:
+          - -0.0
+          - -1.0
+          - -20.48
+        - u: 0.16666666666666666
+          p:
+          - 5.76
+          - -1.0
+          - -21.51
+        - u: 0.3333333333333333
+          p:
+          - 11.91
+          - -1.0
+          - -20.62
+        - u: 0.5
+          p:
+          - 16.75
+          - -1.0
+          - -16.75
+        - u: 0.6666666666666666
+          p:
+          - 19.07
+          - -1.0
+          - -11.01
+        - u: 0.8333333333333334
+          p:
+          - 19.63
+          - -1.0
+          - -5.26
+        - u: 1.0
+          p:
+          - 20.17
+          - -1.0
+          - -0.0
+      - id: o10
+        model: orcaLo
+        length: 6.5
+        path:
+        - u: 0.0
+          p:
+          - 11.42
+          - -1.6
+          - -19.78
+        - u: 0.16666666666666666
+          p:
+          - 16.96
+          - -1.6
+          - -16.96
+        - u: 0.3333333333333333
+          p:
+          - 20.18
+          - -1.6
+          - -11.65
+        - u: 0.5
+          p:
+          - 20.69
+          - -1.6
+          - -5.54
+        - u: 0.6666666666666666
+          p:
+          - 20.08
+          - -1.6
+          - -0.0
+        - u: 0.8333333333333334
+          p:
+          - 19.8
+          - -1.6
+          - 5.31
+        - u: 1.0
+          p:
+          - 19.31
+          - -1.6
+          - 11.15
+      - id: o11
+        model: orcaLo
+        length: 6.5
+        path:
+        - u: 0.0
+          p:
+          - 20.76
+          - -2.2
+          - -11.99
+        - u: 0.16666666666666666
+          p:
+          - 22.02
+          - -2.2
+          - -5.9
+        - u: 0.3333333333333333
+          p:
+          - 20.88
+          - -2.2
+          - -0.0
+        - u: 0.5
+          p:
+          - 19.32
+          - -2.2
+          - 5.18
+        - u: 0.6666666666666666
+          p:
+          - 18.15
+          - -2.2
+          - 10.48
+        - u: 0.8333333333333334
+          p:
+          - 16.17
+          - -2.2
+          - 16.17
+        - u: 1.0
+          p:
+          - 11.99
+          - -2.2
+          - 20.77
+      camera:
+      - u: 0
+        pos:
+        - 0
+        - 70
+        - 2
+        look:
+        - 0
+        - 0
+        - 0
+        fov: 44
+      - u: 1
+        pos:
+        - 4
+        - 62
+        - 2
+        look:
+        - 0
+        - 0
+        - 0
+        fov: 44
+      gfx:
+      - type: tag
+        at: circle
+        anchor:
+          actor: m0
+          point: head
+        text: Heads together
+        sub: tails out
+        dir: ne
+  - remotion: Shot3D
+    props:
+      env: *id010
+      cast:
+      - id: f0
+        model: spermWhaleFemaleLo
+        length: 11.0
+        pos:
+        - -3
+        - -6.0
+        - -2.0
+        heading: 60
+        pose: swim
+        beat: 0.4
+      - id: f1
+        model: spermWhaleFemaleLo
+        length: 11.0
+        pos:
+        - 0
+        - -6.8
+        - -0.8
+        heading: 100
+        pose: swim
+        beat: 0.4
+      - id: f2
+        model: spermWhaleFemaleLo
+        length: 11.0
+        pos:
+        - 3
+        - -6.0
+        - 0.3999999999999999
+        heading: 140
+        pose: swim
+        beat: 0.4
+      - id: o0
+        model: orcaLo
+        length: 7.0
+        path:
+        - u: 0
+          p:
+          - -20
+          - -7
+          - -16
+        - u: 1
+          p:
+          - -8
+          - -6.6
+          - -8
+      - id: o1
+        model: orcaLo
+        length: 7.0
+        path:
+        - u: 0
+          p:
+          - -14
+          - -8
+          - -12
+        - u: 1
+          p:
+          - -2
+          - -7.6
+          - -4
+      - id: o2
+        model: orcaLo
+        length: 7.0
+        path:
+        - u: 0
+          p:
+          - -8
+          - -7
+          - -8
+        - u: 1
+          p:
+          - 4
+          - -6.6
+          - 0
+      - id: o3
+        model: orcaLo
+        length: 7.0
+        path:
+        - u: 0
+          p:
+          - -2
+          - -8
+          - -4
+        - u: 1
+          p:
+          - 10
+          - -7.6
+          - 4
+      camera:
+      - u: 0
+        pos:
+        - 6
+        - -5
+        - 22
+        look:
+        - 0
+        - -7
+        - 0
+        fov: 44
+      - u: 1
+        pos:
+        - 3
+        - -5.4
+        - 20
+        look:
+        - 0
+        - -7
+        - 0
+        fov: 44
+      gfx:
+      - type: line
+        at: wounded
+        text: One killed; the rest badly wounded
+        hi: wounded
+    cut: One was
+- text: Whalers were a danger of another kind. Logbooks from the North Pacific show that sperm whales in new hunting grounds changed
+    their behaviour fast.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast:
+      - id: w0
+        model: spermWhaleLo
+        length: 16.0
+        path:
+        - u: 0
+          p:
+          - 18
+          - -1.25
+          - -6
+        - u: 1
+          p:
+          - 38
+          - -1.25
+          - -8
+      - id: w1
+        model: spermWhaleLo
+        length: 16.0
+        path:
+        - u: 0
+          p:
+          - 24
+          - -1.25
+          - -13
+        - u: 1
+          p:
+          - 44
+          - -1.25
+          - -15
+      - id: w2
+        model: spermWhaleLo
+        length: 16.0
+        path:
+        - u: 0
+          p:
+          - 30
+          - -1.25
+          - -20
+        - u: 1
+          p:
+          - 50
+          - -1.25
+          - -22
+      camera:
+      - u: 0
+        pos:
+        - -10
+        - 4
+        - 14
+        look:
+        - 16
+        - 1
+        - -8
+        fov: 40
+      - u: 1
+        pos:
+        - -6
+        - 3.6
+        - 12
+        look:
+        - 22
+        - 1
+        - -10
+        fov: 40
+      gfx:
+      - type: line
+        at: another
+        text: A danger of another kind
+        hi: another kind
+      props:
+      - kind: whaleboat
+        id: b1
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 0
+        path:
+        - u: 0
+          p:
+          - 0
+          - 0
+          - 0
+        - u: 1
+          p:
+          - 16
+          - 0
+          - -3
+        stroke: 0.7
+        seed: 1
+      - kind: whaleboat
+        id: b3
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 0
+        path:
+        - u: 0
+          p:
+          - -4
+          - 0
+          - -12
+        - u: 1
+          p:
+          - 12
+          - 0
+          - -16
+        stroke: 0.7
+        seed: 5
+      - kind: blow
+        id: blow-w0
+        'on':
+          actor: w0
+          point: blowhole
+        times:
+        - at: danger
+      - kind: blow
+        id: blow-w2
+        'on':
+          actor: w2
+          point: blowhole
+        times:
+        - at: Whalers
+  - remotion: Shot3D
+    props:
+      env:
+        kind: globe
+        map:
+          pins:
+          - lon: 165.0
+            lat: 40.0
+            at: North
+          zones:
+          - at: hunting
+            lon: 150.0
+            lat: 38.0
+            km: 900
+            color: '#FB9002'
+          - at: grounds
+            lon: -175.0
+            lat: 45.0
+            km: 900
+            color: '#FB9002'
+      cast: []
+      camera:
+      - u: 0
+        over:
+        - 170
+        - 30
+        dist: 26
+        tilt: 30
+        bearing: 0
+        fov: 34
+      - u: 1
+        over:
+        - 175
+        - 38
+        dist: 22
+        tilt: 38
+        bearing: 0
+        fov: 34
+      gfx:
+      - type: tag
+        at: North
+        anchor:
+          geo:
+          - 165.0
+          - 40.0
+          h: 1.4
+        text: North Pacific
+        sub: new hunting grounds
+        dir: ne
+      - type: stamp
+        at: Logbooks
+        text: Whalers' logbooks
+        sub: the North Pacific
+    cut: Logbooks
+- text: Within two years, the share of whales that crews could harpoon fell by 58 percent. Whalers believed the whales were fleeing,
+    especially upwind, or attacking the boats.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id010
+      cast:
+      - id: w0
+        model: spermWhaleLo
+        length: 16.0
+        path:
+        - u: 0
+          p:
+          - -12
+          - -6.0
+          - -4
+        - u: 1
+          p:
+          - -2
+          - -5.6
+          - -3
+      - id: w1
+        model: spermWhaleLo
+        length: 16.0
+        path:
+        - u: 0
+          p:
+          - -7
+          - -7.5
+          - -1
+        - u: 1
+          p:
+          - 3
+          - -7.1
+          - 0
+      - id: w2
+        model: spermWhaleLo
+        length: 16.0
+        path:
+        - u: 0
+          p:
+          - -2
+          - -6.0
+          - 2
+        - u: 1
+          p:
+          - 8
+          - -5.6
+          - 3
+      camera:
+      - u: 0
+        pos:
+        - 0
+        - -4
+        - 24
+        look:
+        - 0
+        - -6
+        - 0
+        fov: 42
+      - u: 1
+        pos:
+        - 2
+        - -4.4
+        - 22
+        look:
+        - 2
+        - -6
+        - 0
+        fov: 42
+      gfx:
+      - type: dim
+        at: two
+        to: 0.38
+      - type: bars
+        at: share
+        title: Whales that crews could harpoon
+        y: 0.18
+        w: 1200
+        max: 100
+        bars:
+        - label: In new hunting grounds
+          value: 100
+          show: 100%
+          at: share
+        - label: Within two years
+          value: 42
+          show: −58%
+          at: '58'
+          hot: true
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast:
+      - id: w0
+        model: spermWhaleLo
+        length: 16.0
+        beat: 1.6
+        path:
+        - u: 0
+          p:
+          - 6
+          - -1.25
+          - -4
+        - u: 1
+          p:
+          - 40
+          - -1.25
+          - -10
+      - id: w1
+        model: spermWhaleLo
+        length: 16.0
+        beat: 1.6
+        path:
+        - u: 0
+          p:
+          - 11
+          - -1.25
+          - -8
+        - u: 1
+          p:
+          - 45
+          - -1.25
+          - -14
+      - id: t
+        model: spermWhale
+        length: 17.0
+        path:
+        - u: 0
+          p:
+          - 40
+          - -0.8
+          - 8
+        - u: 1
+          p:
+          - 12
+          - -0.8
+          - 4
+      camera:
+      - u: 0
+        pos:
+        - -14
+        - 5
+        - 20
+        look:
+        - 12
+        - 1
+        - -2
+        fov: 42
+      - u: 1
+        pos:
+        - -10
+        - 4.6
+        - 18
+        look:
+        - 14
+        - 1
+        - -2
+        fov: 42
+      gfx:
+      - type: tag
+        at: upwind
+        anchor:
+          actor: w0
+          point: back
+        text: Fleeing upwind
+        dir: ne
+        out: attacking
+      - type: tag
+        at: attacking
+        anchor:
+          actor: t
+          point: head
+        text: Or attacking the boats
+        dir: ne
+      props:
+      - kind: whaleboat
+        id: b1
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 0
+        path:
+        - u: 0
+          p:
+          - 0
+          - 0
+          - 2
+        - u: 1
+          p:
+          - 6
+          - 0
+          - 1
+        stroke: 0.7
+        seed: 1
+    cut: Whalers believed
+- chapter: The boats and the count
+  text: The boats left the wreck two days later. They carried hard bread, about 600 pounds by Chase's count, along with water, a musket,
+    and some giant tortoises from the Galapagos. The men chose to sail about 2,000 nautical miles toward South America and passed up
+    the nearer islands.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id009
+      cast: []
+      camera:
+      - u: 0
+        pos:
+        - 20
+        - 7
+        - 40
+        look:
+        - -6
+        - 2
+        - 0
+        fov: 40
+      - u: 1
+        pos:
+        - 16
+        - 6
+        - 36
+        look:
+        - -8
+        - 2
+        - 0
+        fov: 40
+      gfx:
+      - type: chapter
+        at: 0.25
+        n: '06'
+        text: The boats and the count
+      - type: stamp
+        at: later
+        text: Two days later
+        sub: leaving the wreck
+      props:
+      - kind: whaleship
+        id: essex
+        pos:
+        - -34
+        - 0
+        - -30
+        heading: 10
+        impactSide: 1
+        sails: furled
+        boats: 0
+        capsize:
+          at: 0
+          d: 0.5
+          side: -1
+        foam: false
+      - kind: whaleboat
+        id: b1
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 0
+        path:
+        - u: 0
+          p:
+          - -10
+          - 0
+          - -6
+        - u: 1
+          p:
+          - 10
+          - 0
+          - 6
+        sail: true
+        cargo: true
+        crew: 6
+        seed: 1
+      - kind: whaleboat
+        id: b2
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 0
+        path:
+        - u: 0
+          p:
+          - -16
+          - 0
+          - 2
+        - u: 1
+          p:
+          - 4
+          - 0
+          - 14
+        sail: true
+        cargo: true
+        crew: 6
+        seed: 2
+      - kind: whaleboat
+        id: b3
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 0
+        path:
+        - u: 0
+          p:
+          - -20
+          - 0
+          - -14
+        - u: 1
+          p:
+          - 0
+          - 0
+          - -2
+        sail: true
+        cargo: true
+        crew: 6
+        seed: 5
+      enter: dip
+  - remotion: Shot3D
+    props:
+      env: *id009
+      cast: []
+      camera:
+      - u: 0
+        pos:
+        - 3.6
+        - 3.6
+        - 4.8
+        look:
+        - 0.4
+        - 0.5
+        - 0
+        fov: 42
+      - u: 1
+        pos:
+        - 2.8
+        - 3.2
+        - 4.2
+        look:
+        - 0.6
+        - 0.5
+        - 0
+        fov: 42
+      gfx:
+      - type: dim
+        at: bread
+        to: 0.42
+      - type: rows
+        at: bread
+        title: In the boats
+        side: left
+        y: 0.2
+        w: 620
+        rows:
+        - k: Hard bread
+          v: about 600 lb
+          at: '600'
+        - k: Water
+          v: casks
+          at: water
+        - k: A musket
+          v: '1'
+          at: musket
+        - k: Giant tortoises
+          v: from the Galapagos
+          at: tortoises
+          hot: true
+      - type: tag
+        at: tortoises+0.4
+        anchor:
+          prop: b1
+          point: tortoise
+        text: Giant tortoise
+        dir: ne
+      props:
+      - kind: whaleboat
+        id: b1
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 20
+        sail: true
+        cargo: true
+        crew: 5
+        seed: 1
+    cut: They carried
+  - remotion: Shot3D
+    props:
+      env:
+        kind: map
+        map:
+          bbox:
+          - - -155.0
+            - -40.0
+          - - -66.0
+            - 6.0
+          pins:
+          - lon: -119.0
+            lat: -0.67
+            at: chose
+          - lon: -140.0
+            lat: -9.0
+            at: nearer
+            out: islands+1.0
+          - lon: -149.4
+            lat: -17.6
+            at: islands
+            out: islands+1.3
+          - lon: -73.5
+            lat: -33.0
+            at: South
+          routes:
+          - at: sail
+            points:
+            - - -119.0
+              - -0.67
+            - - -118
+              - -14
+            - - -110
+              - -27
+            - - -90
+              - -34
+            - - -73.5
+              - -33.0
+            d: 3.2
+            color: '#FDE302'
+            arc: 0.02
+      cast: []
+      camera:
+      - u: 0
+        over:
+        - -118
+        - -12
+        dist: 120
+        tilt: 56
+        bearing: 0
+        fov: 34
+      - u: 1
+        over:
+        - -108
+        - -18
+        dist: 130
+        tilt: 60
+        bearing: 0
+        fov: 34
+      gfx:
+      - type: tag
+        at: chose
+        anchor:
+          geo:
+          - -119.0
+          - -0.67
+          h: 1.4
+        text: The wreck
+        dir: ne
+      - type: tag
+        at: nearer
+        anchor:
+          geo:
+          - -140.0
+          - -9.0
+          h: 1.4
+        text: Marquesas
+        sub: nearer
+        dir: nw
+        out: islands+1.0
+      - type: tag
+        at: islands
+        anchor:
+          geo:
+          - -149.4
+          - -17.6
+          h: 1.4
+        text: Society Islands
+        sub: nearer
+        dir: nw
+        out: islands+1.3
+      - type: tag
+        at: South
+        anchor:
+          geo:
+          - -73.5
+          - -33.0
+          h: 1.4
+        text: South America
+        dir: nw
+      - type: count
+        at: 2,000
+        to: 2000
+        kicker: nautical miles
+        label: toward South America
+        x: 0.76
+        y: 0.18
+        size: 140
+    cut: The men chose
+- text: Captain Pollard's boat was picked up 117 days after the sinking. Only eight of the men lived. Cabin boy Thomas Nickerson, a
+    teenager, wrote his own account in 1876, and he drew the whale hitting the ship.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: &id015
+        kind: surface
+        sky: dusk
+        swell: 0.35
+        sun:
+        - 0.6
+        - 0.25
+        - 0.75
+      cast: []
+      camera:
+      - u: 0
+        pos:
+        - -30
+        - 6
+        - 30
+        look:
+        - 0
+        - 2
+        - 0
+        fov: 34
+      - u: 1
+        pos:
+        - -24
+        - 5
+        - 26
+        look:
+        - 2
+        - 2
+        - 0
+        fov: 34
+      gfx:
+      - type: count
+        at: '117'
+        to: 117
+        kicker: days after the sinking
+        label: Captain Pollard's boat picked up
+        x: 0.74
+        y: 0.18
+        size: 150
+      props:
+      - kind: whaleboat
+        id: b1
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 0
+        path:
+        - u: 0
+          p:
+          - -4
+          - 0
+          - 0
+        - u: 1
+          p:
+          - 6
+          - 0
+          - -2
+        sail: true
+        crew: 3
+        seed: 1
+  - remotion: Shot3D
+    props:
+      env: *id015
+      cast: []
+      camera:
+      - u: 0
+        pos:
+        - 0
+        - 30
+        - 26
+        look:
+        - 0
+        - 0
+        - 0
+        fov: 40
+      - u: 1
+        pos:
+        - 0
+        - 26
+        - 22
+        look:
+        - 0
+        - 0
+        - 0
+        fov: 40
+      gfx:
+      - type: dim
+        at: eight
+        to: 0.42
+      - type: dots
+        at: eight
+        n: 20
+        cols: 10
+        size: 40
+        gap: 18
+        x: 0.5
+        y: 0.36
+        title: 8 of 20
+        sub: men who lived
+        titleSize: 82
+        lit:
+        - at: eight
+          to: 8
+          d: 1.4
+      props:
+      - kind: whaleboat
+        id: b1
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 40
+        sail: true
+        crew: 3
+        seed: 1
+    cut: Only eight
+  - remotion: Shot3D
+    props:
+      env:
+        kind: sea
+      cast: []
+      camera: []
+      gfx:
+      - type: stamp
+        at: '1876'
+        text: '1876'
+        sub: Thomas Nickerson's own account
+      - type: tag
+        at: drew
+        anchor: *id016
+        text: His drawing
+        sub: the whale hitting the ship
+        dir: nw
+      photo: *id017
+    fallback_visual:
+      remotion: Shot3D
+      props:
+        env: *id007
+        cast:
+        - id: w
+          model: spermWhale
+          length: 17.0
+          path:
+          - u: 0
+            p:
+            - 30
+            - -0.9
+            - 4.5
+          - at: drew
+            p:
+            - 12.5
+            - -0.9
+            - 3.9
+          - u: 1
+            p:
+            - 9.0
+            - -4.4
+            - 2.2
+        camera:
+        - u: 0
+          pos:
+          - 30
+          - 3
+          - 28
+          look:
+          - 10
+          - 3
+          - 0
+          fov: 38
+        - u: 1
+          pos:
+          - 26
+          - 2.6
+          - 25
+          look:
+          - 8
+          - 3
+          - 0
+          fov: 38
+        gfx:
+        - type: stamp
+          at: '1876'
+          text: '1876'
+          sub: Thomas Nickerson's own account
+        props:
+        - kind: whaleship
+          id: essex
+          pos:
+          - 0
+          - 0
+          - 0
+          heading: 0
+          impactSide: 1
+          hits:
+          - at: drew
+    cut: Cabin boy
+- text: Sperm whales paid a far higher price. Historians estimate that whalers killed about 300,000 of them in the 1700s and 1800s.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id013
+      cast:
+      - id: w
+        model: spermWhale
+        length: 16.0
+        shadow: 0.35
+        path:
+        - u: 0
+          p:
+          - -12
+          - -40
+          - 0
+        - u: 1
+          p:
+          - 6
+          - -41
+          - 1
+      camera:
+      - u: 0
+        pos:
+        - -4
+        - -36
+        - 20
+        look:
+        - 0
+        - -40
+        - 0
+        fov: 40
+      - u: 1
+        pos:
+        - 2
+        - -37
+        - 18
+        look:
+        - 3
+        - -40.5
+        - 0
+        fov: 40
+      gfx:
+      - type: line
+        at: price
+        text: A far higher price
+        hi: higher price
+  - remotion: Shot3D
+    props:
+      env: *id018
+      cast:
+      - id: w0
+        model: spermWhaleLo
+        length: 13
+        path:
+        - u: 0
+          p:
+          - -30
+          - -1.2
+          - -18
+        - u: 1
+          p:
+          - -26
+          - -1.2
+          - -17
+      - id: w1
+        model: spermWhaleLo
+        length: 13
+        path:
+        - u: 0
+          p:
+          - -18
+          - -1.2
+          - -18
+        - u: 1
+          p:
+          - -14
+          - -1.2
+          - -17
+      - id: w2
+        model: spermWhaleLo
+        length: 13
+        path:
+        - u: 0
+          p:
+          - -6
+          - -1.2
+          - -18
+        - u: 1
+          p:
+          - -2
+          - -1.2
+          - -17
+      - id: w3
+        model: spermWhaleLo
+        length: 13
+        path:
+        - u: 0
+          p:
+          - 6
+          - -1.2
+          - -18
+        - u: 1
+          p:
+          - 10
+          - -1.2
+          - -17
+      - id: w4
+        model: spermWhaleLo
+        length: 13
+        path:
+        - u: 0
+          p:
+          - 18
+          - -1.2
+          - -18
+        - u: 1
+          p:
+          - 22
+          - -1.2
+          - -17
+      - id: w5
+        model: spermWhaleLo
+        length: 13
+        path:
+        - u: 0
+          p:
+          - 30
+          - -1.2
+          - -18
+        - u: 1
+          p:
+          - 34
+          - -1.2
+          - -17
+      - id: w6
+        model: spermWhaleLo
+        length: 13
+        path:
+        - u: 0
+          p:
+          - -30
+          - -1.2
+          - -6
+        - u: 1
+          p:
+          - -26
+          - -1.2
+          - -5
+      - id: w7
+        model: spermWhaleLo
+        length: 13
+        path:
+        - u: 0
+          p:
+          - -18
+          - -1.2
+          - -6
+        - u: 1
+          p:
+          - -14
+          - -1.2
+          - -5
+      - id: w8
+        model: spermWhaleLo
+        length: 13
+        path:
+        - u: 0
+          p:
+          - -6
+          - -1.2
+          - -6
+        - u: 1
+          p:
+          - -2
+          - -1.2
+          - -5
+      - id: w9
+        model: spermWhaleLo
+        length: 13
+        path:
+        - u: 0
+          p:
+          - 6
+          - -1.2
+          - -6
+        - u: 1
+          p:
+          - 10
+          - -1.2
+          - -5
+      - id: w10
+        model: spermWhaleLo
+        length: 13
+        path:
+        - u: 0
+          p:
+          - 18
+          - -1.2
+          - -6
+        - u: 1
+          p:
+          - 22
+          - -1.2
+          - -5
+      - id: w11
+        model: spermWhaleLo
+        length: 13
+        path:
+        - u: 0
+          p:
+          - 30
+          - -1.2
+          - -6
+        - u: 1
+          p:
+          - 34
+          - -1.2
+          - -5
+      camera:
+      - u: 0
+        pos:
+        - 0
+        - 80
+        - 2
+        look:
+        - 0
+        - 0
+        - 0
+        fov: 44
+      - u: 1
+        pos:
+        - 0
+        - 70
+        - 2
+        look:
+        - 0
+        - 0
+        - 0
+        fov: 44
+      gfx:
+      - type: dim
+        at: estimate
+        to: 0.45
+      - type: count
+        at: 300,000
+        to: 300000
+        kicker: killed by whalers
+        label: in the 1700s and 1800s
+        x: 0.5
+        y: 0.34
+        size: 170
+    cut: Historians
+- text: A count of the catches in the twentieth century adds about 761,000 more. Today the species is listed as Vulnerable to extinction.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id018
+      cast:
+      - id: w0
+        model: spermWhaleLo
+        length: 13
+        path:
+        - u: 0
+          p:
+          - -30
+          - -1.2
+          - -18
+        - u: 1
+          p:
+          - -26
+          - -1.2
+          - -17
+      - id: w1
+        model: spermWhaleLo
+        length: 13
+        path:
+        - u: 0
+          p:
+          - -18
+          - -1.2
+          - -18
+        - u: 1
+          p:
+          - -14
+          - -1.2
+          - -17
+      - id: w2
+        model: spermWhaleLo
+        length: 13
+        path:
+        - u: 0
+          p:
+          - -6
+          - -1.2
+          - -18
+        - u: 1
+          p:
+          - -2
+          - -1.2
+          - -17
+      - id: w3
+        model: spermWhaleLo
+        length: 13
+        path:
+        - u: 0
+          p:
+          - 6
+          - -1.2
+          - -18
+        - u: 1
+          p:
+          - 10
+          - -1.2
+          - -17
+      - id: w4
+        model: spermWhaleLo
+        length: 13
+        path:
+        - u: 0
+          p:
+          - 18
+          - -1.2
+          - -18
+        - u: 1
+          p:
+          - 22
+          - -1.2
+          - -17
+      - id: w5
+        model: spermWhaleLo
+        length: 13
+        path:
+        - u: 0
+          p:
+          - 30
+          - -1.2
+          - -18
+        - u: 1
+          p:
+          - 34
+          - -1.2
+          - -17
+      - id: w6
+        model: spermWhaleLo
+        length: 13
+        path:
+        - u: 0
+          p:
+          - -30
+          - -1.2
+          - -6
+        - u: 1
+          p:
+          - -26
+          - -1.2
+          - -5
+      - id: w7
+        model: spermWhaleLo
+        length: 13
+        path:
+        - u: 0
+          p:
+          - -18
+          - -1.2
+          - -6
+        - u: 1
+          p:
+          - -14
+          - -1.2
+          - -5
+      - id: w8
+        model: spermWhaleLo
+        length: 13
+        path:
+        - u: 0
+          p:
+          - -6
+          - -1.2
+          - -6
+        - u: 1
+          p:
+          - -2
+          - -1.2
+          - -5
+      - id: w9
+        model: spermWhaleLo
+        length: 13
+        path:
+        - u: 0
+          p:
+          - 6
+          - -1.2
+          - -6
+        - u: 1
+          p:
+          - 10
+          - -1.2
+          - -5
+      - id: w10
+        model: spermWhaleLo
+        length: 13
+        path:
+        - u: 0
+          p:
+          - 18
+          - -1.2
+          - -6
+        - u: 1
+          p:
+          - 22
+          - -1.2
+          - -5
+      - id: w11
+        model: spermWhaleLo
+        length: 13
+        path:
+        - u: 0
+          p:
+          - 30
+          - -1.2
+          - -6
+        - u: 1
+          p:
+          - 34
+          - -1.2
+          - -5
+      camera:
+      - u: 0
+        pos:
+        - 0
+        - 70
+        - 2
+        look:
+        - 0
+        - 0
+        - 0
+        fov: 44
+      - u: 1
+        pos:
+        - 0
+        - 60
+        - 2
+        look:
+        - 0
+        - 0
+        - 0
+        fov: 44
+      gfx:
+      - type: dim
+        at: 0.0
+        to: 0.5
+      - type: bars
+        at: count
+        title: Sperm whales killed by whalers
+        y: 0.22
+        w: 1300
+        max: 800000
+        bars:
+        - label: 1700s and 1800s
+          value: 300000
+          show: about 300,000
+          at: count
+        - label: The twentieth century
+          value: 761000
+          show: about 761,000
+          at: 761,000
+          hot: true
+  - remotion: Shot3D
+    props:
+      env: *id010
+      cast:
+      - id: m
+        model: spermWhaleFemale
+        length: 11.0
+        path:
+        - u: 0
+          p:
+          - -8
+          - -7
+          - 0
+        - u: 1
+          p:
+          - 4
+          - -6.6
+          - 0.5
+      - id: c
+        model: spermWhaleFemaleLo
+        length: 4.6
+        path:
+        - u: 0
+          p:
+          - -6
+          - -8.6
+          - 2.2
+        - u: 1
+          p:
+          - 6
+          - -8.2
+          - 2.6
+      camera:
+      - u: 0
+        pos:
+        - 0
+        - -5
+        - 18
+        look:
+        - 0
+        - -7
+        - 0
+        fov: 42
+      - u: 1
+        pos:
+        - 2
+        - -5.4
+        - 16
+        look:
+        - 2
+        - -7
+        - 0
+        fov: 42
+      gfx:
+      - type: stamp
+        at: Vulnerable
+        text: Vulnerable
+        sub: 'to extinction: the IUCN Red List'
+    cut: Today
+- chapter: The answer
+  text: A sperm whale makes the loudest sound of any animal and hunts squid a kilometre down in the dark. Once harpooned, one has been
+    known to smash a whaleboat.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id019
+      cast:
+      - id: w
+        model: spermWhale
+        length: 16.0
+        shadow: 0.5
+        path:
+        - u: 0
+          p:
+          - -10
+          - -1000
+          - 0
+        - u: 1
+          p:
+          - 8
+          - -1001
+          - 1
+      camera:
+      - u: 0
+        pos:
+        - -2
+        - -996
+        - 22
+        look:
+        - 0
+        - -1000
+        - 0
+        fov: 42
+      - u: 1
+        pos:
+        - 3
+        - -997
+        - 20
+        look:
+        - 3
+        - -1000
+        - 0
+        fov: 42
+      gfx:
+      - type: chapter
+        at: 0.25
+        n: '07'
+        text: The answer
+      - type: line
+        at: loudest
+        text: The loudest sound of any animal
+        hi: loudest
+      props:
+      - kind: clicks
+        id: ck
+        'on':
+          actor: w
+          point: nose
+        at: loudest
+        every: 0.7
+        dir:
+        - 1
+        - 0
+        - 0
+        spread: 50
+      enter: dip
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast:
+      - id: w
+        model: spermWhale
+        length: 16.0
+        beat: 2.6
+        amp: 1.1
+        path:
+        - u: 0
+          p:
+          - 6
+          - -1.4
+          - -5
+        - u: 1
+          p:
+          - -2
+          - -1.7
+          - -9
+      camera:
+      - u: 0
+        pos:
+        - 4
+        - 2.2
+        - 8
+        look:
+        - 0
+        - 0.4
+        - -1
+        fov: 42
+      - u: 1
+        pos:
+        - 3
+        - 2.0
+        - 7
+        look:
+        - 0
+        - 0.3
+        - -1
+        fov: 42
+      gfx:
+      - type: line
+        at: smash
+        text: 'Once harpooned: a whaleboat smashed'
+        hi: smash
+      props:
+      - kind: whaleboat
+        id: b
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 10
+        holeAt: smash
+        holeSide: 1
+        harpoon: true
+        throwAt: 0.0
+        target:
+        - 6
+        - -0.5
+        - -5
+        rowing: false
+        oars: true
+        seed: 4
+      - kind: spray
+        id: tail
+        pos:
+        - -1
+        - 0
+        - -7
+        at: smash
+        power: 1.8
+        n: 420
+      shake: 2.5
+    cut: Once harpooned
+- text: Two whaleships, the Essex and the Ann Alexander, are known to have been rammed and sunk by sperm whales. The Ann Alexander went
+    down in 1851, in the same part of the Pacific. Both ships were hunting whales when it happened.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id009
+      cast:
+      - id: w
+        model: spermWhale
+        length: 16.0
+        path:
+        - u: 0
+          p:
+          - 40
+          - -0.7
+          - 4
+        - at: rammed
+          p:
+          - 12.6
+          - -0.7
+          - 3.8
+        - u: 1
+          p:
+          - 9
+          - -4
+          - 2
+      camera:
+      - u: 0
+        pos:
+        - 28
+        - 3.4
+        - 30
+        look:
+        - 8
+        - 3
+        - 0
+        fov: 38
+      - u: 1
+        pos:
+        - 25
+        - 3.2
+        - 27
+        look:
+        - 8
+        - 3
+        - 0
+        fov: 38
+      gfx:
+      - type: versus
+        at: Essex
+        y: 0.12
+        size: 96
+        left:
+          title: '1820'
+          value: Essex
+        right:
+          title: '1851'
+          value: Ann Alexander
+          hot: true
+          at: Ann
+      props:
+      - kind: whaleship
+        id: ship
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 0
+        impactSide: 1
+        sails: top
+        hits:
+        - at: rammed
+        stoveAt: sunk
+      - kind: spray
+        id: imp
+        pos:
+        - 12
+        - 0
+        - 6
+        at: rammed
+        power: 1.2
+        n: 420
+      shake: 1.5
+  - remotion: Shot3D
+    props:
+      env:
+        kind: map
+        map:
+          bbox: *id020
+          pins:
+          - lon: -102.0
+            lat: -5.8
+            at: '1851'
+          - lon: -119.0
+            lat: -0.67
+            at: same
+          - lon: -90.5
+            lat: -0.6
+            at: Pacific
+      cast: []
+      camera:
+      - u: 0
+        over:
+        - -104
+        - -2
+        dist: 160
+        tilt: 62
+        bearing: 0
+        fov: 34
+      - u: 1
+        over:
+        - -106
+        - -2.5
+        dist: 130
+        tilt: 58
+        bearing: 4
+        fov: 34
+      gfx:
+      - type: tag
+        at: '1851'
+        anchor:
+          geo:
+          - -102.0
+          - -5.8
+          h: 1.4
+        text: Ann Alexander
+        sub: '1851'
+        dir: ne
+      - type: tag
+        at: same
+        anchor:
+          geo:
+          - -119.0
+          - -0.67
+          h: 1.4
+        text: Essex
+        sub: '1820'
+        dir: nw
+      - type: tag
+        at: Pacific
+        anchor:
+          geo:
+          - -90.5
+          - -0.6
+          h: 1.4
+        text: Galapagos
+        dir: ne
+      - type: line
+        at: same
+        text: The same part of the Pacific
+        hi: same part
+    cut: The Ann Alexander went
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast:
+      - id: w
+        model: spermWhale
+        length: 16.0
+        amp: 0.3
+        path:
+        - u: 0
+          p:
+          - 10
+          - -0.95
+          - -4
+        - u: 1
+          p:
+          - 17
+          - -0.9
+          - -4.2
+      camera:
+      - u: 0
+        pos:
+        - -6
+        - 3.2
+        - 9
+        look:
+        - 7
+        - 0.4
+        - -2
+        fov: 42
+      - u: 1
+        pos:
+        - -4
+        - 3.0
+        - 8
+        look:
+        - 9
+        - 0.4
+        - -2.4
+        fov: 42
+      gfx:
+      - type: line
+        at: hunting
+        text: Both ships were hunting whales
+        hi: hunting
+      props:
+      - kind: whaleboat
+        id: b1
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 0
+        path:
+        - u: 0
+          p:
+          - 0
+          - 0
+          - 0
+        - u: 1
+          p:
+          - 7
+          - 0
+          - 0.3
+        harpoon: true
+        throwAt: happened
+        target:
+        - 13
+        - -0.2
+        - -3.6
+        stroke: 0.6
+        seed: 3
+    cut: Both ships
+- text: There is a quieter picture of the same animal. Sperm whales rest by hanging upright in the water, heads just under the surface,
+    for ten to fifteen minutes at a time.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id012
+      cast:
+      - id: r0
+        model: spermWhaleFemaleLo
+        length: 10.5
+        pos:
+        - -6.0
+        - -7.64
+        - -3.0
+        heading: 0
+        pitch: 86
+        pose: still
+        bob: 0.15
+      - id: r1
+        model: spermWhaleFemaleLo
+        length: 11.092
+        pos:
+        - 0.61
+        - -7.92
+        - -2.12
+        heading: 30
+        pitch: 86
+        pose: still
+        bob: 0.15
+      - id: r2
+        model: spermWhaleFemaleLo
+        length: 11.684
+        pos:
+        - 7.23
+        - -8.21
+        - -2.45
+        heading: 60
+        pitch: 86
+        pose: still
+        bob: 0.15
+      - id: r3
+        model: spermWhaleFemaleLo
+        length: 10.676
+        pos:
+        - -5.66
+        - -7.72
+        - 3.23
+        heading: 90
+        pitch: 86
+        pose: still
+        bob: 0.15
+      - id: r4
+        model: spermWhaleFemaleLo
+        length: 11.268
+        pos:
+        - 0.96
+        - -8.01
+        - 4.1
+        heading: 120
+        pitch: 86
+        pose: still
+        bob: 0.15
+      - id: r5
+        model: spermWhaleFemaleLo
+        length: 11.86
+        pos:
+        - 6.07
+        - -8.29
+        - 3.78
+        heading: 150
+        pitch: 86
+        pose: still
+        bob: 0.15
+      camera:
+      - u: 0
+        pos:
+        - 0
+        - -6
+        - 26
+        look:
+        - 0
+        - -6
+        - 0
+        fov: 44
+      - u: 1
+        pos:
+        - 3
+        - -5.6
+        - 22
+        look:
+        - 0
+        - -6
+        - 0
+        fov: 44
+      gfx:
+      - type: line
+        at: quieter
+        text: A quieter picture
+        hi: quieter
+  - remotion: Shot3D
+    props:
+      env: *id012
+      cast:
+      - id: r0
+        model: spermWhaleFemaleLo
+        length: 10.5
+        pos:
+        - -6.0
+        - -7.64
+        - -3.0
+        heading: 0
+        pitch: 86
+        pose: still
+        bob: 0.15
+      - id: r1
+        model: spermWhaleFemaleLo
+        length: 11.092
+        pos:
+        - 0.61
+        - -7.92
+        - -2.12
+        heading: 30
+        pitch: 86
+        pose: still
+        bob: 0.15
+      - id: r2
+        model: spermWhaleFemaleLo
+        length: 11.684
+        pos:
+        - 7.23
+        - -8.21
+        - -2.45
+        heading: 60
+        pitch: 86
+        pose: still
+        bob: 0.15
+      - id: r3
+        model: spermWhaleFemaleLo
+        length: 10.676
+        pos:
+        - -5.66
+        - -7.72
+        - 3.23
+        heading: 90
+        pitch: 86
+        pose: still
+        bob: 0.15
+      - id: r4
+        model: spermWhaleFemaleLo
+        length: 11.268
+        pos:
+        - 0.96
+        - -8.01
+        - 4.1
+        heading: 120
+        pitch: 86
+        pose: still
+        bob: 0.15
+      - id: r5
+        model: spermWhaleFemaleLo
+        length: 11.86
+        pos:
+        - 6.07
+        - -8.29
+        - 3.78
+        heading: 150
+        pitch: 86
+        pose: still
+        bob: 0.15
+      camera:
+      - u: 0
+        pos:
+        - -6
+        - -3.5
+        - 14
+        look:
+        - 0
+        - -5
+        - 0
+        fov: 40
+      - u: 1
+        pos:
+        - -3
+        - -3.4
+        - 12
+        look:
+        - 0
+        - -5
+        - 0
+        fov: 40
+      gfx:
+      - type: tag
+        at: upright
+        anchor:
+          actor: r1
+          point: head
+        text: Resting upright
+        sub: heads just under the surface
+        dir: ne
+      - type: timer
+        at: ten
+        from: 600
+        to: 900
+        d: 2.2
+        label: at a time
+        x: 0.92
+        y: 0.12
+    cut: Sperm whales rest
+- text: Once, a research boat came up close to a group of them, and the whales did not react until the boat touched one. They moved
+    away, and within fifteen minutes they were bobbing at the surface again.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: &id021
+        kind: surface
+        sky: day
+        swell: 0.15
+        sun: *id008
+      cast:
+      - id: r0
+        model: spermWhaleFemaleLo
+        length: 10.5
+        pos:
+        - -4.0
+        - -5.19
+        - -3.0
+        heading: 0
+        pitch: 86
+        pose: still
+        bob: 0.15
+      - id: r1
+        model: spermWhaleFemaleLo
+        length: 11.092
+        pos:
+        - 2.62
+        - -5.47
+        - -2.12
+        heading: 30
+        pitch: 86
+        pose: still
+        bob: 0.15
+      - id: r2
+        model: spermWhaleFemaleLo
+        length: 11.684
+        pos:
+        - 9.23
+        - -5.76
+        - -2.45
+        heading: 60
+        pitch: 86
+        pose: still
+        bob: 0.15
+      - id: r3
+        model: spermWhaleFemaleLo
+        length: 10.676
+        pos:
+        - -3.66
+        - -5.27
+        - 3.23
+        heading: 90
+        pitch: 86
+        pose: still
+        bob: 0.15
+      - id: r4
+        model: spermWhaleFemaleLo
+        length: 11.268
+        pos:
+        - 2.96
+        - -5.56
+        - 4.1
+        heading: 120
+        pitch: 86
+        pose: still
+        bob: 0.15
+      - id: r5
+        model: spermWhaleFemaleLo
+        length: 11.86
+        pos:
+        - 8.07
+        - -5.84
+        - 3.78
+        heading: 150
+        pitch: 86
+        pose: still
+        bob: 0.15
+      camera:
+      - u: 0
+        pos:
+        - 14
+        - 7
+        - 22
+        look:
+        - 0
+        - 0
+        - 0
+        fov: 40
+      - u: 1
+        pos:
+        - 11
+        - 6
+        - 19
+        look:
+        - 0
+        - 0
+        - 0
+        fov: 40
+      gfx:
+      - type: tag
+        at: touched
+        anchor:
+          prop: rb
+          point: bow
+        text: The boat touched one
+        dir: ne
+      props:
+      - kind: boat
+        id: rb
+        pos:
+        - -3
+        - 0
+        - -1
+        heading: 20
+        length: 9
+        crew: 3
+  - remotion: Shot3D
+    props:
+      env: *id021
+      cast:
+      - id: r0
+        model: spermWhaleFemaleLo
+        length: 11.0
+        pos:
+        - -8
+        - -1.2
+        - -6
+        heading: 0
+        pose: still
+        bob: 0.35
+      - id: r1
+        model: spermWhaleFemaleLo
+        length: 11.0
+        pos:
+        - -2
+        - -1.2
+        - -6
+        heading: 30
+        pose: still
+        bob: 0.35
+      - id: r2
+        model: spermWhaleFemaleLo
+        length: 11.0
+        pos:
+        - 4
+        - -1.2
+        - -6
+        heading: 60
+        pose: still
+        bob: 0.35
+      - id: r3
+        model: spermWhaleFemaleLo
+        length: 11.0
+        pos:
+        - -8
+        - -1.2
+        - 0
+        heading: 90
+        pose: still
+        bob: 0.35
+      - id: r4
+        model: spermWhaleFemaleLo
+        length: 11.0
+        pos:
+        - -2
+        - -1.2
+        - 0
+        heading: 120
+        pose: still
+        bob: 0.35
+      - id: r5
+        model: spermWhaleFemaleLo
+        length: 11.0
+        pos:
+        - 4
+        - -1.2
+        - 0
+        heading: 150
+        pose: still
+        bob: 0.35
+      camera:
+      - u: 0
+        pos:
+        - 16
+        - 8
+        - 24
+        look:
+        - 0
+        - 0
+        - 0
+        fov: 40
+      - u: 1
+        pos:
+        - 13
+        - 7
+        - 21
+        look:
+        - 0
+        - 0
+        - 0
+        fov: 40
+      gfx:
+      - type: timer
+        at: fifteen
+        from: 0
+        to: 900
+        d: 2.2
+        label: back at the surface within
+        x: 0.92
+        y: 0.12
+      props:
+      - kind: blow
+        id: blow-r0
+        'on':
+          actor: r0
+          point: blowhole
+        times:
+        - at: bobbing
+      - kind: blow
+        id: blow-r4
+        'on':
+          actor: r4
+          point: blowhole
+        times:
+        - at: surface
+    cut: They moved
+- text: By Chase's count, one whale sank one ship in less than ten minutes. People have killed more than a million sperm whales.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id007
+      cast: []
+      camera:
+      - u: 0
+        pos:
+        - 40
+        - 5
+        - 46
+        look:
+        - 0
+        - 1.5
+        - 0
+        fov: 36
+      - u: 1
+        pos:
+        - 34
+        - 4
+        - 42
+        look:
+        - 0
+        - 1
+        - 0
+        fov: 36
+      gfx:
+      - type: line
+        at: one
+        text: One whale, one ship
+        hi: one ship
+      - type: timer
+        at: ten
+        from: 0
+        to: 590
+        d: 2.0
+        label: in less than
+        x: 0.92
+        y: 0.12
+      props:
+      - kind: whaleship
+        id: essex
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 0
+        impactSide: 1
+        sails: top
+        stoveAt: 0.0
+        sink:
+          at: 0
+          d: 14
+          pitch: 9
+          settle: 3.4
+  - remotion: Shot3D
+    props:
+      env: *id010
+      cast:
+      - id: w
+        model: spermWhale
+        length: 16.0
+        path:
+        - u: 0
+          p:
+          - -6
+          - -8
+          - 0
+        - u: 1
+          p:
+          - 16
+          - -9.5
+          - -5
+      camera:
+      - u: 0
+        pos:
+        - -2
+        - -7
+        - 18
+        look:
+        - 0
+        - -8
+        - 0
+        fov: 40
+      - u: 1
+        pos:
+        - 0
+        - -7.4
+        - 21
+        look:
+        - 7
+        - -8.8
+        - -2
+        fov: 40
+      gfx:
+      - type: count
+        at: killed
+        to: 1000000
+        suffix: +
+        kicker: sperm whales killed
+        label: by people
+        x: 0.5
+        y: 0.2
+        size: 150
+    cut: People

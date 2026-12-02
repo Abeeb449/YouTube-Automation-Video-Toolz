@@ -720,7 +720,7 @@ d.P(4, [
 
 # ====================================================================================== 5. WHY DID IT DO IT?
 TWO_BOOKS = [{"kind": "plinth", "id": "p1", "pos": [-0.32, 0, 0], "width": 0.5}, {"kind": "plinth", "id": "p2", "pos": [0.32, 0, 0], "width": 0.5},
-             {"kind": "book", "id": "chase", "pos": [-0.32, 1.06, 0], "title": "NARRATIVE|OF THE|SHIPWRECK|OF THE|WHALE-SHIP|ESSEX", "titleSize": 44,
+             {"kind": "book", "id": "chase", "pos": [-0.32, 1.06, 0], "title": "NARRATIVE|OF THE MOST|EXTRAORDINARY|AND DISTRESSING|SHIPWRECK|OF THE|WHALE-SHIP|ESSEX", "titleSize": 34,
               "author": "Owen Chase", "year": 1821, "cover": "#3b2a1f", "heading": 12, "showAt": "wrote"},
              {"kind": "book", "id": "moby", "pos": [0.32, 1.06, 0], "title": "MOBY-DICK|or,|THE WHALE", "author": "Herman Melville", "year": 1851,
               "cover": "#23384a", "heading": -12, "showAt": "Melville"}]
@@ -983,9 +983,10 @@ THUMBNAIL = {
 d.write(
     thumbnail=THUMBNAIL,
     description=(
-        "On a November morning in 1820 a sperm whale struck the whaleship Essex twice, and she sank in about ten minutes, "
-        "more than 1,500 nautical miles west of the Galapagos. This documentary follows that morning through the first "
-        "mate's own account, and asks what scientists have learned about the animal since: the deepest dives and the "
+        "On a November morning in 1820 a sperm whale struck the whaleship Essex twice. By the first mate's own guess she "
+        "went under about ten minutes after the first blow, more than 1,500 nautical miles west of the Galapagos. This "
+        "documentary follows that morning through his account, and asks what scientists have learned about the animal "
+        "since: the deepest dives and the "
         "loudest clicks of any animal, the giant squid, the family clans of Dominica and their codas, killer whales, the "
         "whalers who killed more than a million sperm whales, and the whales that sleep hanging upright in the sea.\n\n"
         "The animals and ships in this video are 3D models built for it; the drawing of the whale striking the Essex is "
