@@ -5,6 +5,9 @@ description: Use for ANY animal documentary on the faceless channel — land, ai
 
 # Animal Documentary (any species)
 
+The complete production playbook for any niche (stack, workflow, rules, checks, render, mistakes to avoid) is
+`agent/SYSTEM_PROMPT.md`; the quality-check tools are in `tools/` (`tools/README.md`).
+
 This is the general workflow for every video on the channel. Nothing here is specific to one animal; the
 leopard-seal project (`projects/sea-lions-fear-leopard-seals`) is only a worked example. Use the
 `ocean-documentary` skill instead when you want the drawn deep-sea look (flat vector creatures, depth meters, sonar).

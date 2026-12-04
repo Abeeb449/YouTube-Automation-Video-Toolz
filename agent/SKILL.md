@@ -5,6 +5,11 @@ description: Make complete faceless YouTube documentaries on any topic (animals,
 
 # Documentary Video Maker (ytauto)
 
+> **The channel's production standard is `agent/SYSTEM_PROMPT.md`** (live 3D direction built for each script, told
+> narration in the owner's chosen tone, checks with `tools/`, approval before every render). This file is the
+> reference for the older template kit (OceanScene, the infographic templates) and the quick planner path. Where the
+> two differ (voice direction tags, b-roll, shot design), SYSTEM_PROMPT.md is the one to follow.
+
 Free and open source end to end. CPU only, no GPU needed, no paid APIs. Renders locally, in GitHub Codespaces,
 or on free GitHub Actions.
 
