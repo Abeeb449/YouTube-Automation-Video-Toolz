@@ -1,0 +1,61 @@
+Sources for "False Killer Whales Are Way More Terrifying Than You Think"
+As of 4 December 2026. Links as given in the owner's script. Five links could not be
+opened from this computer on 4 December 2026 (two Civil Beat links and the NPR link are
+blocked by the page-fetch policy, the Yahoo link is blocked, and the int-res abstract
+returned 403); they are listed as given and should be re-checked in a live browser.
+
+Read again or added for this version
+1. Robin Baird, 2025: do false killer whales kill other dolphins? (Cascadia Research)
+   https://cascadiaresearch.org/files/Baird_2025_Pseudorca-dolphin-predators_Whalewatcher.pdf
+2. Scripps Institution of Oceanography: video of a false killer whale at a longline
+   https://scripps.ucsd.edu/news/researchers-capture-video-false-killer-whales-encounter-longline
+3. Fader and others, 2021: fish theft in the Hawaii longline fishery (NOAA)
+   https://www.fisheries.noaa.gov/resource/peer-reviewed-research/patterns-depredation-hawaii-deep-set-longline-fishery-informed
+4. Bayless and others, 2017: listening for false killer whales on longlines (NOAA)
+   https://fisheries.noaa.gov/inport/item/32607
+5. Study of fish losses in the Hawaii tuna longline fishery (PMC)
+   https://pmc.ncbi.nlm.nih.gov/articles/PMC10977886
+6. International Whaling Commission journal: how whale-damaged fish look on a hook
+   https://journal.iwc.int/index.php/jcrm/article/download/717/441
+7. Marine Mammal Commission, 2019 meeting: weak hooks and how often they bend
+   https://www.mmc.gov/wp-content/uploads/Odontocete-Fisheries-Interactions-pFKW.pdf
+8. NOAA: Hawaii deep-set longline report 2024, hooks and sets
+   https://www.fisheries.noaa.gov/resource/data/hawaii-deep-set-longline-fishery-quarterly-and-annual-status-report-2024
+   and Nature Index: 400 kilometres or nine days
+   https://www.nature.com/nature-index/topics/l4/depredation-dynamics-in-longline-fisheries
+
+Carried over from the earlier research
+9. NOAA Fisheries: false killer whale species page
+   https://www.fisheries.noaa.gov/species/false-killer-whale
+10. NOAA Fisheries, August 2025: the Hawaiian population is declining
+    https://www.fisheries.noaa.gov/feature-story/endangered-population-false-killer-whales-main-hawaiian-islands-declining
+11. Honolulu Civil Beat, August 2025: trending toward extinction
+    https://www.civilbeat.org/2025/08/report-hawai%CA%BBis-false-killer-whales-trending-toward-extinction/
+12. Insider, via Yahoo: the Costa Rica diver video and Robin Baird on fish sharing
+    https://ca.news.yahoo.com/remarkable-video-showed-false-killer-001451034.html
+13. ORCA: the 1984 Kona encounter
+    https://orca.org.uk/news-blog/orca-altruism
+14. William Drumm, underwater photographer: meeting false killer whales
+    https://williamdrumm.com/blog/ocean-creatures/false-killer-whales/
+15. Harnish and others, 2024: fishing injuries on Hawaiian false killer whales
+    https://int-res.com/abstracts/esr/v55/p273-293
+16. Honolulu Civil Beat: 44 of 153 whales injured by fishing gear
+    https://www.civilbeat.org/?p=1686197
+17. Badger and others, 2025: decline of the Hawaiian population
+    https://pacificwhale.org/wp-content/uploads/2025/08/Badger_etal_2025_Jens-Currie.pdf
+18. Marine Mammal Commission: Hawaiian false killer whales
+    https://www.mmc.gov/priority-topics/species-of-concern/main-hawaiian-islands-insular-population-of-false-killer-whales/
+19. NPR: the Tasmania stranding, February 2025
+    https://www.npr.org/2025/02/19/g-s1-49629/killer-whales-stranded-australia-tasmania
+20. Smithsonian Magazine: the Tasmania stranding
+    https://www.smithsonianmag.com/smart-news/pod-of-157-false-killer-whales-stranded-on-a-tasmania-beach-could-not-be-rescued-wildlife-officials-say-180986093/
+21. Wikipedia: false killer whale (speed and dive depth cross-check)
+    https://en.wikipedia.org/wiki/False_killer_whale
+
+Music (Kevin MacLeod, incompetech.com, CC BY 4.0; see project music credits)
+- Darkest Child - https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100783
+- Ghostpocalypse - 6 Crossing the Threshold - https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100663
+- Long Note Two - https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100420
+
+Thumbnail photo: U.S. Navy, Wikimedia Commons (public domain)
+- https://commons.wikimedia.org/wiki/File:False_killer_whale.jpg
