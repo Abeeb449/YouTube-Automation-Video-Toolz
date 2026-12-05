@@ -79,6 +79,8 @@ def main() -> None:
             if voice.get("check_words"):
                 h = tts.heard_words(p)
                 said = tts.said_share(text, h) if h else 1.0
+                if h and tts.word_faults(text, h):          # a dropped or garbled word fails the take
+                    said = min(said, tts.SAID_MIN - 0.02)
             return took / exp, tts.longest_pause(p), off, swing, said
 
         def good(m):

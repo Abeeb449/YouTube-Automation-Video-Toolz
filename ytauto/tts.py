@@ -123,6 +123,9 @@ def narration_inputs(text: str, voice: dict, st: dict) -> tuple[str, dict, dict]
         voice.setdefault("max_pause", 0.20)          # inside a sentence: a breath at a comma, never a pause
         voice.setdefault("sentence_pause", 0.70)     # between sentences
         voice["trim"] = "told-v2"
+        # voice.level (optional): the share of the rise and fall kept (1 = as recorded, 0.3 = level, 0.15 = almost
+        # flat); voice.even_loudness: the loudness evened inside each passage. Both are applied to the recorded
+        # takes (level_voice), so changing them never records anything again.
         voice["fallback"] = None                     # one voice from the first word to the last: if it cannot record,
         #                                              the narration stops rather than fill in with another voice
         st["sentence_gap"] = float(voice["sentence_pause"])   # between two takes of one paragraph
@@ -379,6 +382,50 @@ def said_share(sentence: str, heard: list[dict]) -> float:
     b = [x for x in (_norm(w["text"]) for w in heard) if x]
     # a number can be one word in the script and two when heard ("1,110" / "1 110"): compared as one run of letters
     return difflib.SequenceMatcher(None, "".join(a), "".join(b), autojunk=False).ratio() if a and b else 0.0
+
+
+def _soundex(w: str) -> str:
+    codes = {**dict.fromkeys("bfpv", "1"), **dict.fromkeys("cgjkqsxz", "2"), **dict.fromkeys("dt", "3"), "l": "4",
+             **dict.fromkeys("mn", "5"), "r": "6"}
+    w = "".join(ch for ch in w.lower() if ch.isalpha())
+    if not w:
+        return ""
+    out, last = w[0], codes.get(w[0], "")
+    for ch in w[1:]:
+        c = codes.get(ch, "")
+        if c and c != last:
+            out += c
+        if ch not in "hw":
+            last = c
+    return (out + "000")[:4]
+
+
+def word_faults(sentence: str, heard: list[dict]) -> list[str]:
+    """The words of the text that are not in what was heard: dropped, swallowed into the next word, or said as
+    another word ("pumps" heard as "palms"). Spellings, joined or split compounds ("whaleship" / "whale ship"),
+    plurals and sound-alikes ("rowed" / "rode") are not faults, nor are numbers written one way and said another;
+    extra heard words are judged by said_share."""
+    import difflib
+
+    from .cues import _norm
+    def spoken(t: str) -> str:              # the recogniser writes a spoken "percent" or "per cent" as "%"
+        return re.sub(r"%", " percent ", t)
+    a = [x for x in (_norm(t) for t in spoken(sentence).split()) if x]
+    b = [x for x in (_norm(t) for w in heard for t in spoken(w["text"]).split()) if x]
+    faults = []
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if tag in ("equal", "insert"):
+            continue
+        sa, sb = "".join(a[i1:i2]), "".join(b[j1:j2])
+        if any(ch.isdigit() for ch in sa + sb):
+            continue
+        if tag == "replace":
+            if difflib.SequenceMatcher(None, sa, sb, autojunk=False).ratio() >= 0.8:
+                continue
+            if i2 - i1 == j2 - j1 and all(_soundex(x) == _soundex(y) for x, y in zip(a[i1:i2], b[j1:j2])):
+                continue
+        faults.append(" ".join(a[i1:i2]))
+    return faults
 
 
 def align_words(sentence: str, wav: Path, mode: str = "auto") -> None:
@@ -919,6 +966,9 @@ def speech_seconds(path: Path) -> float:
     return float(idx[-1] - idx[0] + 1) / 100.0
 
 
+SILENCE_DB = -50.0         # quieter than this (on a levelled take) is silence; anything louder joined to speech is speech
+
+
 def tighten(raw: Path, cap: float, long_cap: float | None = None, breaks: int | None = None) -> Path:
     """The same take with no gap longer than `cap` seconds: silence at its start and end is trimmed, and every
     longer silence inside it is cut down to `cap` (the middle of the silence is taken out, never any speech).
@@ -932,7 +982,7 @@ def tighten(raw: Path, cap: float, long_cap: float | None = None, breaks: int | 
     import wave
 
     import numpy as np
-    out = raw.with_name(f"{raw.stem}.s{int(round(cap * 1000))}" + (f"l{int(round(long_cap * 1000))}" if long_cap else "")
+    out = raw.with_name(f"{raw.stem}.t2s{int(round(cap * 1000))}" + (f"l{int(round(long_cap * 1000))}" if long_cap else "")
                         + (f"b{breaks}" if long_cap and breaks is not None else "") + ".wav")
     if out.exists() and out.stat().st_mtime >= raw.stat().st_mtime:
         return out
@@ -945,6 +995,22 @@ def tighten(raw: Path, cap: float, long_cap: float | None = None, breaks: int | 
     speech = _speech_frames(x, sr)
     if speech is None:
         return raw
+    # Only true silence is ever taken out. Any sound joined to the speech (a softly spoken last word such as "at her",
+    # a soft consonant at the end or start of a word) belongs to it, however quiet: before, everything under the
+    # speech detector's -32 dB counted as silence, and soft endings were cut off with the silence after them.
+    fdb = 20 * np.log10(np.sqrt((x[:n * hop].reshape(n, hop) ** 2).mean(axis=1) + 1e-12))
+    sound = fdb > SILENCE_DB
+    i = 0
+    while i < n:
+        if sound[i]:
+            j = i
+            while j < n and sound[j]:
+                j += 1
+            if speech[i:j].any():
+                speech[max(0, i - 2):min(n, j + 2)] = True
+            i = j
+        else:
+            i += 1
     quiet = ~speech
     edge, keep = 3, max(2, int(round(cap * 100)))      # frames kept at the ends / of every inner silence
     fade = int(sr * 0.006)
@@ -1151,6 +1217,76 @@ def settle_pitch(wav: Path, target: float, keep: float = 0.6) -> Path:
     return out
 
 
+def level_voice(wav: Path, home: float, keep: float = 1.0, even: bool = True) -> Path:
+    """A told passage made level: its pitch drawn toward the narrator's home pitch, keeping `keep` of its rise and
+    fall (1 = as recorded, 0.3 = level but still natural, 0.15 = almost flat; sentence ends no longer drop), and its
+    loudness evened inside the passage (so the end of a sentence never fades). The pitch is moved by Praat's
+    overlap-add, like settle_pitch: the speaker's voice, every sound's place in time and the passage's length stay as
+    they are. A derived file beside the take; the take itself is kept. Without the Praat library only the loudness
+    is evened."""
+    out = wav.with_name(f"{wav.stem}.lv{int(round(keep * 100))}{'e' if even else ''}.wav")
+    if out.exists() and out.stat().st_mtime >= wav.stat().st_mtime:
+        return out
+    import numpy as np
+    src = wav
+    tmp = out.with_name(out.stem + ".p.wav")
+    if keep < 0.999 and home:
+        try:
+            import parselmouth
+            from parselmouth.praat import call
+            snd = parselmouth.Sound(str(wav))
+            man = call(snd, "To Manipulation", 0.01, 60, 400)
+            tier = call(man, "Extract pitch tier")
+            call(tier, "Formula", f"{home} * (self / {home}) ^ {max(0.0, keep)}")
+            call([tier, man], "Replace pitch tier")
+            res = call(man, "Get resynthesis (overlap-add)")
+            was, now = float(np.sqrt((snd.values ** 2).mean())), float(np.sqrt((res.values ** 2).mean()))
+            peak = float(abs(res.values).max())
+            if now > 0 and peak > 0:
+                res.values[:] = res.values * min(was / now, 0.98 / peak)
+            res.save(str(tmp), "WAV")
+            src = tmp
+        except Exception as exc:  # noqa: BLE001 — a passage that cannot be levelled keeps its rise and fall
+            warn(f"narration: a passage could not be levelled ({str(exc)[:80]}); its pitch stays as recorded")
+    if even:
+        sr = SAMPLE_RATE
+        x = _decode(src, sr).copy()
+        hop = sr // 100
+        n = len(x) // hop
+        if n > 30:
+            rms = np.sqrt((x[:n * hop].reshape(n, hop) ** 2).mean(axis=1)) + 1e-9
+            db = 20 * np.log10(rms)
+            speech = db > (np.percentile(db, 95) - 30)
+            env = np.full(n, np.nan)
+            half = 17                                  # a 0.35 s window: a word or two
+            for i in range(n):
+                a, b = max(0, i - half), min(n, i + half + 1)
+                sel = speech[a:b]
+                if sel.sum() >= 3:
+                    env[i] = 10 * np.log10(np.mean(rms[a:b][sel] ** 2))
+            if np.isfinite(env).any():
+                target = float(np.nanmedian(env[speech])) if speech.any() else float(np.nanmedian(env))
+                gain = np.where(np.isnan(env), 0.0, np.clip((target - env) * 0.8, -4.0, 7.0))
+                ker = np.hanning(15)
+                gain = np.convolve(gain, ker / ker.sum(), mode="same")      # smooth: the level never pumps
+                g = np.repeat(10 ** (gain / 20), hop)
+                g = np.concatenate([g, np.full(len(x) - len(g), g[-1])])
+                x = x * g
+                x *= min(1.0, 0.98 / max(1e-9, float(np.abs(x).max())))
+        import wave
+        with wave.open(str(out), "wb") as w:
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(sr)
+            w.writeframes((np.clip(x, -1, 1) * 32767.0).astype("<i2").tobytes())
+        tmp.unlink(missing_ok=True)
+    elif src != wav:
+        tmp.replace(out)
+    else:
+        return wav
+    return out
+
+
 def longest_pause(path: Path) -> float:
     """The longest silence inside a recording, in seconds (the quiet at its very start and end does not count)."""
     import subprocess
@@ -1197,7 +1333,12 @@ def guard_take(text: str, voice: dict, raw: Path, tries: int = 4) -> None:
         if not voice.get("check_words"):
             return 1.0
         heard = heard_words(p)
-        return said_share(text, heard) if heard else 1.0
+        if not heard:
+            return 1.0
+        share = said_share(text, heard)
+        # a dropped or garbled word fails the take even when nearly every letter is there ("at her" lost from a
+        # long passage still scores 0.97 on letters)
+        return min(share, SAID_MIN - 0.02) if word_faults(text, heard) else share
 
     def measure(p: Path) -> tuple[float, float, float, float, float]:
         off, swing = 0.0, 0.0             # semitones above/below the narrator's pitch; how far the pitch moves
@@ -1353,8 +1494,9 @@ def _scene_items(text: str, voice: dict, settings: dict, fixed_duration: float |
     phrasing = pol.get("mode") == "phrasing" and pol.get("enabled", True) is not False
     if voice.get("engine") in ("qwen", "chatterbox", "elevenlabs") and (not phrasing or pol.get("merge")):
         items = merge_passages(items)
-    # v8: a told passage's pitch is moved by overlap-add (the voice stays the voice); audio made the earlier way is not reused
-    key = stable_hash("scene-audio-v8" if voice.get("delivery") == "told" else "scene-audio-v7", voice, items, float(settings["sentence_gap"]), fixed_duration,
+    # v8: a told passage's pitch is moved by overlap-add (the voice stays the voice); v9: the pause trimmer keeps every
+    # soft sound joined to the speech (soft last words were cut off before). Audio made the earlier ways is not reused.
+    key = stable_hash("scene-audio-v9" if voice.get("delivery") == "told" else "scene-audio-v7", voice, items, float(settings["sentence_gap"]), fixed_duration,
                       settings["subtitles"]["max_chars"], settings.get("align"),
                       settings.get("voice_polish"), settings.get("pause_scale"),
                       *(["cbox-v2"] if voice.get("engine") == "chatterbox" else []))
@@ -1432,6 +1574,8 @@ def build_scene_audio(text: str, voice: dict, cache: Path, settings: dict, fixed
                    if v.get("max_pause") else polish(raw, pol))
             if v.get("delivery") == "told" and v.get("home_hz") and v.get("settle") is not False:
                 wav = settle_pitch(wav, float(v["home_hz"]))
+            if v.get("delivery") == "told" and (v.get("level") is not None or v.get("even_loudness")):
+                wav = level_voice(wav, float(v.get("home_hz") or 124.0), float(v.get("level", 1.0)), bool(v.get("even_loudness", True)))
             if v.get("tempo") and abs(float(v["tempo"]) - 1.0) > 0.005 and pol.get("enabled") is False:
                 wav = retime(wav, float(v["tempo"]))      # a calmer (or brisker) read, pitch unchanged
         used_fallback = used_fallback or any(raw.parent.glob(f"{raw.stem}*.fallback"))
