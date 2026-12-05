@@ -200,8 +200,10 @@ directing (the narration depends only on the words, not on the shots).
 **Phase 6. Check the direction before the narration exists.** `python tools/frames.py projects/<slug> <dir> all 2 --estimated`
 then `python tools/sheet.py <dir> <dir>/sheet`. Look at every sheet (the checklist in section 11) and fix.
 
-**Phase 7. Tone samples and narration.** Record the opening passage in 3 to 4 tones (`tools/tone_samples.py`), send
-the MP3s to the owner, put the chosen direction in `settings.voice.instruct`, then record everything:
+**Phase 7. Narration.** The channel's voice is already chosen: `settings={"padding": 0.55, "voice":
+dict(CHANNEL_VOICE)}` (Ryan, told, the owner's tone, every passage matched to `voices/ryan-opening`; section 8). Only
+when the owner asks for a new voice: record the opening passage in 3 to 4 tones (`tools/tone_samples.py`), send the
+MP3s, and put the chosen one into `CHANNEL_VOICE` and `voices/` (replacing the old clip). Then record everything:
 `YTAUTO_WHISPER_MODEL=small.en python -m ytauto narrate projects/<slug>` (in the background). Then measure
 (`tools/narration_check.py`, `tools/voice_match.py`), retake what fails (`tools/retake.py`), and repeat until
 every passage passes (section 8). Commit `narration/`.
@@ -247,7 +249,7 @@ SURF = {"kind": "surface", "sky": "day", "swell": 0.3, "sun": SUN}
 d.P(3, [shot(...), shot(..., cut="word")])   # the next 3 sentences are one passage; later shots start on their cut word
 ...
 d.write(thumbnail=THUMBNAIL, description="...", tags=[...],
-        settings={"padding": 0.55, "voice": {"delivery": "told", "instruct": "<the owner's chosen tone>"}})
+        settings={"padding": 0.55, "voice": dict(CHANNEL_VOICE)})   # the channel's voice (section 8)
 ```
 `python projects/<slug>/direct.py` checks that every sentence has a shot and every cue word is in its own passage,
 then writes `script.yaml`. `OUT=<dir>` writes it elsewhere; `SAMPLE=n` writes only the first n passages.
@@ -375,7 +377,13 @@ Whatever you add to the engine is for every video: make it general, document it 
 
 ## 8. Narration
 
-**Settings** (in `direct.py`): `settings={"padding": 0.55, "voice": {"delivery": "told", "instruct": "<tone>", "match": "ryan-opening"}}`.
+**Settings** (in `direct.py`): `settings={"padding": 0.55, "voice": dict(CHANNEL_VOICE)}` (`from ytauto.direct3d import
+CHANNEL_VOICE`, defined in `ytauto/config.py`; the `documentary`, `ocean` and `nature` presets and the `ryan` profile
+carry it too): Qwen3-TTS Ryan, `delivery: told`, the owner's chosen tone in `instruct`, `match: "ryan-opening"`. Use it
+for every video and do not change it per video. `voices/` holds only `ryan-opening.wav`/`.json`, the clip every
+passage is matched to; keep nothing else there. A new voice is the owner's choice (MP3 samples first): replace the
+clip and `CHANNEL_VOICE` together and delete what they replace. Recorded takes live in each project's own
+`.cache/tts` and `narration/`, keyed by the words and the voice settings, so nothing carries from one video to another.
 
 **One voice from the first passage to the last (`voice.match`).** The owner's standard is that every passage sounds
 exactly like one passage they chose (for the sperm whale video, its opening, from "It took about ten minutes" to "with

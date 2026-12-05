@@ -1,6 +1,6 @@
 """How much a recording sounds like the channel's approved narrator, for tools/voice_match.py, retake.py and
-tone_samples.py. The reference defaults to the orca video's narration (its opening passage is the owner's
-"real Ryan"); a project that matches its passages to a clip (settings.voice.match) is measured against that clip;
+tone_samples.py. The reference defaults to the channel's voice (voices/ryan-opening.wav, the passage the owner chose);
+a project that matches its passages to a clip (settings.voice.match) is measured against that clip;
 set YTAUTO_VOICE_REF (a narration/ folder or one .wav) and YTAUTO_VOICE_REF_START (the first words of its opening
 passage) to measure against another approved narration."""
 import os
@@ -9,7 +9,7 @@ import threading
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-REF = os.environ.get("YTAUTO_VOICE_REF", str(REPO / "projects/two-orcas-great-white-coast/narration"))
+REF = os.environ.get("YTAUTO_VOICE_REF", str(REPO / "voices/ryan-opening.wav"))      # the channel's voice
 REF_START = os.environ.get("YTAUTO_VOICE_REF_START", "In May 2017")
 PY = os.environ.get("YTAUTO_QWEN_PYTHON", "/opt/tts-qwen/bin/python")
 

@@ -1,12 +1,8 @@
-# Reference voices for cloning
+# The channel's voice
 
-5-10 s WAV clips that Chatterbox (or Qwen Base) can clone:
-`settings.voice: {engine: chatterbox, reference: voices/<name>.wav}` or
-`python -m ytauto voiceover <project> --engine chatterbox --reference voices/<name>.wav --scenes 8`.
-
-| File | Source |
+| File | What it is |
 |---|---|
-| `qwen-ryan.wav` | Qwen3-TTS CustomVoice speaker "ryan" (Apache-2.0 model output) |
-| `narrator-*.wav` | Invented with Qwen3-TTS VoiceDesign from a text description, not a real person |
+| `ryan-opening.wav` / `.json` | The first two sentences of the opening passage of "Sperm Whales are so Terrifying.... Here's Why?" (Qwen3-TTS speaker Ryan, the owner's chosen tone). The owner chose this passage as the voice of every narration: every passage of every video is matched to its pitch level, rise and fall, pace and even loudness (`settings.voice.match`, `CHANNEL_VOICE` in `ytauto/config.py`). The `.json` holds its words. |
 
-Only add voices you have the rights to: your own recordings or synthetic ones. Never clone a real person without permission.
+Only this clip is kept, so nothing else can find its way into a narration. Replace it only when the owner chooses a new
+voice (from MP3 samples), and send them the new narration as an MP3 before anything is rendered with it.

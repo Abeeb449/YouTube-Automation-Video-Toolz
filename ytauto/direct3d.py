@@ -20,10 +20,12 @@ from pathlib import Path
 
 import yaml
 
+from .config import CHANNEL_VOICE  # noqa: F401  (direct.py files: settings={"voice": dict(CHANNEL_VOICE)})
 from .scriptfmt import parse_script
 from .utils import warn
 
 SENTENCE = re.compile(r'(?<=[.!?])\s+(?=[A-Z"])')
+
 
 
 class Direction:

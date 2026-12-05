@@ -42,9 +42,9 @@ example of it:
 - **One passage, one or more shots, cut on words.** `P(n, [shot, shot, …])` in the project's `direct.py`; later shots
   start on their `cut` word. Check the result with test frames of every shot before a full render.
 - **Graphics in the channel's colours** (`agent/BRAND.md`): white, yellow running into orange, on the picture itself.
-- **Narration:** `settings.voice.delivery: told` (README → Voices): a passage in one take, natural rise and fall, the
-  same register and loudness throughout, and one voice from the first passage to the last (the owner's reference is
-  the opening passage of the orca video). The recordings are never run through anything that changes the voice.
+- **Narration:** `settings={"padding": 0.55, "voice": dict(CHANNEL_VOICE)}` (`ytauto/config.py`; the presets carry it too): Ryan, told, the
+  owner's chosen tone, every passage matched to `voices/ryan-opening` (the opening passage the owner chose), so it is
+  one voice from the first passage to the last. The voice is never changed without the owner hearing an MP3 first.
 - When something is replaced (a model, a voice, a direction), delete what it replaces in the same change.
 
 The planner path below still exists for a quick first cut from a bare script.

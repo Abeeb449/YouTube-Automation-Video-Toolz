@@ -398,8 +398,9 @@ visual:
 ## 5. Voices
 
 **Channel narrator:** `ryan` (Qwen3-TTS speaker Ryan, natural read, no audio watermark) is the default for every
-project. Chatterbox voices are no longer offered because Chatterbox watermarks everything it speaks; the engine and
-the invented reference voices in `voices/` remain available if you set `engine: chatterbox` yourself.
+project, told (`delivery: told`) in the owner's chosen tone, with every passage matched to `voices/ryan-opening` (the
+opening passage the owner chose as the voice of every narration): `CHANNEL_VOICE` in `ytauto/config.py`. That clip is the
+only one kept in `voices/`. Chatterbox is no longer offered because it watermarks everything it speaks.
 
 Narration style: `narration: natural` (default) reads the script as written; `narration: polished` re-records
 sentences with broken words and moves pauses to punctuation.

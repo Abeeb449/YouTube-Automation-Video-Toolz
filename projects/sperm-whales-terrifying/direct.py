@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from ytauto.direct3d import (GLOBE, MAP, Direction, animal, at, cam, chapter, count, follow, geo, line, mcam, note,  # noqa: E402
+from ytauto.direct3d import (CHANNEL_VOICE, GLOBE, MAP, Direction, animal, at, cam, chapter, count, follow, geo, line, mcam, note,  # noqa: E402
                              pin, shot, stamp, tag, title)
 
 d = Direction(__file__)
@@ -996,7 +996,6 @@ d.write(
     tags=["sperm whale", "Physeter macrocephalus", "Essex", "whaleship Essex", "Moby-Dick", "whales", "giant squid",
           "ocean documentary", "animal documentary", "Beast Atlas"],
     # the narrator's tone for this story: the owner heard the opening in four tones and chose this one (quiet suspense)
-    # every passage matched to the opening passage, the voice the owner chose for the whole narration (voices/ryan-opening)
-    settings={"padding": 0.55, "voice": {"delivery": "told", "match": "ryan-opening",
-                                         "instruct": "A gripping true-story documentary narrator: a low, serious voice with quiet suspense and tension. Steady, flowing and natural, at a brisk storytelling pace. Never stretch a word and never pause in the middle of a sentence."}},
+    # the channel's narrator: Ryan, told, the owner's tone, every passage matched to the opening (CHANNEL_VOICE in ytauto/config.py)
+    settings={"padding": 0.55, "voice": dict(CHANNEL_VOICE)},
 )

@@ -98,6 +98,19 @@ class Project:
         return path if path.is_absolute() else (self.root / path)
 
 
+# The channel's narrator, as the owner approved it: Qwen3-TTS Ryan, told delivery, the owner's chosen tone (quiet
+# suspense), every passage matched to voices/ryan-opening (pitch level, rise and fall, pace and even loudness of the
+# opening passage the owner chose). Every new video uses it: the presets below and the "ryan" profile carry it, and direct.py files write
+# settings={"padding": 0.55, "voice": dict(CHANNEL_VOICE)}.
+# Change it only when the owner chooses a new voice (and send them an MP3 first).
+CHANNEL_VOICE = {
+    "delivery": "told",
+    "match": "ryan-opening",
+    "instruct": ("A gripping true-story documentary narrator: a low, serious voice with quiet suspense and tension. Steady, "
+                 "flowing and natural, at a brisk storytelling pace. Never stretch a word and never pause in the middle of a "
+                 "sentence."),
+}
+
 # Style presets: `preset: documentary` at the top of script.yaml. Your own settings override them.
 PRESETS: dict[str, dict] = {
     "documentary": {
@@ -111,7 +124,7 @@ PRESETS: dict[str, dict] = {
         "voice_polish": {"enabled": True, "mode": "phrasing", "retakes": 2, "tempo": 1.0, "target_wpm": 150, "max_tempo": 1.12},
         "voice": {"engine": "qwen", "name": "ryan", "fallback": "kokoro", "fallback_name": "bm_george",
                   "sampling": {"temperature": 0.8, "top_p": 0.95, "subtalker_temperature": 0.8},
-                  "instruct": "auto"},   # narrator direction decided from the script itself (sound_director.py)
+                  **CHANNEL_VOICE},     # the channel's narrator (above)
         "subtitles": {"burn": False},  # key phrases appear as on-screen callouts; full captions go to YouTube as .srt
         "music": {"source": "incompetech", "generate": True, "mood": "mystery", "volume": 0.5, "duck": 0.4},
         "sound": {"drone": 0.0},   # effects come from the script's own words; never transition sounds
@@ -127,7 +140,7 @@ PRESETS: dict[str, dict] = {
         "voice_polish": {"enabled": True, "mode": "phrasing", "retakes": 2, "tempo": 1.0, "target_wpm": 150, "max_tempo": 1.12},
         "voice": {"engine": "qwen", "name": "ryan", "fallback": "kokoro", "fallback_name": "bm_george",
                   "sampling": {"temperature": 0.8, "top_p": 0.95, "subtalker_temperature": 0.8},
-                  "instruct": "auto"},   # narrator direction decided from the script itself (sound_director.py)
+                  **CHANNEL_VOICE},     # the channel's narrator (above)
         "subtitles": {"burn": False},
         "music": {"source": "incompetech", "generate": True, "mood": "wonder", "volume": 0.5, "duck": 0.4},
         "sound": {"drone": 0.0},   # effects come from the script's own words; never transition sounds
@@ -143,7 +156,7 @@ PRESETS: dict[str, dict] = {
         "voice_polish": {"enabled": True, "mode": "phrasing", "retakes": 2, "tempo": 1.0, "target_wpm": 150, "max_tempo": 1.12},
         "voice": {"engine": "qwen", "name": "ryan", "fallback": "kokoro", "fallback_name": "bm_george",
                   "sampling": {"temperature": 0.8, "top_p": 0.95, "subtalker_temperature": 0.8},
-                  "instruct": "auto"},   # narrator direction decided from the script itself (sound_director.py)
+                  **CHANNEL_VOICE},     # the channel's narrator (above)
         "subtitles": {"burn": False},
         "music": {"source": "incompetech", "generate": True, "mood": "wonder", "volume": 0.5, "duck": 0.4},
         "sound": {"drone": 0.0},   # effects come from the script's own words; never transition sounds
@@ -163,14 +176,14 @@ def _deep_merge(base: dict, override: dict) -> dict:
     return out
 
 
-# Named narrator voices, usable in any project: `settings: {voice: deep-british}` or
-# `voice: {profile: deep-british, ...overrides}`, the `voice` input of the GitHub Action, or env YTAUTO_VOICE.
+# Named narrator voices, usable in any project: `settings: {voice: ryan}` or
+# `voice: {profile: ryan, ...overrides}`, the `voice` input of the GitHub Action, or env YTAUTO_VOICE.
 _REPO = Path(__file__).resolve().parents[1]
 VOICE_PROFILES: dict[str, dict] = {
     # Qwen3-TTS (Apache 2.0), built-in speaker; no audio watermark
-    "ryan": {"engine": "qwen", "name": "ryan", "fallback": "kokoro", "fallback_name": "bm_george"},
+    "ryan": {"engine": "qwen", "name": "ryan", "fallback": "kokoro", "fallback_name": "bm_george", **CHANNEL_VOICE},
     # Chatterbox voices were removed from the menu on purpose: Chatterbox stamps every output with Resemble's PerTh
-    # audio watermark. The engine still works if you set it explicitly (engine: chatterbox, reference: voices/…).
+    # audio watermark.
 }
 
 
@@ -228,7 +241,7 @@ def load_project(path: str | Path, overrides: dict | None = None) -> Project:
             raise YtautoError(f"Unknown preset {name!r}. Available: {', '.join(PRESETS)}")
         base = _deep_merge(base, PRESETS[name])
     user = dict(data.get("settings") or {})
-    if isinstance(user.get("voice"), str):          # settings: {voice: deep-british}
+    if isinstance(user.get("voice"), str):          # settings: {voice: ryan}
         user["voice"] = {"profile": user["voice"]}
     settings = _deep_merge(base, user)
     names = [data["preset"]] if isinstance(data.get("preset"), str) else list(data.get("preset") or [])
