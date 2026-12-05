@@ -51,16 +51,20 @@ def _service():
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
 
 
-def _check_status(yt, vid: str, wanted: str) -> str:
-    """The privacy YouTube really gave the video. Uploads through the API from a Google Cloud project that YouTube has
-    not audited are kept private whatever was asked for; this is said plainly instead of being discovered later."""
+def _check_status(yt, vid: str, wanted: str) -> tuple[str, str | None]:
+    """The privacy YouTube really gave the video, and the time it will go public if it is scheduled. Uploads through
+    the API from a Google Cloud project that YouTube has not audited are kept private whatever was asked for; this is
+    said plainly instead of being discovered later. A scheduled video is private until its time by design: it is only
+    wrong when YouTube dropped the publish time."""
     items = yt.videos().list(part="status", id=vid).execute().get("items") or []
-    got = (items[0].get("status") or {}).get("privacyStatus", "unknown") if items else "unknown"
-    if wanted != "private" and got == "private":
+    st = (items[0].get("status") or {}) if items else {}
+    got, at = st.get("privacyStatus", "unknown"), st.get("publishAt")
+    kept_private = got == "private" and (wanted != "scheduled" or not at) and wanted != "private"
+    if kept_private:
         warn(f"YouTube kept the video private although {wanted} was asked for. Videos uploaded through the API from a "
              "Google Cloud project that YouTube has not audited stay private; the project needs YouTube's API audit "
              "(https://support.google.com/youtube/contact/yt_api_form) before uploads can be unlisted, scheduled or public.")
-    return got
+    return got, at
 
 
 def upload(build_dir: Path, privacy: str | None = None, publish_at: str | None = None) -> str:
@@ -103,8 +107,9 @@ def upload(build_dir: Path, privacy: str | None = None, publish_at: str | None =
             log(f"   upload {int(st.progress() * 100)}%")
     vid = resp["id"]
     log(f"Uploaded: https://youtu.be/{vid}")
-    got = _check_status(yt, vid, "scheduled" if when else status["privacyStatus"])
-    log(f"   YouTube status: {got}" + (f", to go public at {when}" if when and got == "private" else ""))
+    got, at = _check_status(yt, vid, "scheduled" if when else status["privacyStatus"])
+    log(f"   YouTube status: {got}" + (f", scheduled by YouTube to go public at {at}" if at else
+                                       (", NOT scheduled (YouTube dropped the publish time)" if when else "")))
 
     if manifest.get("thumbnail"):
         try:
@@ -129,7 +134,7 @@ def upload(build_dir: Path, privacy: str | None = None, publish_at: str | None =
         except Exception as exc:  # noqa: BLE001
             warn(f"could not add to playlist: {exc}")
     (build_dir / "youtube.json").write_text(json.dumps({"id": vid, "url": f"https://youtu.be/{vid}", "privacy": got,
-                                                        **({"publish_at": when} if when else {})}, indent=2))
+                                                        **({"publish_at": at} if at else {})}, indent=2))
     return vid
 
 
@@ -153,7 +158,7 @@ def test_upload(workdir: Path) -> str:
     resp = yt.videos().insert(part="snippet,status", body=body, media_body=MediaFileUpload(str(clip), resumable=True)).execute()
     vid = resp["id"]
     log(f"Test clip uploaded (https://youtu.be/{vid}); the keys work.")
-    got = _check_status(yt, vid, "unlisted")
+    got, _ = _check_status(yt, vid, "unlisted")
     log(f"   YouTube gave it: {got}")
     try:
         yt.videos().delete(id=vid).execute()
