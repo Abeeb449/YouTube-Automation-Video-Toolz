@@ -317,6 +317,8 @@ const Bars: React.FC<{g: Gfx; c: Ctx}> = ({g, c}) => {
   const bars: {label: string; value: number; show?: string; at?: number; u?: number; hot?: boolean}[] = g.bars ?? [];
   const max = g.max ?? Math.max(...bars.map((b) => b.value), 1);
   const W = (g.w ?? 1100) * s;
+  // room beside the longest bar for the longest value ("about 761,000"), so a value never wraps onto two lines
+  const room = Math.max(230, 30 * Math.max(0, ...bars.map((b) => (b.show ?? Math.round(b.value).toLocaleString('en-US')).length))) * s;
   return (
     <div style={{position: 'absolute', left: (g.x ?? 0.5) * c.W - W / 2, top: (g.y ?? 0.34) * c.H, width: W, opacity: 1 - outp, fontFamily: BODY, color: PAPER, textShadow: shadow}}>
       {g.title ? <Rise p={ramp(c.t, t0, 0.5, 'expo')}><div style={{fontFamily: HEAD, fontSize: 58 * s, textTransform: 'uppercase', marginBottom: 26 * s}}>{g.title}</div></Rise> : null}
@@ -328,8 +330,8 @@ const Bars: React.FC<{g: Gfx; c: Ctx}> = ({g, c}) => {
           <div key={i} style={{marginBottom: 30 * s, opacity: on_}}>
             <div style={{fontWeight: 800, fontSize: 24 * s, letterSpacing: '0.16em', textTransform: 'uppercase', marginBottom: 8 * s}}>{b.label}</div>
             <div style={{display: 'flex', alignItems: 'center', gap: 20 * s}}>
-              <div style={{height: 46 * s, width: Math.max(4 * s, (W - 230 * s) * (b.value / max) * p), background: b.hot ? GRAD : 'rgba(247,247,248,0.86)'}} />
-              <div style={{fontFamily: HEAD, fontSize: 60 * s, lineHeight: 1, color: b.hot ? YELLOW : PAPER, fontVariantNumeric: 'tabular-nums'}}>{b.show ?? Math.round(b.value * p).toLocaleString('en-US')}</div>
+              <div style={{height: 46 * s, width: Math.max(4 * s, (W - room) * (b.value / max) * p), background: b.hot ? GRAD : 'rgba(247,247,248,0.86)'}} />
+              <div style={{fontFamily: HEAD, fontSize: 60 * s, lineHeight: 1, color: b.hot ? YELLOW : PAPER, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap'}}>{b.show ?? Math.round(b.value * p).toLocaleString('en-US')}</div>
             </div>
           </div>
         );

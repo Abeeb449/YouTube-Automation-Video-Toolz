@@ -894,11 +894,21 @@ scenes:
             - - -70.1
               - 41.28
             - - -45
-              - 10
-            - - -38
-              - -25
-            - - -62
-              - -58
+              - 12
+            - - -30
+              - 2
+            - - -32
+              - -12
+            - - -40
+              - -27
+            - - -56
+              - -46
+            - - -64
+              - -58.5
+            - - -72
+              - -58.5
+            - - -78
+              - -52
             - - -80
               - -40
             - - -86
@@ -1480,7 +1490,7 @@ scenes:
         heading: 0
         impactSide: 1
         sails: top
-        lowerAt: lowered
+        lowerAt: 0.0
     cut: The crew
 - text: Owen Chase, the first mate, took the second boat and the harpoon. Close to the whales, one rose in front of him, and he struck
     it. The whale thrashed, and its tail smashed a hole in the boat near the waterline.
@@ -2563,7 +2573,7 @@ scenes:
         fov: 46
       gfx:
       - type: line
-        at: rock
+        at: stopped
         text: Stopped as if she had struck a rock
         hi: rock
       props:
@@ -2610,7 +2620,7 @@ scenes:
         fov: 36
       gfx:
       - type: line
-        at: leaf
+        at: shook
         text: She shook for a few seconds like a leaf
         hi: like a leaf
       props:
@@ -2990,12 +3000,12 @@ scenes:
         path:
         - u: 0
           p:
-          - -16
+          - -22
           - -8
           - 0
         - u: 1
           p:
-          - -3.6
+          - -8.4
           - -8
           - 0
       - id: m2
@@ -3005,12 +3015,12 @@ scenes:
         path:
         - u: 0
           p:
-          - 16
+          - 22
           - -8
           - 0.4
         - u: 1
           p:
-          - 3.6
+          - 8.4
           - -8
           - 0.4
       camera:
@@ -3018,7 +3028,7 @@ scenes:
         pos:
         - 0
         - -6
-        - 26
+        - 34
         look:
         - 0
         - -8
@@ -3028,7 +3038,7 @@ scenes:
         pos:
         - 0
         - -6.5
-        - 20
+        - 29
         look:
         - 0
         - -8
@@ -5065,24 +5075,24 @@ scenes:
       camera:
       - u: 0
         pos:
-        - -8
-        - 7
-        - 12
+        - -26
+        - 9
+        - 30
         look:
         - 2
-        - 2.5
+        - 1.5
         - 0
-        fov: 44
+        fov: 40
       - u: 1
         pos:
-        - -6
-        - 6.5
-        - 10
+        - -22
+        - 8
+        - 26
         look:
         - 2
-        - 2.5
+        - 1.5
         - 0
-        fov: 44
+        fov: 40
       gfx:
       - type: dim
         at: steward
@@ -5119,9 +5129,9 @@ scenes:
         stoveAt: 0.0
         sink:
           at: 0
-          d: 14
-          pitch: 9
-          settle: 3.0
+          d: 1
+          pitch: 8
+          settle: 2.4
   - remotion: Shot3D
     props:
       env: *id007
@@ -5630,12 +5640,12 @@ scenes:
         path:
         - u: 0
           p:
-          - -15
+          - -21
           - -8
           - 0
         - u: 1
           p:
-          - -3.8
+          - -8.4
           - -8
           - 0
       - id: m2
@@ -5645,12 +5655,12 @@ scenes:
         path:
         - u: 0
           p:
-          - 15
+          - 21
           - -8
           - 0.4
         - u: 1
           p:
-          - 3.8
+          - 8.4
           - -8
           - 0.4
       camera:
@@ -5658,7 +5668,7 @@ scenes:
         pos:
         - 6
         - -7
-        - 22
+        - 33
         look:
         - 0
         - -8
@@ -5668,7 +5678,7 @@ scenes:
         pos:
         - 3
         - -7
-        - 18
+        - 29
         look:
         - 0
         - -8
@@ -7130,30 +7140,30 @@ scenes:
         model: spermWhaleFemaleLo
         length: 11.0
         pos:
+        - -1.0
+        - -4.4
         - -3
-        - -6.0
-        - -2.0
-        heading: 60
+        heading: 95
         pose: swim
         beat: 0.4
       - id: f1
         model: spermWhaleFemaleLo
         length: 11.0
         pos:
+        - 0.5
+        - -7.1000000000000005
         - 0
-        - -6.8
-        - -0.8
-        heading: 100
+        heading: 101
         pose: swim
         beat: 0.4
       - id: f2
         model: spermWhaleFemaleLo
         length: 11.0
         pos:
+        - 2.0
+        - -9.8
         - 3
-        - -6.0
-        - 0.3999999999999999
-        heading: 140
+        heading: 107
         pose: swim
         beat: 0.4
       - id: o0
@@ -7855,18 +7865,18 @@ scenes:
       camera:
       - u: 0
         over:
-        - -118
-        - -12
-        dist: 120
+        - -114
+        - -14
+        dist: 150
         tilt: 56
         bearing: 0
         fov: 34
       - u: 1
         over:
-        - -108
-        - -18
-        dist: 130
-        tilt: 60
+        - -111
+        - -17
+        dist: 168
+        tilt: 58
         bearing: 0
         fov: 34
       gfx:

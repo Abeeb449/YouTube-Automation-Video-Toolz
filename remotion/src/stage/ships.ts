@@ -673,6 +673,9 @@ export const whaleship = (s: PropSpec, env: Env, dur: number): Prop => {
   const slots = [[0.62, -1], [0.38, -1], [0.14, -1], [0.16, 1]] as [number, number][];
   const bh = boatHull(8.0, 1.8, '#e6e1d4', '#2f5873');
   const lowerAt = when(s.lowerAt, dur);
+  // the three boats go down one after another (1.2 s apart, 3 s each); in a short shot the whole lowering is
+  // quickened so the last boat is in the water at least 0.4 s before the cut
+  const lowerK = Math.min(1, Math.max(0.3, (dur - 0.4 - lowerAt) / 5.4));
   for (let k = 0; k < Math.min(4, nb); k++) {
     const [u, sd] = slots[k];
     const grp = new THREE.Group();
@@ -687,7 +690,7 @@ export const whaleship = (s: PropSpec, env: Env, dur: number): Prop => {
       dv.rotation.x = sd * 0.5;
       g.add(dv);
     }
-    davitBoats.push({grp, y0, delay: k < 3 ? k * 1.2 : 99});
+    davitBoats.push({grp, y0, delay: k < 3 ? k * 1.2 * lowerK : 99});
   }
   // the bow stove in: a black hole at the waterline, planks splintered outward
   const stove = new THREE.Group();
@@ -727,7 +730,7 @@ export const whaleship = (s: PropSpec, env: Env, dur: number): Prop => {
     stove.visible = t > stoveAt;
     if (patch) patch.visible = t > patchAt;
     for (const b of davitBoats) {
-      const k = ramp(t, lowerAt + b.delay, 3.0, 'inOut');
+      const k = ramp(t, lowerAt + b.delay, 3.0 * lowerK, 'inOut');
       b.grp.position.y = b.y0 - (b.y0 - 0.25) * k;
     }
     pumpers.forEach((p, i) => {

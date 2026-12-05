@@ -280,7 +280,7 @@ d.P(2, [
     mapshot(AMERICAS, [place(NANTUCKET, "Nantucket", "Nantucket", "off Massachusetts", "ne"), place(GALAPAGOS, "coast", "Galapagos Islands", None, "nw")],
             mcam((0, NANTUCKET, 90, 60, 0), (0.45, (-78, 10), 160, 58, 0), (1, (-82, -12), 170, 60, 0)),
             [chapter(1, "The morning")],
-            routes=[{"at": "Nantucket", "points": [list(NANTUCKET), [-45, 10], [-38, -25], [-62, -58], [-80, -40], [-86, -10], list(GALAPAGOS)], "d": 3.0,
+            routes=[{"at": "Nantucket", "points": [list(NANTUCKET), [-45, 12], [-30, 2], [-32, -12], [-40, -27], [-56, -46], [-64, -58.5], [-72, -58.5], [-78, -52], [-80, -40], [-86, -10], list(GALAPAGOS)], "d": 3.0,
                      "color": "#FDE302", "arc": 0.02}]),
     shot(SURF, [],
          cam((0, [36, 4, 34], [0, 6, 0], {"fov": 38}), (1, [28, 3.5, 30], [-2, 6, 0], {"fov": 38})),
@@ -329,7 +329,7 @@ d.P(3, [
     shot(SURF, [],
          cam((0, [6, 4, -24], [0, 2, 0], {"fov": 42}), (1, [3, 3.6, -21], [-1, 2, 0], {"fov": 42})),
          [line("lowered", "All three boats lowered", "three boats")],
-         props=[essex(sails="top", lowerAt="lowered")], cut="The crew"),
+         props=[essex(sails="top", lowerAt=0.0)], cut="The crew"),
 ])
 
 d.P(3, [
@@ -441,12 +441,12 @@ d.P(3, [
     # thrown onto their faces; stopped as if on a rock
     shot(SURF, [],
          cam((0, [-6, 6.0, 5], [8, 3.5, 0], {"fov": 46}), (1, [-5, 5.8, 4.5], [8, 3.6, 0], {"fov": 46})),
-         [line("rock", "Stopped as if she had struck a rock", "rock")],
+         [line("stopped", "Stopped as if she had struck a rock", "rock")],
          props=[essex(sails="top", boats=1, deckBoat=True, heading=6, hits=[{"at": 0.05, "power": 1.4}])], shake=4.0, cut="Nearly"),
     # shook like a leaf
     shot(SURF, [],
          cam((0, [44, 5, 50], [2, 7, 0], {"fov": 36}), (1, [40, 4.6, 46], [2, 7, 0], {"fov": 36})),
-         [line("leaf", "She shook for a few seconds like a leaf", "like a leaf")],
+         [line("shook", "She shook for a few seconds like a leaf", "like a leaf")],
          props=[essex(sails="top", boats=1, deckBoat=True, heading=6, hits=[{"at": 0.0, "power": 0.9}])], shake=2.0, cut="Chase wrote"),
 ])
 
@@ -488,8 +488,8 @@ d.P(3, [
           tag("tissue+0.3", at("x", "junk"), "Oil and tissue", "the junk", "se", out="Some"),
           tag("in", at("x", "skull"), "The skull", None, "nw", out="Some")]),
     # a battering ram?
-    shot(OPEN, [sw("m1", [(0, [-16, -8, 0]), (1, [-3.6, -8, 0])], beat=1.6), sw("m2", [(0, [16, -8, 0.4]), (1, [3.6, -8, 0.4])], beat=1.6)],
-         cam((0, [0, -6, 26], [0, -8, 0], {"fov": 40}), (1, [0, -6.5, 20], [0, -8, 0], {"fov": 40})),
+    shot(OPEN, [sw("m1", [(0, [-22, -8, 0]), (1, [-8.4, -8, 0])], beat=1.6), sw("m2", [(0, [22, -8, 0.4]), (1, [8.4, -8, 0.4])], beat=1.6)],
+         cam((0, [0, -6, 34], [0, -8, 0], {"fov": 40}), (1, [0, -6.5, 29], [0, -8, 0], {"fov": 40})),
          [line("ram", "A battering ram?", "battering ram"), tag("when", at("m1", "head"), "Males fighting", "over females", "nw")], cut="Some scientists"),
     # still controversial
     shot(OPEN, [sw("w", [(0, [-2, -6.6, -3]), (1, [5, -7, -4])], heading=20)],
@@ -683,12 +683,12 @@ d.P(2, [
 d.P(3, [
     # save yourselves: what they saved
     shot(SURF, [],
-         cam((0, [-8, 7, 12], [2, 2.5, 0], {"fov": 44}), (1, [-6, 6.5, 10], [2, 2.5, 0], {"fov": 44})),
+         cam((0, [-26, 9, 30], [2, 1.5, 0], {"fov": 40}), (1, [-22, 8, 26], [2, 1.5, 0], {"fov": 40})),
          [dim("steward", 0.3),
           {"type": "rows", "at": "steward", "title": "Saved from the ship", "side": "left", "y": 0.2, "w": 660,
            "rows": [{"k": "Quadrants", "v": "2", "at": "quadrants"}, {"k": "Navigation books", "v": "2", "at": "books"},
                     {"k": "Compasses", "v": "2", "at": "compasses", "hot": True}]}],
-         props=[essex(sails="top", boats=1, deckBoat=True, heading=10, stoveAt=0.0, sink={"at": 0, "d": 14, "pitch": 9, "settle": 3.0})]),
+         props=[essex(sails="top", boats=1, deckBoat=True, heading=10, stoveAt=0.0, sink={"at": 0, "d": 1, "pitch": 8, "settle": 2.4})]),
     # the Essex capsizes
     shot(SURF, [],
          cam((0, [24, 6, 52], [0, 1, 0], {"fov": 36}), (1, [20, 5, 48], [0, 0.5, 0], {"fov": 36})),
@@ -746,8 +746,8 @@ d.P(3, [
                      parts={"spermaceti": {"at": 0.2}, "junk": {"at": 0.2}, "skeleton": {"at": 0.2}})],
          cam((0, [8, 4.6, 14], [3.5, 3, 0], {"fov": 36}), (1, [6, 4.4, 12], [4, 3, 0], {"fov": 36})),
          [line("settled", "Not settled", "settled")]),
-    shot(OPEN, [sw("m1", [(0, [-15, -8, 0]), (1, [-3.8, -8, 0])], beat=1.6), sw("m2", [(0, [15, -8, 0.4]), (1, [3.8, -8, 0.4])], beat=1.6)],
-         cam((0, [6, -7, 22], [0, -8, 0], {"fov": 40}), (1, [3, -7, 18], [0, -8, 0], {"fov": 40})),
+    shot(OPEN, [sw("m1", [(0, [-21, -8, 0]), (1, [-8.4, -8, 0])], beat=1.6), sw("m2", [(0, [21, -8, 0.4]), (1, [8.4, -8, 0.4])], beat=1.6)],
+         cam((0, [6, -7, 33], [0, -8, 0], {"fov": 40}), (1, [3, -7, 29], [0, -8, 0], {"fov": 40})),
          [line("idea", "The battering ram: one idea", "one idea")], cut="The battering"),
     shot(OPEN, family(4, -10, calves=2),
          cam((0, [0, -8, 26], [0, -9, 0], {"fov": 42}), (1, [3, -8, 24], [2, -9, 0], {"fov": 42})),
@@ -799,7 +799,7 @@ d.P(2, [
     shot(AIR, [*marguerite(9), *circling(12, 22, -1.0, turns=0.25)],
          cam((0, [0, 70, 2], [0, 0, 0], {"fov": 44}), (1, [4, 62, 2], [0, 0, 0], {"fov": 44})),
          [tag("circle", at("m0", "head"), "Heads together", "tails out", "ne")]),
-    shot(OPEN, [*[fem(f"f{i}", pos=[-3 + 3 * i, -6 - 0.8 * (i % 2), -2 + 1.2 * i], heading=60 + 40 * i, pose="swim", beat=0.4) for i in range(3)],
+    shot(OPEN, [*[fem(f"f{i}", pos=[-1 + 1.5 * i, -4.4 - 2.7 * i, -3 + 3 * i], heading=95 + 6 * i, pose="swim", beat=0.4) for i in range(3)],
                 *[orca(f"o{i}", [(0, [-20 + 6 * i, -7 - (i % 2), -16 + 4 * i]), (1, [-8 + 6 * i, -6.6 - (i % 2), -8 + 4 * i])]) for i in range(4)]],
          cam((0, [6, -5, 22], [0, -7, 0], {"fov": 44}), (1, [3, -5.4, 20], [0, -7, 0], {"fov": 44})),
          [line("wounded", "One killed; the rest badly wounded", "wounded")], cut="One was"),
@@ -851,7 +851,7 @@ d.P(3, [
          props=[wboat("b1", (0, 0, 0), 20, sail=True, cargo=True, crew=5, seed=1)], cut="They carried"),
     mapshot(S_PACIFIC, [place(WRECK, "chose", "The wreck", None, "ne"), place(MARQUESAS, "passed", "Marquesas", "nearer", "nw"),
                         place(SOCIETY, "nearer", "Society Islands", "nearer", "nw"), place(SOUTH_AMERICA, "South", "South America", None, "nw")],
-            mcam((0, (-118, -12), 120, 56, 0), (1, (-108, -18), 130, 60, 0)),
+            mcam((0, (-114, -14), 150, 56, 0), (1, (-111, -17), 168, 58, 0)),
             [count("2,000", 2000, kicker="nautical miles", label="toward South America", x=0.76, y=0.18, size=140)],
             routes=[{"at": "sail", "points": [list(WRECK), [-118, -14], [-110, -27], [-90, -34], list(SOUTH_AMERICA)], "d": 3.2, "color": "#FDE302", "arc": 0.02}],
             cut="The men chose"),
