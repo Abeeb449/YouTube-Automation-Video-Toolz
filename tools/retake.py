@@ -3,13 +3,17 @@
     python tools/retake.py projects/<slug> 7,15,34 [takes per passage, default 4]
 
 A take is kept when it passes the engine's own take check (natural pace, the narrator's pitch and rise and fall,
-every word said, no stall), sits at a natural pace AS HEARD (0.90-1.10x once the pauses inside sentences are cut, the
-way the narration is made), and among those, sounds most like the approved narrator (tools/voicematch.py). When no
-take passes, the closest one is kept and a dragged take counts as much worse than a slightly brisk one.
+no stall), sits at a natural pace AS HEARD (0.90-1.10x once the pauses inside sentences are cut, the way the narration
+is made), says every word cleanly IN ITS FINISHED FORM (tts.finish_take: trimmed and, with voice.match, matched to the
+chosen passage, exactly what the viewer hears; tts.word_faults), and among those, sounds most like the approved
+narrator (tools/voicematch.py). With voice.match the pitch level and rise and fall do not rule a take out: the match
+sets them. A take with a wrong, dropped or blurred word is never kept while a clean one exists; when none is clean the
+passage is reported as WORD FAULT, so record it again with another SEED_BASE.
 
 The passage's current take is found by the engine's own key (the cache can hold older takes of the same words in
 other tones), its files are removed from the cache and from narration/, and the narration is packed again.
-Env: SEED_BASE (change it for a fresh set of takes), YTAUTO_WHISPER_MODEL=small.en (word check).
+Env: SEED_BASE (change it for a fresh set of takes), YTAUTO_WHISPER_MODEL=medium.en (word check; small.en is quicker
+and less strict).
 Run it in the background: about 1 to 1.5 minutes per take on 4 CPUs. Commit narration/ afterwards.
 """
 import math
@@ -61,6 +65,7 @@ def main() -> None:
         exp = tts.expected_seconds(text)
         target = float(voice.get("pitch_hz") or voice.get("home_hz") or 0)
         told = voice.get("delivery") == "told"
+        matched = bool(told and voice.get("match"))      # pitch level and rise and fall are set by the match
         usual = float(voice.get("pace") or (1.0 if voice.get("reference") else 1.1))
         band = (usual * tts.PACE_BAND[0], usual * tts.PACE_BAND[1]) if voice.get("pace") else (tts.TAKE_BAND[0], tts.TOLD_SLOW if told else tts.TAKE_BAND[1])
         PB = float(voice.get("pitch_band") or tts.PITCH_BAND)
@@ -75,22 +80,30 @@ def main() -> None:
                 tone = tts.voice_tone(p)
                 off, swing = (12 * math.log2(tone[0] / target), tone[1]) if tone else (99.0, 0.0)
             took = tts.speech_seconds(p) if target else tts.ffprobe_duration(p)
-            said = 1.0
-            if voice.get("check_words"):
-                h = tts.heard_words(p)
-                said = tts.said_share(text, h) if h else 1.0
-                if h and tts.word_faults(text, h):          # a dropped or garbled word fails the take
-                    said = min(said, tts.SAID_MIN - 0.02)
-            return took / exp, tts.longest_pause(p), off, swing, said
+            return took / exp, tts.longest_pause(p), off, swing
+
+        def words(c):
+            """(share of the words heard, faults) in the take's finished form: levelled, trimmed, matched."""
+            fin_in = c.with_name(f"{c.stem}.fin.wav")
+            shutil.copyfile(c, fin_in)
+            if voice.get("engine") in ("qwen", "chatterbox") and voice.get("level") is not False:
+                tts.level_take(fin_in)
+            fin = tts.finish_take(fin_in, text, voice)
+            h = tts.heard_words(fin)
+            out = (tts.said_share(text, h), tts.word_faults(text, h, fin)) if h else (1.0, [])
+            for g in c.parent.glob(f"{c.stem}.fin*"):
+                g.unlink(missing_ok=True)
+            return out
 
         def good(m):
-            return band[0] <= m[0] <= band[1] and m[1] <= MP and abs(m[2]) <= PB and smin <= m[3] <= smax and m[4] >= tts.SAID_MIN
+            tone_ok = matched or (abs(m[2]) <= PB and smin <= m[3] <= smax)
+            return band[0] <= m[0] <= band[1] and m[1] <= MP and tone_ok
 
         def score(m):
+            pb, lo, hi = (PB + 3.0, 0.0, smax + 4.0) if matched else (PB, smin, smax)
             return (abs(math.log(max(m[0], 0.05) / usual)) + (1.0 + m[1] if m[1] > MP else 0.0)
-                    + (0.5 * abs(m[2]) if abs(m[2]) > PB else 0.1 * abs(m[2]))
-                    + (0.15 * (m[3] - smax) + 0.3 if m[3] > smax else 0.0) + (0.2 * (smin - m[3]) + 0.3 if m[3] < smin else 0.0)
-                    + (4.0 * (tts.SAID_MIN - m[4]) + 0.5 if m[4] < tts.SAID_MIN else 0.0))
+                    + (0.5 * abs(m[2]) if abs(m[2]) > pb else 0.1 * abs(m[2]))
+                    + (0.15 * (m[3] - hi) + 0.3 if m[3] > hi else 0.0) + (0.2 * (lo - m[3]) + 0.3 if m[3] < lo else 0.0))
 
         cands = [raw.with_name(f"{raw.stem}.cand0.wav")]
         shutil.copyfile(raw, cands[0])
@@ -104,30 +117,34 @@ def main() -> None:
         rows = []
         for c in cands:
             m = measure(c)
+            said, faults = words(c)
+            clean = said >= tts.SAID_MIN and not faults
             s = vm.score(c)
             tw = tts.tighten(c, float(voice.get("max_pause") or 0.2), float(voice.get("sentence_pause") or 0.7),
                              breaks=tts.sentence_breaks(text))
             tp = tts.speech_seconds(tw) / exp
             if tw != c:
                 tw.unlink(missing_ok=True)
-            ok = good(m) and 0.90 <= tp <= 1.10
-            rows.append({"c": c, "good": ok, "sim": s, "tp": tp,
+            ok = clean and good(m) and 0.90 <= tp <= 1.10
+            rows.append({"c": c, "good": ok, "clean": clean, "sim": s, "tp": tp, "faults": faults,
                          "score": score(m) + 4 * abs(math.log(tp)) + (12 * math.log(tp / 1.10) if tp > 1.10 else 0.0)})
             print(f"   {text[:40]!r} {c.name[-9:-4]}: pace {m[0]:.2f} heard {tp:.2f} pitch {m[2]:+.1f} swing {m[3]:.1f} "
-                  f"said {m[4]:.2f} passes {ok} match {s[0]:.3f}", flush=True)
+                  f"words {'clean' if clean else 'FAULT ' + '; '.join(faults)[:80]} passes {ok} match {s[0]:.3f}", flush=True)
         passing = [r for r in rows if r["good"]]
-        best = max(passing, key=lambda r: r["sim"][0]) if passing else min(rows, key=lambda r: r["score"] - 20 * (r["sim"][0] - 0.97))
+        pool = [r for r in rows if r["clean"]] or rows      # a wrong word is never kept while a clean take exists
+        best = max(passing, key=lambda r: r["sim"][0]) if passing else min(pool, key=lambda r: r["score"] - 20 * (r["sim"][0] - 0.97))
         shutil.copyfile(best["c"], raw)
         for c in cands:
             c.unlink(missing_ok=True)
-        report.append((text[:60], best["good"], round(best["sim"][0], 3), round(best["tp"], 2)))
+        report.append((text[:60], "passes" if best["good"] else ("closest" if best["clean"] else "WORD FAULT: " + "; ".join(best["faults"])),
+                       round(best["sim"][0], 3), round(best["tp"], 2)))
         log(f"   kept take {rows.index(best)} of {len(rows)} (match {best['sim'][0]:.3f}, heard pace {best['tp']:.2f}, "
-            f"{'checks pass' if best['good'] else 'closest'}): {text[:60]}")
+            f"{'checks pass' if best['good'] else 'words clean, closest' if best['clean'] else 'WORD FAULT, record again'}): {text[:60]}")
 
     tts.guard_take = choose
     narrate(load_project(str(P), {}), pack=True)
     vm.close()
-    print("\nKEPT (passage, checks pass, match, heard pace):")
+    print("\nKEPT (passage, result, match, heard pace):")
     for r in report:
         print(" ", r)
 

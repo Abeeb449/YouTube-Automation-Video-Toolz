@@ -306,6 +306,27 @@ _whisper_lock = threading.Lock()
 _whisper_failed = False
 
 
+def finish_take(raw: Path, sent: str, v: dict, pol: dict | None = None) -> Path:
+    """A recorded (checked and levelled) take made into what the viewer hears: pauses inside sentences trimmed, then,
+    with voice.match, matched to the narration's chosen passage and trimmed again. tools/retake.py judges candidate
+    takes in this finished form, so a word that only blurs once matched is caught before the take is kept."""
+    pol = pol if pol is not None else {"enabled": False}
+    cut = (lambda w: tighten(w, float(v["max_pause"]), float(v["sentence_pause"]) if v.get("sentence_pause") else None,
+                             breaks=sentence_breaks(sent)))
+    wav = cut(raw) if v.get("max_pause") else polish(raw, pol)
+    anchor = anchor_profile(str(v["match"])) if v.get("delivery") == "told" and v.get("match") else None
+    if anchor:
+        # every passage sounds like the passage chosen as the voice of the narration (voice.match)
+        wav = match_voice(wav, sent, anchor, bool(v.get("even_loudness", True)))
+        if v.get("max_pause"):
+            wav = cut(wav)
+    elif v.get("delivery") == "told" and v.get("home_hz") and v.get("settle") is not False:
+        wav = settle_pitch(wav, float(v["home_hz"]))
+    if v.get("tempo") and abs(float(v["tempo"]) - 1.0) > 0.005 and pol.get("enabled") is False:
+        wav = retime(wav, float(v["tempo"]))      # a calmer (or brisker) read, pitch unchanged
+    return wav
+
+
 def heard_words(wav: Path, mode: str = "auto") -> list[dict] | None:
     """What the recogniser hears in a recording, word by word with times (faster-whisper, MIT). It listens with no
     hint of the text: given the script as a hint it skips or repeats parts of a long passage. Kept beside the
@@ -401,18 +422,28 @@ def _soundex(w: str) -> str:
     return (out + "000")[:4]
 
 
-def word_faults(sentence: str, heard: list[dict]) -> list[str]:
+def word_faults(sentence: str, heard: list[dict], wav: Path | None = None) -> list[str]:
     """The words of the text that are not in what was heard: dropped, swallowed into the next word, or said as
     another word ("pumps" heard as "palms"). Spellings, joined or split compounds ("whaleship" / "whale ship"),
     plurals and sound-alikes ("rowed" / "rode") are not faults, nor are numbers written one way and said another;
-    extra heard words are judged by said_share."""
+    extra heard words are judged by said_share. With `wav`, one word heard as another is listened to again on its own
+    first: the recogniser guesses from the words around it ("a clan with its own dialect of clicks" heard as
+    "cliques"), and a word that is heard as written once cut out of its sentence is not a fault, while a slurred one
+    ("crews" heard as "Groosk") still is."""
     import difflib
 
     from .cues import _norm
     def spoken(t: str) -> str:              # the recogniser writes a spoken "percent" or "per cent" as "%"
         return re.sub(r"%", " percent ", t)
     a = [x for x in (_norm(t) for t in spoken(sentence).split()) if x]
-    b = [x for x in (_norm(t) for w in heard for t in spoken(w["text"]).split()) if x]
+    b, at = [], []                          # heard words, and which heard entry each came from
+    for k, w in enumerate(heard):
+        for t in spoken(w["text"]).split():
+            if _norm(t):
+                b.append(_norm(t))
+                at.append(k)
+    def alike(x: str, y: str) -> bool:
+        return difflib.SequenceMatcher(None, x, y, autojunk=False).ratio() >= 0.8 or _soundex(x) == _soundex(y)
     faults = []
     for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
         if tag in ("equal", "insert"):
@@ -425,8 +456,32 @@ def word_faults(sentence: str, heard: list[dict]) -> list[str]:
                 continue
             if i2 - i1 == j2 - j1 and all(_soundex(x) == _soundex(y) for x, y in zip(a[i1:i2], b[j1:j2])):
                 continue
+            if wav is not None and i2 - i1 == 1 and j2 - j1 == 1 and len(a[i1]) > 2:
+                w = heard[at[j1]]
+                alone = [x for x in (_norm(t) for t in listen_alone(wav, w["start"], w["end"]).split()) if x]
+                if any(alike(a[i1], x) for x in alone):
+                    continue
         faults.append(" ".join(a[i1:i2]))
     return faults
+
+
+def listen_alone(wav: Path, start: float, end: float) -> str:
+    """What the recogniser hears in one stretch of a recording on its own (60 ms either side, padded with silence),
+    without the sentence around it to guess from. Empty when the recogniser is not loaded."""
+    if _whisper_model is None:
+        return ""
+    import subprocess
+
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(wav), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+                         capture_output=True, check=True).stdout
+    audio = np.frombuffer(raw, dtype=np.float32)
+    part = audio[max(0, int((start - 0.06) * 16000)):int((end + 0.06) * 16000)]
+    pad = np.zeros(8000, np.float32)
+    with _whisper_lock:
+        segs, _ = _whisper_model.transcribe(np.concatenate([pad, part, pad]), language="en", beam_size=5,
+                                            vad_filter=False, condition_on_previous_text=False)
+        return " ".join(seg.text.strip() for seg in segs)
 
 
 def align_words(sentence: str, wav: Path, mode: str = "auto") -> None:
@@ -1393,7 +1448,7 @@ def guard_take(text: str, voice: dict, raw: Path, tries: int = 4) -> None:
         share = said_share(text, heard)
         # a dropped or garbled word fails the take even when nearly every letter is there ("at her" lost from a
         # long passage still scores 0.97 on letters)
-        return min(share, SAID_MIN - 0.02) if word_faults(text, heard) else share
+        return min(share, SAID_MIN - 0.02) if word_faults(text, heard, p) else share
 
     def measure(p: Path) -> tuple[float, float, float, float, float]:
         off, swing = 0.0, 0.0             # semitones above/below the narrator's pitch; how far the pitch moves
@@ -1624,20 +1679,7 @@ def build_scene_audio(text: str, voice: dict, cache: Path, settings: dict, fixed
                 for mark in new.parent.glob(new.stem + "*.fallback"):
                     mark.replace(raw.with_suffix(".fallback"))
                 new.replace(raw)
-            wav = (tighten(raw, float(v["max_pause"]), float(v["sentence_pause"]) if v.get("sentence_pause") else None,
-                           breaks=sentence_breaks(sent))
-                   if v.get("max_pause") else polish(raw, pol))
-            anchor = anchor_profile(str(v["match"])) if v.get("delivery") == "told" and v.get("match") else None
-            if anchor:
-                # every passage sounds like the passage chosen as the voice of the narration (voice.match)
-                wav = match_voice(wav, sent, anchor, bool(v.get("even_loudness", True)))
-                if v.get("max_pause"):
-                    wav = tighten(wav, float(v["max_pause"]), float(v["sentence_pause"]) if v.get("sentence_pause") else None,
-                                  breaks=sentence_breaks(sent))
-            elif v.get("delivery") == "told" and v.get("home_hz") and v.get("settle") is not False:
-                wav = settle_pitch(wav, float(v["home_hz"]))
-            if v.get("tempo") and abs(float(v["tempo"]) - 1.0) > 0.005 and pol.get("enabled") is False:
-                wav = retime(wav, float(v["tempo"]))      # a calmer (or brisker) read, pitch unchanged
+            wav = finish_take(raw, sent, v, pol)
         used_fallback = used_fallback or any(raw.parent.glob(f"{raw.stem}*.fallback"))
         d = ffprobe_duration(wav)
         if settings.get("align", "auto") != "off":
