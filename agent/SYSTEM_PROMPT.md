@@ -423,10 +423,18 @@ for 10 minutes of narration; resumable). It stores the pack in `projects/<slug>/
 inside a sentence, pitch, tone movement; flags PAUSE, SLOW, FAST, PITCH, FLAT) and
 `python tools/voice_match.py projects/<slug>` (match to the approved reference; target average about 0.98).
 
-**Retaking.** `SEED_BASE=<new number> python tools/retake.py projects/<slug> 7,15,34 4` records each listed
-passage 4 times and keeps the take that passes every check at a natural pace as heard (0.90-1.10x) and sounds most
-like the reference; when none passes, the closest, with a drag counting far worse than a slightly brisk read. For a
-stubborn passage use 8 takes and a new `SEED_BASE`. Passages full of numbers tend to drag: be patient. Every passage
+**Retaking.** `SEED_BASE=<new number> YTAUTO_WHISPER_MODEL=medium.en python tools/retake.py projects/<slug> 7,15,34 4`
+records each listed passage 4 times and keeps the take that says every word cleanly in its finished form (trimmed and
+matched, exactly as heard: `tts.finish_take`), passes every check at a natural pace as heard (0.90-1.10x) and sounds
+most like the reference; when none passes, the closest clean take, with a drag counting far worse than a slightly
+brisk read. A take with a wrong word is never kept while a clean one exists; a passage the tool reports as
+`WORD FAULT` is recorded again with a new `SEED_BASE`. For a stubborn passage use 6 to 8 takes.
+
+**Finding wrong words.** Transcribe the final narration with Whisper medium.en and compare word by word. Before
+calling a word wrong, listen to it on its own (cut out with 60 ms either side): the recogniser guesses from context
+("a clan with its own dialect of clicks" heard as "cliques"; the same word alone is heard as "clicks"), while a truly
+slurred word stays wrong alone ("crews" heard as "Groosk"). `tts.word_faults(text, heard, wav)` does this itself. A
+short word reduced to another ("whales in new" heard as "whales and new" by three recognisers) is a fault too. Passages full of numbers tend to drag: be patient. Every passage
 must end at the narrator's pitch: a take pitched 6 semitones high cannot be corrected, record it again.
 
 **For the owner.** `python tools/narration_mp3.py projects/<slug> build/<slug>-narration.mp3` and send it. A voice
@@ -539,6 +547,8 @@ shot run to a later cut word.
 | Long pauses in the middle of sentences | the pause trimmer took any silence over 0.42 s for a sentence end | fixed in the engine (it now counts the real sentence breaks); always run `tools/narration_check.py` |
 | Words fell off the end ("pointing at her" lost "at her") | the trimmer treated soft speech under -32 dB as silence | fixed: only true silence (under -50 dB, not joined to speech) is removed |
 | Words slurred or dropped by the voice ("pumps" as "palms", "that crews" skipped) passed the check | the word check compared letters, so two lost words still scored 0.97 | fixed: word-by-word check (`tts.word_faults`) fails the take; transcribe the final narration with Whisper medium.en to find any left |
+| A retake kept a take with a slurred word ("crews" as "grooves") over two clean ones | the clean takes were ruled out for a pitch 3.7 semitones high, which the voice match corrects anyway | fixed: with `voice.match` pitch does not rule a take out, and a wrong word is never kept while a clean take exists |
+| A take passed the word check but the finished passage did not | the check listened to the raw take; a borderline short word ("in") flipped after matching | fixed: `tools/retake.py` checks words in the finished form (`tts.finish_take`) |
 | Passages sounded "more serious, higher" than the opening | takes differed in peaks, rise and fall and pace (20-35 % faster) | `voice.match` to the chosen passage (section 8) |
 | The opening word was dragged | no tone direction; a slow take was accepted | tone samples first; takes over 1.18x natural length are redone; check the first sentence |
 | A whole passage sat 6 semitones high | every take of that line came out high | more takes with a new seed; keep only a take at the narrator's pitch |
