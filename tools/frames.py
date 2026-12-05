@@ -113,6 +113,9 @@ def main() -> None:
         shutil.rmtree(bundle, ignore_errors=True)
         subprocess.run(["npx", "remotion", "bundle", "src/index.ts", f"--out-dir={bundle.resolve()}", "--log=error"], cwd=R, check=True)
     chrome = os.environ.get("YTAUTO_CHROME")
+    if not chrome:      # a Chromium already on the machine (Playwright's), so Remotion does not try to download one
+        found = sorted(Path("/opt/pw-browsers").glob("chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell"))
+        chrome = str(found[-1]) if found else None
 
     def still(job):
         pf, img, frame = job
@@ -123,11 +126,15 @@ def main() -> None:
         r = subprocess.run(cmd, cwd=R, capture_output=True, text=True)
         return None if r.returncode == 0 else f"FAILED {img.name}: {(r.stderr or r.stdout)[-300:]}"
 
+    failed = 0
     with cf.ThreadPoolExecutor(int(os.environ.get("J", "3"))) as ex:
         for res in ex.map(still, jobs):
             if res:
+                failed += 1
                 print(res, flush=True)
-    print(f"done: {len(jobs)} frames in {out}")
+    print(f"done: {len(jobs) - failed} of {len(jobs)} frames in {out}" + (f", {failed} FAILED" if failed else ""))
+    if failed:
+        sys.exit(1)
 
 
 if __name__ == "__main__":
