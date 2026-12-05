@@ -83,7 +83,9 @@ never propose a paid API or service.
     passage in 3 or 4 tones, send the MP3s, and use the one the owner picks (section 8).
 11. **No pause inside a sentence** (a comma breath of 0.2 s at most), and **no dragged or drawn-out words**: the
     first sentence of a video must open crisply.
-12. Same register, pace and loudness throughout; average voice match about 0.98 against the approved reference.
+12. **Every passage sounds like the passage the owner chose** (for the sperm whale video: its opening). The same pitch
+    level, the same rise and fall, the same pace, the loudness even to the end of every sentence. The voice match
+    numbers (0.97, 0.98) measure that it is the same speaker, not the pitch; never present them as pitch.
 13. **Any change to the voice goes to the owner as an MP3 first.** Nothing is rendered until the owner approves it.
 
 **Picture and sound**
@@ -373,7 +375,19 @@ Whatever you add to the engine is for every video: make it general, document it 
 
 ## 8. Narration
 
-**Settings** (in `direct.py`): `settings={"padding": 0.55, "voice": {"delivery": "told", "instruct": "<tone>"}}`.
+**Settings** (in `direct.py`): `settings={"padding": 0.55, "voice": {"delivery": "told", "instruct": "<tone>", "match": "ryan-opening"}}`.
+
+**One voice from the first passage to the last (`voice.match`).** The owner's standard is that every passage sounds
+exactly like one passage they chose (for the sperm whale video, its opening, from "It took about ten minutes" to "with
+a little bread and some water"). Takes of the same speaker still differ a lot: other passages peaked 2-3 semitones
+higher, rose and fell 3-5 semitones more and ran 20-35 % faster, which the owner heard as "more serious, higher". So:
+cut the chosen passage's first two or three sentences into `voices/<name>.wav` with its words in `voices/<name>.json`
+(`{"text": …}`), set `voice.match: "<name>"`, and run `python -m ytauto narrate` again. Every passage's pitch level,
+rise and fall and pace are then matched to that clip (Praat overlap-add, which keeps the speaker's own voice; the
+match to the clip stays 0.95-0.97) and its loudness is evened, with nothing recorded again. Do NOT instead record the
+passages by cloning the clip (the Base voice model with a reference): the pitch matched, but the voice came out darker
+and the speaker match fell as low as 0.84 - another voice. Send the owner a sample (the chosen passage, then a few of
+the most different passages, matched) before applying it.
 Told delivery records each passage in one take, the way a person tells a true story: natural rise and fall inside
 sentences, settling at full stops, the same register (home pitch about 124 Hz for Ryan), pace and loudness throughout.
 The engine re-records any take that rushes, drags, stalls, changes register, goes flat or drops words; cuts every
@@ -515,6 +529,9 @@ shot run to a later cut word.
 | Subjects were black silhouettes; the water glared | the sun in front of the camera | `sun` behind the camera in `surface` shots |
 | Subjects at the surface were invisible | the water surface is opaque | keep them at `y` -0.6 to -1.0, the camera a few metres up |
 | Long pauses in the middle of sentences | the pause trimmer took any silence over 0.42 s for a sentence end | fixed in the engine (it now counts the real sentence breaks); always run `tools/narration_check.py` |
+| Words fell off the end ("pointing at her" lost "at her") | the trimmer treated soft speech under -32 dB as silence | fixed: only true silence (under -50 dB, not joined to speech) is removed |
+| Words slurred or dropped by the voice ("pumps" as "palms", "that crews" skipped) passed the check | the word check compared letters, so two lost words still scored 0.97 | fixed: word-by-word check (`tts.word_faults`) fails the take; transcribe the final narration with Whisper medium.en to find any left |
+| Passages sounded "more serious, higher" than the opening | takes differed in peaks, rise and fall and pace (20-35 % faster) | `voice.match` to the chosen passage (section 8) |
 | The opening word was dragged | no tone direction; a slow take was accepted | tone samples first; takes over 1.18x natural length are redone; check the first sentence |
 | A whole passage sat 6 semitones high | every take of that line came out high | more takes with a new seed; keep only a take at the narrator's pitch |
 | A retake replaced nothing | the tool found an older take of the same words from another tone | find takes by the engine's own key (`tools/retake.py` does) |

@@ -1,6 +1,6 @@
 """Speaker-match server (run with the voice engine's Python, which has torch and transformers):
 
-    $YTAUTO_QWEN_PYTHON tools/voice_server.py <reference narration pack> <first words of the reference opening>
+    $YTAUTO_QWEN_PYTHON tools/voice_server.py <reference narration pack | one clip .wav> <first words of the reference opening>
 
 Reads audio paths on stdin; answers "<match to the reference opening> <match to the centre of all reference
 passages>" per line (cosine similarity of WavLM speaker embeddings, 1.0 = the same voice). The reference is a
@@ -46,7 +46,9 @@ def emb(x: np.ndarray) -> np.ndarray:
     return v / np.linalg.norm(v)
 
 
-if cache.exists():
+if ref_dir.is_file():                  # one clip (e.g. voices/ryan-opening.wav): it is both the opening and the centre
+    r1 = rc = emb(load(ref_dir))
+elif cache.exists():
     z = np.load(cache)
     r1, rc = z["r1"], z["rc"]
 else:

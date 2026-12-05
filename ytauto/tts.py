@@ -123,9 +123,10 @@ def narration_inputs(text: str, voice: dict, st: dict) -> tuple[str, dict, dict]
         voice.setdefault("max_pause", 0.20)          # inside a sentence: a breath at a comma, never a pause
         voice.setdefault("sentence_pause", 0.70)     # between sentences
         voice["trim"] = "told-v2"
-        # voice.level (optional): the share of the rise and fall kept (1 = as recorded, 0.3 = level, 0.15 = almost
-        # flat); voice.even_loudness: the loudness evened inside each passage. Both are applied to the recorded
-        # takes (level_voice), so changing them never records anything again.
+        # voice.match (optional): a clip in voices/ (with its words in a .json beside it) whose pitch level, rise and
+        # fall and pace every passage is matched to, e.g. "ryan-opening", the opening passage the owner chose as the
+        # voice of the whole narration; voice.even_loudness (default on with match): the loudness evened inside each
+        # passage. Applied to the recorded takes (match_voice), so it never records anything again.
         voice["fallback"] = None                     # one voice from the first word to the last: if it cannot record,
         #                                              the narration stops rather than fill in with another voice
         st["sentence_gap"] = float(voice["sentence_pause"])   # between two takes of one paragraph
@@ -863,8 +864,8 @@ def _num_words(n: int) -> str:
     return "x" * (len(str(n)) * 4)
 
 
-def expected_seconds(text: str) -> float:
-    """About how long a narrator takes to say this (figures counted as the words they are spoken as)."""
+def spoken_text(text: str) -> str:
+    """The text as it is spoken: figures as words ("1,500" → "one thousand five hundred", years as years)."""
     t = re.sub(r"\[[^\]]*\]", " ", text)
     t = re.sub(r"(\d),(\d{3})", r"\1\2", t)
     t = re.sub(r"(\d+)\.(\d+)", lambda m: _num_words(int(m.group(1))) + " point " + " ".join(_ONES[int(c)] for c in m.group(2)), t)
@@ -876,7 +877,17 @@ def expected_seconds(text: str) -> float:
         return _num_words(y // 100) + " " + (_num_words(y % 100) if y % 100 else "hundred")
     t = re.sub(r"\b(1[1-9]\d\d|20\d\d)\b", year, t)
     t = re.sub(r"\d+", lambda m: _num_words(int(m.group(0))), t)
-    return 0.45 + len(re.sub(r"\s+", " ", t).strip()) / 15.0
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def expected_seconds(text: str) -> float:
+    """About how long a narrator takes to say this (figures counted as the words they are spoken as)."""
+    return 0.45 + len(spoken_text(text)) / 15.0
+
+
+def syllables(text: str) -> int:
+    """About how many syllables the text has when spoken (groups of vowels in each spoken word)."""
+    return sum(max(1, len(re.findall(r"[aeiouy]+", w))) for w in re.findall(r"[a-z']+", spoken_text(text).lower()))
 
 
 TAKE_BAND = (0.86, 1.32)   # a take this much shorter / longer than expected is rushed, dragged, or carries extra sound
@@ -1217,73 +1228,117 @@ def settle_pitch(wav: Path, target: float, keep: float = 0.6) -> Path:
     return out
 
 
-def level_voice(wav: Path, home: float, keep: float = 1.0, even: bool = True) -> Path:
-    """A told passage made level: its pitch drawn toward the narrator's home pitch, keeping `keep` of its rise and
-    fall (1 = as recorded, 0.3 = level but still natural, 0.15 = almost flat; sentence ends no longer drop), and its
-    loudness evened inside the passage (so the end of a sentence never fades). The pitch is moved by Praat's
-    overlap-add, like settle_pitch: the speaker's voice, every sound's place in time and the passage's length stay as
-    they are. A derived file beside the take; the take itself is kept. Without the Praat library only the loudness
-    is evened."""
-    out = wav.with_name(f"{wav.stem}.lv{int(round(keep * 100))}{'e' if even else ''}.wav")
+def voice_profile(path: Path, text: str) -> dict | None:
+    """How a told passage sounds, in the numbers the ear hears most: its pitch level (median, Hz), how far its pitch
+    rises and falls (semitones between its lowest and highest tenth) and its pace (syllables per second of speech)."""
+    import math
+
+    import numpy as np
+    try:
+        import parselmouth
+    except Exception:  # noqa: BLE001
+        return None
+    snd = parselmouth.Sound(str(path)).convert_to_mono()
+    f0 = snd.to_pitch_ac(time_step=0.01, pitch_floor=70, pitch_ceiling=300).selected_array["frequency"]
+    v = f0[f0 > 0]
+    if len(v) < 30:
+        return None
+    return {"hz": float(np.median(v)), "move": 12 * math.log2(float(np.percentile(v, 90)) / float(np.percentile(v, 10))),
+            "sps": syllables(text) / max(0.5, speech_seconds(path))}
+
+
+_ANCHORS: dict = {}
+
+
+def anchor_profile(name: str) -> dict | None:
+    """The profile of the clip every told passage is matched to: voices/<name>.wav with its words in
+    voices/<name>.json (e.g. the opening passage the owner chose: voices/ryan-opening)."""
+    rel = name if "/" in name else f"voices/{name}"
+    if rel not in _ANCHORS:
+        try:
+            meta = json.loads((REPO_ROOT / f"{rel}.json").read_text(encoding="utf-8"))
+            _ANCHORS[rel] = voice_profile(REPO_ROOT / f"{rel}.wav", meta["text"])
+        except Exception as exc:  # noqa: BLE001
+            warn(f"narration: the voice to match ({rel}) could not be read ({str(exc)[:80]}); passages stay as recorded")
+            _ANCHORS[rel] = None
+    return _ANCHORS[rel]
+
+
+def _even_loudness(x, sr: int):
+    """The loudness evened inside a passage, a word or two at a time, so the end of a sentence never fades. Gentle
+    (80 % of the difference, at most +7 / -4 dB) and smoothed, so it never pumps; silence is left alone."""
+    import numpy as np
+    hop = sr // 100
+    n = len(x) // hop
+    if n <= 30:
+        return x
+    rms = np.sqrt((x[:n * hop].reshape(n, hop) ** 2).mean(axis=1)) + 1e-9
+    db = 20 * np.log10(rms)
+    speech = db > (np.percentile(db, 95) - 30)
+    if not speech.any():
+        return x
+    env = np.full(n, np.nan)
+    half = 17                                      # a 0.35 s window: a word or two
+    for i in range(n):
+        a, b = max(0, i - half), min(n, i + half + 1)
+        sel = speech[a:b]
+        if sel.sum() >= 3:
+            env[i] = 10 * np.log10(np.mean(rms[a:b][sel] ** 2))
+    target = float(np.nanmedian(env[speech]))
+    gain = np.where(np.isnan(env), 0.0, np.clip((target - env) * 0.8, -4.0, 7.0))
+    ker = np.hanning(15)
+    gain = np.convolve(gain, ker / ker.sum(), mode="same")
+    g = np.repeat(10 ** (gain / 20), hop)
+    g = np.concatenate([g, np.full(len(x) - len(g), g[-1])])
+    y = x * g
+    return y * min(1.0, 0.98 / max(1e-9, float(np.abs(y).max())))
+
+
+def match_voice(wav: Path, text: str, anchor: dict, even: bool = True) -> Path:
+    """A told passage made to sound like the anchor clip (the passage the owner chose as the voice of the whole
+    narration): its pitch level moved to the anchor's, its rise and fall brought down to the anchor's when it moves
+    more, its pace brought to the anchor's (slowed when it runs faster, by at most 25 %; quickened by at most 8 %), and
+    its loudness evened so sentence ends never fade. Pitch and pace are changed together by Praat's overlap-add, which
+    keeps the speaker's own voice (a speaker-recognition model hears matched passages as the same voice, 0.95-0.97).
+    A derived file beside the take; the take itself is kept."""
+    import wave
+
+    import numpy as np
+    prof = voice_profile(wav, text)
+    if not prof or not anchor:
+        return wav
+    k = min(1.0, anchor["move"] / max(0.1, prof["move"]))
+    dur = max(0.92, min(1.25, prof["sps"] / anchor["sps"]))
+    tag = stable_hash(round(anchor["hz"], 1), round(anchor["move"], 2), round(anchor["sps"], 3), even)[:8]
+    out = wav.with_name(f"{wav.stem}.m{tag}.wav")
     if out.exists() and out.stat().st_mtime >= wav.stat().st_mtime:
         return out
-    import numpy as np
-    src = wav
-    tmp = out.with_name(out.stem + ".p.wav")
-    if keep < 0.999 and home:
-        try:
-            import parselmouth
-            from parselmouth.praat import call
-            snd = parselmouth.Sound(str(wav))
-            man = call(snd, "To Manipulation", 0.01, 60, 400)
-            tier = call(man, "Extract pitch tier")
-            call(tier, "Formula", f"{home} * (self / {home}) ^ {max(0.0, keep)}")
-            call([tier, man], "Replace pitch tier")
-            res = call(man, "Get resynthesis (overlap-add)")
-            was, now = float(np.sqrt((snd.values ** 2).mean())), float(np.sqrt((res.values ** 2).mean()))
-            peak = float(abs(res.values).max())
-            if now > 0 and peak > 0:
-                res.values[:] = res.values * min(was / now, 0.98 / peak)
-            res.save(str(tmp), "WAV")
-            src = tmp
-        except Exception as exc:  # noqa: BLE001 — a passage that cannot be levelled keeps its rise and fall
-            warn(f"narration: a passage could not be levelled ({str(exc)[:80]}); its pitch stays as recorded")
+    import parselmouth
+    from parselmouth.praat import call
+    snd = parselmouth.Sound(str(wav)).convert_to_mono()
+    man = call(snd, "To Manipulation", 0.01, 60, 400)
+    tier = call(man, "Extract pitch tier")
+    call(tier, "Formula", f"{anchor['hz']} * (self / {prof['hz']}) ^ {k}")
+    call([tier, man], "Replace pitch tier")
+    if abs(dur - 1.0) > 0.01:
+        dt = call("Create DurationTier", "pace", snd.xmin, snd.xmax)
+        call(dt, "Add point", snd.xmin, dur)
+        call(dt, "Add point", snd.xmax, dur)
+        call([man, dt], "Replace duration tier")
+    res = call(man, "Get resynthesis (overlap-add)")
+    sr = int(res.sampling_frequency)
+    x = res.values[0].copy()
+    was, now = float(np.sqrt((snd.values ** 2).mean())), float(np.sqrt((x ** 2).mean()))
+    if now > 0:
+        x *= was / now
     if even:
-        sr = SAMPLE_RATE
-        x = _decode(src, sr).copy()
-        hop = sr // 100
-        n = len(x) // hop
-        if n > 30:
-            rms = np.sqrt((x[:n * hop].reshape(n, hop) ** 2).mean(axis=1)) + 1e-9
-            db = 20 * np.log10(rms)
-            speech = db > (np.percentile(db, 95) - 30)
-            env = np.full(n, np.nan)
-            half = 17                                  # a 0.35 s window: a word or two
-            for i in range(n):
-                a, b = max(0, i - half), min(n, i + half + 1)
-                sel = speech[a:b]
-                if sel.sum() >= 3:
-                    env[i] = 10 * np.log10(np.mean(rms[a:b][sel] ** 2))
-            if np.isfinite(env).any():
-                target = float(np.nanmedian(env[speech])) if speech.any() else float(np.nanmedian(env))
-                gain = np.where(np.isnan(env), 0.0, np.clip((target - env) * 0.8, -4.0, 7.0))
-                ker = np.hanning(15)
-                gain = np.convolve(gain, ker / ker.sum(), mode="same")      # smooth: the level never pumps
-                g = np.repeat(10 ** (gain / 20), hop)
-                g = np.concatenate([g, np.full(len(x) - len(g), g[-1])])
-                x = x * g
-                x *= min(1.0, 0.98 / max(1e-9, float(np.abs(x).max())))
-        import wave
-        with wave.open(str(out), "wb") as w:
-            w.setnchannels(1)
-            w.setsampwidth(2)
-            w.setframerate(sr)
-            w.writeframes((np.clip(x, -1, 1) * 32767.0).astype("<i2").tobytes())
-        tmp.unlink(missing_ok=True)
-    elif src != wav:
-        tmp.replace(out)
-    else:
-        return wav
+        x = _even_loudness(x, sr)
+    x *= min(1.0, 0.98 / max(1e-9, float(np.abs(x).max())))
+    with wave.open(str(out), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(sr)
+        w.writeframes((np.clip(x, -1, 1) * 32767.0).astype("<i2").tobytes())
     return out
 
 
@@ -1572,10 +1627,15 @@ def build_scene_audio(text: str, voice: dict, cache: Path, settings: dict, fixed
             wav = (tighten(raw, float(v["max_pause"]), float(v["sentence_pause"]) if v.get("sentence_pause") else None,
                            breaks=sentence_breaks(sent))
                    if v.get("max_pause") else polish(raw, pol))
-            if v.get("delivery") == "told" and v.get("home_hz") and v.get("settle") is not False:
+            anchor = anchor_profile(str(v["match"])) if v.get("delivery") == "told" and v.get("match") else None
+            if anchor:
+                # every passage sounds like the passage chosen as the voice of the narration (voice.match)
+                wav = match_voice(wav, sent, anchor, bool(v.get("even_loudness", True)))
+                if v.get("max_pause"):
+                    wav = tighten(wav, float(v["max_pause"]), float(v["sentence_pause"]) if v.get("sentence_pause") else None,
+                                  breaks=sentence_breaks(sent))
+            elif v.get("delivery") == "told" and v.get("home_hz") and v.get("settle") is not False:
                 wav = settle_pitch(wav, float(v["home_hz"]))
-            if v.get("delivery") == "told" and (v.get("level") is not None or v.get("even_loudness")):
-                wav = level_voice(wav, float(v.get("home_hz") or 124.0), float(v.get("level", 1.0)), bool(v.get("even_loudness", True)))
             if v.get("tempo") and abs(float(v["tempo"]) - 1.0) > 0.005 and pol.get("enabled") is False:
                 wav = retime(wav, float(v["tempo"]))      # a calmer (or brisker) read, pitch unchanged
         used_fallback = used_fallback or any(raw.parent.glob(f"{raw.stem}*.fallback"))

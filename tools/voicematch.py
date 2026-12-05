@@ -1,6 +1,7 @@
 """How much a recording sounds like the channel's approved narrator, for tools/voice_match.py, retake.py and
 tone_samples.py. The reference defaults to the orca video's narration (its opening passage is the owner's
-"real Ryan"); set YTAUTO_VOICE_REF (a narration/ folder) and YTAUTO_VOICE_REF_START (the first words of its opening
+"real Ryan"); a project that matches its passages to a clip (settings.voice.match) is measured against that clip;
+set YTAUTO_VOICE_REF (a narration/ folder or one .wav) and YTAUTO_VOICE_REF_START (the first words of its opening
 passage) to measure against another approved narration."""
 import os
 import subprocess
@@ -11,6 +12,22 @@ REPO = Path(__file__).resolve().parents[1]
 REF = os.environ.get("YTAUTO_VOICE_REF", str(REPO / "projects/two-orcas-great-white-coast/narration"))
 REF_START = os.environ.get("YTAUTO_VOICE_REF_START", "In May 2017")
 PY = os.environ.get("YTAUTO_QWEN_PYTHON", "/opt/tts-qwen/bin/python")
+
+
+def reference_for(project) -> str:
+    """The clip a project's passages are matched to (settings.voice.match, e.g. voices/ryan-opening.wav), when it has
+    one; otherwise the default reference narration."""
+    try:
+        import yaml
+        doc = yaml.safe_load((Path(project) / "script.yaml").read_text(encoding="utf-8"))
+        name = ((doc.get("settings") or {}).get("voice") or {}).get("match")
+        if name and not os.environ.get("YTAUTO_VOICE_REF"):
+            rel = name if "/" in str(name) else f"voices/{name}"
+            if (REPO / f"{rel}.wav").exists():
+                return str(REPO / f"{rel}.wav")
+    except Exception:  # noqa: BLE001
+        pass
+    return REF
 
 
 class VoiceMatch:

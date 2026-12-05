@@ -21,7 +21,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / "tools"))
-from voicematch import VoiceMatch  # noqa: E402
+from voicematch import VoiceMatch, reference_for  # noqa: E402
 
 from ytauto import tts  # noqa: E402
 from ytauto.config import load_project  # noqa: E402
@@ -36,7 +36,7 @@ def main() -> None:
     direct_narration(proj)
     st = proj.settings
     text = proj.scenes[n - 1].text
-    vm = VoiceMatch()
+    vm = VoiceMatch(reference_for(P))
     for name, instruct in tones.items():
         t, v, sst = tts.narration_inputs(text, {**st["voice"], "instruct": instruct or None}, st)
         raw = out / f"{name}.raw.wav"

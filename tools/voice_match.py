@@ -12,7 +12,7 @@ from pathlib import Path
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from voicematch import VoiceMatch  # noqa: E402
+from voicematch import VoiceMatch, reference_for  # noqa: E402
 
 
 def main() -> None:
@@ -21,7 +21,7 @@ def main() -> None:
     norm = lambda s: "".join(c for c in s.lower() if c.isalnum())[:60]  # noqa: E731
     pack = {norm(" ".join(w["text"] for w in json.loads(j.read_text())["words"])): j.with_suffix(".flac")
             for j in (project / "narration").glob("scene_*.json")}
-    vm = VoiceMatch()
+    vm = VoiceMatch(reference_for(project))
     rows = []
     for i, t in enumerate(texts, 1):
         f = pack.get(norm(t))

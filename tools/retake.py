@@ -21,7 +21,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / "tools"))
-from voicematch import VoiceMatch  # noqa: E402
+from voicematch import VoiceMatch, reference_for  # noqa: E402
 
 from ytauto import tts  # noqa: E402
 from ytauto.config import load_project  # noqa: E402
@@ -53,7 +53,7 @@ def main() -> None:
         for g in list(cache.glob(sent + "*")) + list(cache.glob(scene + "*")) + list(pack.glob(scene + "*")):
             g.unlink()
 
-    vm = VoiceMatch()
+    vm = VoiceMatch(reference_for(P))
     report = []
     seed0 = int(os.environ.get("SEED_BASE", "9100"))
 
