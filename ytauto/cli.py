@@ -186,7 +186,7 @@ def cmd_voiceover(a) -> int:
     if a.engine:  # e.g. --engine chatterbox; no silent fallback to another voice when you asked for this one
         over.update(engine=a.engine, fallback=None)
     from .config import VOICE_PROFILES, resolve_voice
-    if a.voice in VOICE_PROFILES:  # a named narrator, e.g. --voice deep-british
+    if a.voice in VOICE_PROFILES:  # a named narrator: --voice ryan (the channel voice)
         over.update(resolve_voice(a.voice))
     elif a.voice:  # try another speaker, e.g. --voice aiden (Qwen: ryan aiden eric dylan serena vivian uncle_fu ono_anna sohee)
         over["name"] = a.voice
@@ -541,7 +541,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("project")
     p.add_argument("--plain", action="store_true", help="force the natural read (settings.narration: natural)")
     p.add_argument("--polished", action="store_true", help="force retakes + pause editing (settings.narration: polished)")
-    p.add_argument("--voice", help="voice profile (ryan, deep-british, american-baritone, female-british) or a Qwen speaker, e.g. aiden")
+    p.add_argument("--voice", help="voice profile (ryan = the channel voice) or another Qwen speaker, e.g. aiden")
     p.add_argument("--engine", help="TTS engine instead of the project's: qwen | chatterbox | kokoro | piper | edge")
     p.add_argument("--reference", help="5-10 s WAV of a voice to clone (chatterbox, qwen)")
     p.add_argument("--scenes", type=int, help="only the first N scenes (quick voice samples)")
