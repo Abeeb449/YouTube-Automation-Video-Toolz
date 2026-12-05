@@ -1,0 +1,288 @@
+{
+ "duration": 16.56,
+ "cues": [
+  {
+   "start": 0.08,
+   "end": 3.64,
+   "text": "Off the Hawaiian island of\nLanai, a photographer caught two"
+  },
+  {
+   "start": 3.64,
+   "end": 6.74,
+   "text": "false killer whales with a\nswordfish held between them."
+  },
+  {
+   "start": 6.96,
+   "end": 10.86,
+   "text": "The fish was about three metres long,\nclose to the length of a small car."
+  },
+  {
+   "start": 11.42,
+   "end": 14.08,
+   "text": "A grown swordfish is\namong the fastest fish"
+  },
+  {
+   "start": 14.08,
+   "end": 16.48,
+   "text": "in the sea, and the whales had caught it."
+  }
+ ],
+ "words": [
+  {
+   "start": 0.08,
+   "end": 0.26,
+   "text": "Off"
+  },
+  {
+   "start": 0.26,
+   "end": 0.58,
+   "text": "the"
+  },
+  {
+   "start": 0.58,
+   "end": 0.88,
+   "text": "Hawaiian"
+  },
+  {
+   "start": 0.88,
+   "end": 1.22,
+   "text": "island"
+  },
+  {
+   "start": 1.22,
+   "end": 1.4,
+   "text": "of"
+  },
+  {
+   "start": 1.4,
+   "end": 2.3,
+   "text": "Lanai,"
+  },
+  {
+   "start": 2.3,
+   "end": 2.38,
+   "text": "a"
+  },
+  {
+   "start": 2.38,
+   "end": 2.68,
+   "text": "photographer"
+  },
+  {
+   "start": 2.68,
+   "end": 3.1,
+   "text": "caught"
+  },
+  {
+   "start": 3.1,
+   "end": 3.64,
+   "text": "two"
+  },
+  {
+   "start": 3.64,
+   "end": 3.92,
+   "text": "false"
+  },
+  {
+   "start": 3.92,
+   "end": 4.22,
+   "text": "killer"
+  },
+  {
+   "start": 4.22,
+   "end": 4.52,
+   "text": "whales"
+  },
+  {
+   "start": 4.52,
+   "end": 4.84,
+   "text": "with"
+  },
+  {
+   "start": 4.84,
+   "end": 5.12,
+   "text": "a"
+  },
+  {
+   "start": 5.12,
+   "end": 5.62,
+   "text": "swordfish"
+  },
+  {
+   "start": 5.62,
+   "end": 5.86,
+   "text": "held"
+  },
+  {
+   "start": 5.86,
+   "end": 6.16,
+   "text": "between"
+  },
+  {
+   "start": 6.16,
+   "end": 6.74,
+   "text": "them."
+  },
+  {
+   "start": 6.96,
+   "end": 7.0,
+   "text": "The"
+  },
+  {
+   "start": 7.0,
+   "end": 7.14,
+   "text": "fish"
+  },
+  {
+   "start": 7.14,
+   "end": 7.34,
+   "text": "was"
+  },
+  {
+   "start": 7.34,
+   "end": 7.64,
+   "text": "about"
+  },
+  {
+   "start": 7.64,
+   "end": 8.16,
+   "text": "three"
+  },
+  {
+   "start": 8.16,
+   "end": 8.42,
+   "text": "metres"
+  },
+  {
+   "start": 8.42,
+   "end": 8.92,
+   "text": "long,"
+  },
+  {
+   "start": 9.12,
+   "end": 9.24,
+   "text": "close"
+  },
+  {
+   "start": 9.24,
+   "end": 9.5,
+   "text": "to"
+  },
+  {
+   "start": 9.5,
+   "end": 9.74,
+   "text": "the"
+  },
+  {
+   "start": 9.74,
+   "end": 9.9,
+   "text": "length"
+  },
+  {
+   "start": 9.9,
+   "end": 10.16,
+   "text": "of"
+  },
+  {
+   "start": 10.16,
+   "end": 10.28,
+   "text": "a"
+  },
+  {
+   "start": 10.28,
+   "end": 10.48,
+   "text": "small"
+  },
+  {
+   "start": 10.48,
+   "end": 10.86,
+   "text": "car."
+  },
+  {
+   "start": 11.42,
+   "end": 11.6,
+   "text": "A"
+  },
+  {
+   "start": 11.6,
+   "end": 11.96,
+   "text": "grown"
+  },
+  {
+   "start": 11.96,
+   "end": 12.46,
+   "text": "swordfish"
+  },
+  {
+   "start": 12.46,
+   "end": 12.84,
+   "text": "is"
+  },
+  {
+   "start": 12.84,
+   "end": 13.02,
+   "text": "among"
+  },
+  {
+   "start": 13.02,
+   "end": 13.36,
+   "text": "the"
+  },
+  {
+   "start": 13.36,
+   "end": 13.74,
+   "text": "fastest"
+  },
+  {
+   "start": 13.74,
+   "end": 14.08,
+   "text": "fish"
+  },
+  {
+   "start": 14.08,
+   "end": 14.26,
+   "text": "in"
+  },
+  {
+   "start": 14.26,
+   "end": 14.44,
+   "text": "the"
+  },
+  {
+   "start": 14.44,
+   "end": 14.66,
+   "text": "sea,"
+  },
+  {
+   "start": 14.66,
+   "end": 15.2,
+   "text": "and"
+  },
+  {
+   "start": 15.2,
+   "end": 15.44,
+   "text": "the"
+  },
+  {
+   "start": 15.44,
+   "end": 15.62,
+   "text": "whales"
+  },
+  {
+   "start": 15.62,
+   "end": 16.0,
+   "text": "had"
+  },
+  {
+   "start": 16.0,
+   "end": 16.18,
+   "text": "caught"
+  },
+  {
+   "start": 16.18,
+   "end": 16.48,
+   "text": "it."
+  }
+ ],
+ "fallback": false
+}

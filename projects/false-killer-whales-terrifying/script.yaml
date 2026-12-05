@@ -36,34 +36,71 @@ sources:
 - 'Smithsonian Magazine: the Tasmania stranding'
 - 'Wikipedia: false killer whale (speed and dive depth cross-check)'
 thumbnail:
-- text: 'KILLER
-
-    OR
-
-    FRIEND?'
-  accent: OR
-  photo: thumb-false-killer-whale.jpg
-  photo_credit: U.S. Navy, Wikimedia Commons (public domain)
-- text: 'WOULD YOU
-
-    TAKE IT?'
-  accent: TAKE IT?
-  photo: thumb-false-killer-whale.jpg
-  photo_credit: U.S. Navy, Wikimedia Commons (public domain)
-- text: 'FEED THE
-
-    HUNTER?'
-  accent: HUNTER?
-  photo: thumb-false-killer-whale.jpg
-  photo_credit: U.S. Navy, Wikimedia Commons (public domain)
+  text: KILLER OR FRIEND?
+  use: killer-or-friend
+  designs:
+    killer-or-friend:
+      look: noir
+      scheme: brand
+      headline: KILLER|OR|FRIEND?
+      accent: OR
+      text:
+        at: right
+        width: 0.5
+        x: 0.965
+      photo:
+        file: thumbnail/false-killer-whale.jpg
+        side: left
+        width: 0.72
+      dust: false
+    would-you-take-it:
+      look: noir
+      scheme: brand
+      headline: WOULD YOU|TAKE IT?
+      accent: TAKE IT?
+      text:
+        at: right
+        width: 0.5
+        x: 0.965
+      photo:
+        file: thumbnail/false-killer-whale.jpg
+        side: left
+        width: 0.72
+      dust: false
+    feed-the-hunter:
+      look: noir
+      scheme: brand
+      headline: FEED THE|HUNTER?
+      accent: HUNTER?
+      text:
+        at: right
+        width: 0.5
+        x: 0.965
+      photo:
+        file: thumbnail/false-killer-whale.jpg
+        side: left
+        width: 0.72
+      dust: false
+  credits:
+  - 'False killer whale: U.S. Navy, Wikimedia Commons (public domain) - https://commons.wikimedia.org/wiki/File:False_killer_whale.jpg'
 youtube:
   privacy: private
   category_id: 15
   synthetic_media: true
 settings:
+  padding: 0.55
+  voice:
+    delivery: told
+    instruct: 'A gripping true-story documentary narrator: a low, serious voice with quiet suspense and tension. Steady, flowing and
+      natural, at a brisk storytelling pace. Never stretch a word and never pause in the middle of a sentence.'
   style: documentary
   tone: suspense
-  music: dark, quiet, no drums
+  music:
+    source: incompetech
+    generate: true
+    mood: dark
+    volume: 0.5
+    duck: 0.4
   broll:
     mode: photo-first
 scenes:

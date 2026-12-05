@@ -1,0 +1,283 @@
+{
+ "duration": 16.48,
+ "cues": [
+  {
+   "start": 0.08,
+   "end": 2.58,
+   "text": "About two metres from his\nmask, the whale stops."
+  },
+  {
+   "start": 3.14,
+   "end": 5.86,
+   "text": "It opens its mouth and lets\ngo of what it is carrying."
+  },
+  {
+   "start": 6.44,
+   "end": 11.86,
+   "text": "The thing is most of a yellowfin tuna,\nabout 45 kilograms of fish, or 100 pounds."
+  },
+  {
+   "start": 12.38,
+   "end": 16.4,
+   "text": "Slowly the tuna drifts across the\ngap until the man takes hold of it."
+  }
+ ],
+ "words": [
+  {
+   "start": 0.08,
+   "end": 0.28,
+   "text": "About"
+  },
+  {
+   "start": 0.28,
+   "end": 0.56,
+   "text": "two"
+  },
+  {
+   "start": 0.56,
+   "end": 0.78,
+   "text": "metres"
+  },
+  {
+   "start": 0.78,
+   "end": 1.06,
+   "text": "from"
+  },
+  {
+   "start": 1.06,
+   "end": 1.28,
+   "text": "his"
+  },
+  {
+   "start": 1.28,
+   "end": 1.6,
+   "text": "mask,"
+  },
+  {
+   "start": 1.78,
+   "end": 1.92,
+   "text": "the"
+  },
+  {
+   "start": 1.92,
+   "end": 2.16,
+   "text": "whale"
+  },
+  {
+   "start": 2.16,
+   "end": 2.58,
+   "text": "stops."
+  },
+  {
+   "start": 3.14,
+   "end": 3.3,
+   "text": "It"
+  },
+  {
+   "start": 3.3,
+   "end": 3.46,
+   "text": "opens"
+  },
+  {
+   "start": 3.46,
+   "end": 3.76,
+   "text": "its"
+  },
+  {
+   "start": 3.76,
+   "end": 4.0,
+   "text": "mouth"
+  },
+  {
+   "start": 4.0,
+   "end": 4.46,
+   "text": "and"
+  },
+  {
+   "start": 4.46,
+   "end": 4.7,
+   "text": "lets"
+  },
+  {
+   "start": 4.7,
+   "end": 5.02,
+   "text": "go"
+  },
+  {
+   "start": 5.02,
+   "end": 5.16,
+   "text": "of"
+  },
+  {
+   "start": 5.16,
+   "end": 5.3,
+   "text": "what"
+  },
+  {
+   "start": 5.3,
+   "end": 5.42,
+   "text": "it"
+  },
+  {
+   "start": 5.42,
+   "end": 5.56,
+   "text": "is"
+  },
+  {
+   "start": 5.56,
+   "end": 5.86,
+   "text": "carrying."
+  },
+  {
+   "start": 6.44,
+   "end": 6.58,
+   "text": "The"
+  },
+  {
+   "start": 6.58,
+   "end": 6.76,
+   "text": "thing"
+  },
+  {
+   "start": 6.76,
+   "end": 7.02,
+   "text": "is"
+  },
+  {
+   "start": 7.02,
+   "end": 7.34,
+   "text": "most"
+  },
+  {
+   "start": 7.34,
+   "end": 7.52,
+   "text": "of"
+  },
+  {
+   "start": 7.52,
+   "end": 7.66,
+   "text": "a"
+  },
+  {
+   "start": 7.66,
+   "end": 8.1,
+   "text": "yellowfin"
+  },
+  {
+   "start": 8.1,
+   "end": 8.42,
+   "text": "tuna,"
+  },
+  {
+   "start": 8.76,
+   "end": 9.06,
+   "text": "about"
+  },
+  {
+   "start": 9.06,
+   "end": 9.5,
+   "text": "45"
+  },
+  {
+   "start": 9.5,
+   "end": 9.96,
+   "text": "kilograms"
+  },
+  {
+   "start": 9.96,
+   "end": 10.3,
+   "text": "of"
+  },
+  {
+   "start": 10.3,
+   "end": 10.5,
+   "text": "fish,"
+  },
+  {
+   "start": 10.92,
+   "end": 10.94,
+   "text": "or"
+  },
+  {
+   "start": 10.94,
+   "end": 11.22,
+   "text": "100"
+  },
+  {
+   "start": 11.22,
+   "end": 11.86,
+   "text": "pounds."
+  },
+  {
+   "start": 12.38,
+   "end": 12.78,
+   "text": "Slowly"
+  },
+  {
+   "start": 13.2,
+   "end": 13.32,
+   "text": "the"
+  },
+  {
+   "start": 13.32,
+   "end": 13.5,
+   "text": "tuna"
+  },
+  {
+   "start": 13.5,
+   "end": 13.88,
+   "text": "drifts"
+  },
+  {
+   "start": 13.88,
+   "end": 14.22,
+   "text": "across"
+  },
+  {
+   "start": 14.22,
+   "end": 14.44,
+   "text": "the"
+  },
+  {
+   "start": 14.44,
+   "end": 14.68,
+   "text": "gap"
+  },
+  {
+   "start": 14.68,
+   "end": 14.98,
+   "text": "until"
+  },
+  {
+   "start": 14.98,
+   "end": 15.28,
+   "text": "the"
+  },
+  {
+   "start": 15.28,
+   "end": 15.5,
+   "text": "man"
+  },
+  {
+   "start": 15.5,
+   "end": 15.74,
+   "text": "takes"
+  },
+  {
+   "start": 15.74,
+   "end": 16.02,
+   "text": "hold"
+  },
+  {
+   "start": 16.02,
+   "end": 16.22,
+   "text": "of"
+  },
+  {
+   "start": 16.22,
+   "end": 16.4,
+   "text": "it."
+  }
+ ],
+ "fallback": false
+}

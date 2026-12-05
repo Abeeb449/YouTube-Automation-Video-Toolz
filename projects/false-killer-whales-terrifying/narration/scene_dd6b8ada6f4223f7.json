@@ -1,0 +1,268 @@
+{
+ "duration": 15.24,
+ "cues": [
+  {
+   "start": 0.0,
+   "end": 4.44,
+   "text": "Seen from a boat, a false killer whale\nlooks like a large, dark dolphin."
+  },
+  {
+   "start": 5.04,
+   "end": 8.2,
+   "text": "It comes close to people,\nand it swims for years beside"
+  },
+  {
+   "start": 8.2,
+   "end": 10.59,
+   "text": "bottlenose dolphins as\nif it were one of them."
+  },
+  {
+   "start": 11.28,
+   "end": 15.16,
+   "text": "Observers at sea have also written down\nwhat this animal has been seen attacking."
+  }
+ ],
+ "words": [
+  {
+   "start": 0.0,
+   "end": 0.38,
+   "text": "Seen"
+  },
+  {
+   "start": 0.38,
+   "end": 0.56,
+   "text": "from"
+  },
+  {
+   "start": 0.56,
+   "end": 0.76,
+   "text": "a"
+  },
+  {
+   "start": 0.76,
+   "end": 1.08,
+   "text": "boat,"
+  },
+  {
+   "start": 1.28,
+   "end": 1.62,
+   "text": "a"
+  },
+  {
+   "start": 1.62,
+   "end": 1.84,
+   "text": "false"
+  },
+  {
+   "start": 1.84,
+   "end": 2.12,
+   "text": "killer"
+  },
+  {
+   "start": 2.12,
+   "end": 2.36,
+   "text": "whale"
+  },
+  {
+   "start": 2.36,
+   "end": 2.62,
+   "text": "looks"
+  },
+  {
+   "start": 2.62,
+   "end": 2.88,
+   "text": "like"
+  },
+  {
+   "start": 2.88,
+   "end": 3.12,
+   "text": "a"
+  },
+  {
+   "start": 3.12,
+   "end": 3.46,
+   "text": "large,"
+  },
+  {
+   "start": 3.46,
+   "end": 4.0,
+   "text": "dark"
+  },
+  {
+   "start": 4.0,
+   "end": 4.44,
+   "text": "dolphin."
+  },
+  {
+   "start": 5.04,
+   "end": 5.04,
+   "text": "It"
+  },
+  {
+   "start": 5.04,
+   "end": 5.24,
+   "text": "comes"
+  },
+  {
+   "start": 5.24,
+   "end": 5.5,
+   "text": "close"
+  },
+  {
+   "start": 5.5,
+   "end": 5.66,
+   "text": "to"
+  },
+  {
+   "start": 5.66,
+   "end": 6.04,
+   "text": "people,"
+  },
+  {
+   "start": 6.04,
+   "end": 6.5,
+   "text": "and"
+  },
+  {
+   "start": 6.5,
+   "end": 6.72,
+   "text": "it"
+  },
+  {
+   "start": 6.72,
+   "end": 6.84,
+   "text": "swims"
+  },
+  {
+   "start": 6.84,
+   "end": 7.22,
+   "text": "for"
+  },
+  {
+   "start": 7.22,
+   "end": 7.66,
+   "text": "years"
+  },
+  {
+   "start": 7.66,
+   "end": 8.2,
+   "text": "beside"
+  },
+  {
+   "start": 8.2,
+   "end": 8.74,
+   "text": "bottlenose"
+  },
+  {
+   "start": 8.74,
+   "end": 9.14,
+   "text": "dolphins"
+  },
+  {
+   "start": 9.14,
+   "end": 9.46,
+   "text": "as"
+  },
+  {
+   "start": 9.46,
+   "end": 9.6,
+   "text": "if"
+  },
+  {
+   "start": 9.6,
+   "end": 9.72,
+   "text": "it"
+  },
+  {
+   "start": 9.72,
+   "end": 9.88,
+   "text": "were"
+  },
+  {
+   "start": 9.88,
+   "end": 10.1,
+   "text": "one"
+  },
+  {
+   "start": 10.1,
+   "end": 10.3,
+   "text": "of"
+  },
+  {
+   "start": 10.3,
+   "end": 10.59,
+   "text": "them."
+  },
+  {
+   "start": 11.28,
+   "end": 11.52,
+   "text": "Observers"
+  },
+  {
+   "start": 11.52,
+   "end": 11.82,
+   "text": "at"
+  },
+  {
+   "start": 11.82,
+   "end": 11.92,
+   "text": "sea"
+  },
+  {
+   "start": 11.92,
+   "end": 12.38,
+   "text": "have"
+  },
+  {
+   "start": 12.38,
+   "end": 12.62,
+   "text": "also"
+  },
+  {
+   "start": 12.62,
+   "end": 12.8,
+   "text": "written"
+  },
+  {
+   "start": 12.8,
+   "end": 13.2,
+   "text": "down"
+  },
+  {
+   "start": 13.2,
+   "end": 13.5,
+   "text": "what"
+  },
+  {
+   "start": 13.5,
+   "end": 13.76,
+   "text": "this"
+  },
+  {
+   "start": 13.76,
+   "end": 13.96,
+   "text": "animal"
+  },
+  {
+   "start": 13.96,
+   "end": 14.22,
+   "text": "has"
+  },
+  {
+   "start": 14.22,
+   "end": 14.38,
+   "text": "been"
+  },
+  {
+   "start": 14.38,
+   "end": 14.66,
+   "text": "seen"
+  },
+  {
+   "start": 14.66,
+   "end": 15.16,
+   "text": "attacking."
+  }
+ ],
+ "fallback": false
+}

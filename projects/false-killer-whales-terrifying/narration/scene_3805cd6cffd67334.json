@@ -1,0 +1,163 @@
+{
+ "duration": 8.52,
+ "cues": [
+  {
+   "start": -0.17,
+   "end": 0.82,
+   "text": "Here is one for the comments."
+  },
+  {
+   "start": 1.24,
+   "end": 6.22,
+   "text": "If a one-tonne dolphin swam up and\nheld out a tuna, would you take it?"
+  },
+  {
+   "start": 6.48,
+   "end": 8.44,
+   "text": "Subscribe for more animals like this one."
+  }
+ ],
+ "words": [
+  {
+   "start": -0.17,
+   "end": 0.08,
+   "text": "Here"
+  },
+  {
+   "start": -0.17,
+   "end": 0.08,
+   "text": "is"
+  },
+  {
+   "start": 0.08,
+   "end": 0.22,
+   "text": "one"
+  },
+  {
+   "start": 0.22,
+   "end": 0.36,
+   "text": "for"
+  },
+  {
+   "start": 0.36,
+   "end": 0.5,
+   "text": "the"
+  },
+  {
+   "start": 0.5,
+   "end": 0.82,
+   "text": "comments."
+  },
+  {
+   "start": 1.24,
+   "end": 1.42,
+   "text": "If"
+  },
+  {
+   "start": 1.42,
+   "end": 1.82,
+   "text": "a"
+  },
+  {
+   "start": 1.82,
+   "end": 2.38,
+   "text": "one-tonne"
+  },
+  {
+   "start": 2.38,
+   "end": 2.92,
+   "text": "dolphin"
+  },
+  {
+   "start": 2.92,
+   "end": 3.46,
+   "text": "swam"
+  },
+  {
+   "start": 3.46,
+   "end": 3.82,
+   "text": "up"
+  },
+  {
+   "start": 3.82,
+   "end": 4.06,
+   "text": "and"
+  },
+  {
+   "start": 4.06,
+   "end": 4.18,
+   "text": "held"
+  },
+  {
+   "start": 4.18,
+   "end": 4.44,
+   "text": "out"
+  },
+  {
+   "start": 4.44,
+   "end": 4.54,
+   "text": "a"
+  },
+  {
+   "start": 4.54,
+   "end": 4.88,
+   "text": "tuna,"
+  },
+  {
+   "start": 5.32,
+   "end": 5.38,
+   "text": "would"
+  },
+  {
+   "start": 5.38,
+   "end": 5.48,
+   "text": "you"
+  },
+  {
+   "start": 5.48,
+   "end": 5.64,
+   "text": "take"
+  },
+  {
+   "start": 5.64,
+   "end": 6.22,
+   "text": "it?"
+  },
+  {
+   "start": 6.48,
+   "end": 6.74,
+   "text": "Subscribe"
+  },
+  {
+   "start": 6.74,
+   "end": 7.22,
+   "text": "for"
+  },
+  {
+   "start": 7.22,
+   "end": 7.54,
+   "text": "more"
+  },
+  {
+   "start": 7.54,
+   "end": 7.76,
+   "text": "animals"
+  },
+  {
+   "start": 7.76,
+   "end": 8.06,
+   "text": "like"
+  },
+  {
+   "start": 8.06,
+   "end": 8.28,
+   "text": "this"
+  },
+  {
+   "start": 8.28,
+   "end": 8.44,
+   "text": "one."
+  }
+ ],
+ "fallback": false
+}
