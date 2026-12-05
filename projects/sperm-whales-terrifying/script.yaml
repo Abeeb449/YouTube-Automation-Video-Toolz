@@ -387,7 +387,7 @@ scenes:
             at: more
           - lon: -90.5
             lat: -0.6
-            at: Galapagos
+            at: west
           routes:
           - at: nautical
             points:
@@ -427,7 +427,7 @@ scenes:
         text: The boats
         dir: nw
       - type: tag
-        at: Galapagos
+        at: west
         anchor:
           geo:
           - -90.5
@@ -543,7 +543,7 @@ scenes:
         fov: 38
       gfx:
       - type: tag
-        at: sperm+0.6
+        at: did
         anchor:
           actor: w
           point: head
@@ -886,9 +886,9 @@ scenes:
             at: Nantucket
           - lon: -90.5
             lat: -0.6
-            at: oil
+            at: coast
           routes:
-          - at: crew
+          - at: Nantucket
             points:
             - - -70.1
               - 41.28
@@ -945,7 +945,7 @@ scenes:
         sub: off Massachusetts
         dir: ne
       - type: tag
-        at: oil
+        at: coast
         anchor:
           geo:
           - -90.5
@@ -985,14 +985,13 @@ scenes:
         fov: 38
       gfx:
       - type: tag
-        at: crew
+        at: Her
         anchor:
           prop: essex
           point: tryworks
         text: The Essex
         sub: a whaleship of Nantucket
         dir: se
-        out: oil
         len: 200
       props:
       - kind: whaleship
@@ -1061,7 +1060,7 @@ scenes:
         sub: burned in lamps
         dir: ne
         len: 260
-    cut: for the oil
+    cut: oil in
 - text: The ship itself never chased a whale. Whalers rowed out in small open boats and drove harpoons into the animals from close beside
     them.
   visuals:
@@ -1584,7 +1583,7 @@ scenes:
         fov: 40
       gfx:
       - type: tag
-        at: struck+0.5
+        at: struck
         anchor:
           actor: w
           point: back
@@ -1711,7 +1710,7 @@ scenes:
         power: 1.6
         n: 420
       shake: 2.5
-    cut: The whale thrashed
+    cut: thrashed
 - text: Chase cut the harpoon line with a hatchet and stuffed three or four jackets into the hole while one man bailed. They rowed back
     to the Essex and hauled the boat onto the deck.
   visuals:
@@ -1872,7 +1871,7 @@ scenes:
         fov: 42
       gfx:
       - type: tag
-        at: deck
+        at: onto
         anchor:
           prop: essex
           point: deckBoat
@@ -2170,7 +2169,7 @@ scenes:
         label: about
         decimals: 0
       - type: tag
-        at: pointing
+        at: its head
         anchor:
           actor: w
           point: head
@@ -2241,7 +2240,7 @@ scenes:
         fov: 36
       gfx:
       - type: tag
-        at: blew+0.3
+        at: blew
         anchor:
           actor: w
           point: blowhole
@@ -2972,7 +2971,7 @@ scenes:
         dir: se
         out: Some
       - type: tag
-        at: skull+0.2
+        at: front
         anchor:
           actor: x
           point: skull
@@ -3040,7 +3039,7 @@ scenes:
         text: A battering ram?
         hi: battering ram
       - type: tag
-        at: females
+        at: fight
         anchor:
           actor: m1
           point: head
@@ -4602,7 +4601,7 @@ scenes:
         fov: 44
       gfx:
       - type: tag
-        at: pumps
+        at: kept
         anchor:
           prop: essex
           point: pumps
@@ -4880,7 +4879,7 @@ scenes:
         fov: 38
       gfx:
       - type: tag
-        at: stove+0.4
+        at: bow
         anchor:
           prop: essex
           point: bow
@@ -7584,7 +7583,7 @@ scenes:
         fov: 42
       gfx:
       - type: tag
-        at: upwind
+        at: fleeing
         anchor:
           actor: w0
           point: back
@@ -7656,7 +7655,7 @@ scenes:
         n: '06'
         text: The boats and the count
       - type: stamp
-        at: later
+        at: left
         text: Two days later
         sub: leaving the wreck
       props:
@@ -7828,12 +7827,10 @@ scenes:
             at: chose
           - lon: -140.0
             lat: -9.0
-            at: nearer
-            out: islands+1.0
+            at: passed
           - lon: -149.4
             lat: -17.6
-            at: islands
-            out: islands+1.3
+            at: nearer
           - lon: -73.5
             lat: -33.0
             at: South
@@ -7882,7 +7879,7 @@ scenes:
         text: The wreck
         dir: ne
       - type: tag
-        at: nearer
+        at: passed
         anchor:
           geo:
           - -140.0
@@ -7891,9 +7888,8 @@ scenes:
         text: Marquesas
         sub: nearer
         dir: nw
-        out: islands+1.0
       - type: tag
-        at: islands
+        at: nearer
         anchor:
           geo:
           - -149.4
@@ -7902,7 +7898,6 @@ scenes:
         text: Society Islands
         sub: nearer
         dir: nw
-        out: islands+1.3
       - type: tag
         at: South
         anchor:
@@ -8891,7 +8886,7 @@ scenes:
             at: same
           - lon: -90.5
             lat: -0.6
-            at: Pacific
+            at: same
       cast: []
       camera:
       - u: 0
@@ -8932,7 +8927,7 @@ scenes:
         sub: '1820'
         dir: nw
       - type: tag
-        at: Pacific
+        at: same
         anchor:
           geo:
           - -90.5
@@ -9017,7 +9012,7 @@ scenes:
         - -3.6
         stroke: 0.6
         seed: 3
-    cut: Both ships
+    cut: ships were
 - text: There is a quieter picture of the same animal. Sperm whales rest by hanging upright in the water, heads just under the surface,
     for ten to fifteen minutes at a time.
   visuals:
