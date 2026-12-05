@@ -1,0 +1,138 @@
+{
+ "duration": 7.66,
+ "cues": [
+  {
+   "start": 0.08,
+   "end": 3.66,
+   "text": "Hawaii now asks people to stay\n50 yards away from these animals."
+  },
+  {
+   "start": 4.2,
+   "end": 7.58,
+   "text": "Keeping that distance is the kindest\nthing a person can give back."
+  }
+ ],
+ "words": [
+  {
+   "start": 0.08,
+   "end": 0.3,
+   "text": "Hawaii"
+  },
+  {
+   "start": 0.3,
+   "end": 0.7,
+   "text": "now"
+  },
+  {
+   "start": 0.7,
+   "end": 0.94,
+   "text": "asks"
+  },
+  {
+   "start": 0.94,
+   "end": 1.26,
+   "text": "people"
+  },
+  {
+   "start": 1.26,
+   "end": 1.46,
+   "text": "to"
+  },
+  {
+   "start": 1.46,
+   "end": 1.7,
+   "text": "stay"
+  },
+  {
+   "start": 1.7,
+   "end": 2.24,
+   "text": "50"
+  },
+  {
+   "start": 2.24,
+   "end": 2.58,
+   "text": "yards"
+  },
+  {
+   "start": 2.58,
+   "end": 2.92,
+   "text": "away"
+  },
+  {
+   "start": 2.92,
+   "end": 3.06,
+   "text": "from"
+  },
+  {
+   "start": 3.06,
+   "end": 3.3,
+   "text": "these"
+  },
+  {
+   "start": 3.3,
+   "end": 3.66,
+   "text": "animals."
+  },
+  {
+   "start": 4.2,
+   "end": 4.34,
+   "text": "Keeping"
+  },
+  {
+   "start": 4.34,
+   "end": 4.58,
+   "text": "that"
+  },
+  {
+   "start": 4.58,
+   "end": 4.94,
+   "text": "distance"
+  },
+  {
+   "start": 4.94,
+   "end": 5.36,
+   "text": "is"
+  },
+  {
+   "start": 5.36,
+   "end": 5.66,
+   "text": "the"
+  },
+  {
+   "start": 5.66,
+   "end": 6.2,
+   "text": "kindest"
+  },
+  {
+   "start": 6.2,
+   "end": 6.48,
+   "text": "thing"
+  },
+  {
+   "start": 6.48,
+   "end": 6.6,
+   "text": "a"
+  },
+  {
+   "start": 6.6,
+   "end": 6.82,
+   "text": "person"
+  },
+  {
+   "start": 6.82,
+   "end": 7.06,
+   "text": "can"
+  },
+  {
+   "start": 7.06,
+   "end": 7.22,
+   "text": "give"
+  },
+  {
+   "start": 7.22,
+   "end": 7.58,
+   "text": "back."
+  }
+ ],
+ "fallback": false
+}

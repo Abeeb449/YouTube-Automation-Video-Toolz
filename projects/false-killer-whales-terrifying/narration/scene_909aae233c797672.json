@@ -1,0 +1,303 @@
+{
+ "duration": 19.08,
+ "cues": [
+  {
+   "start": 0.08,
+   "end": 1.74,
+   "text": "Running away rarely helps."
+  },
+  {
+   "start": 2.18,
+   "end": 4.78,
+   "text": "After losing fish, a\nboat usually moves about"
+  },
+  {
+   "start": 4.78,
+   "end": 7.48,
+   "text": "46 kilometres before\nit sets the line again."
+  },
+  {
+   "start": 7.84,
+   "end": 13.1,
+   "text": "Tagged false killer whales have\ntravelled 335 kilometres in a single day."
+  },
+  {
+   "start": 13.4,
+   "end": 16.36,
+   "text": "Cutting the risk in half takes\na move of 400 kilometres,"
+  },
+  {
+   "start": 16.36,
+   "end": 19.0,
+   "text": "or nine days with the\nline out of the water."
+  }
+ ],
+ "words": [
+  {
+   "start": 0.08,
+   "end": 0.22,
+   "text": "Running"
+  },
+  {
+   "start": 0.22,
+   "end": 0.62,
+   "text": "away"
+  },
+  {
+   "start": 0.62,
+   "end": 1.24,
+   "text": "rarely"
+  },
+  {
+   "start": 1.24,
+   "end": 1.74,
+   "text": "helps."
+  },
+  {
+   "start": 2.18,
+   "end": 2.36,
+   "text": "After"
+  },
+  {
+   "start": 2.36,
+   "end": 2.58,
+   "text": "losing"
+  },
+  {
+   "start": 2.58,
+   "end": 3.06,
+   "text": "fish,"
+  },
+  {
+   "start": 3.38,
+   "end": 3.52,
+   "text": "a"
+  },
+  {
+   "start": 3.52,
+   "end": 3.68,
+   "text": "boat"
+  },
+  {
+   "start": 3.68,
+   "end": 4.1,
+   "text": "usually"
+  },
+  {
+   "start": 4.1,
+   "end": 4.38,
+   "text": "moves"
+  },
+  {
+   "start": 4.38,
+   "end": 4.78,
+   "text": "about"
+  },
+  {
+   "start": 4.78,
+   "end": 5.32,
+   "text": "46"
+  },
+  {
+   "start": 5.32,
+   "end": 5.84,
+   "text": "kilometres"
+  },
+  {
+   "start": 5.84,
+   "end": 6.24,
+   "text": "before"
+  },
+  {
+   "start": 6.24,
+   "end": 6.38,
+   "text": "it"
+  },
+  {
+   "start": 6.38,
+   "end": 6.54,
+   "text": "sets"
+  },
+  {
+   "start": 6.54,
+   "end": 6.76,
+   "text": "the"
+  },
+  {
+   "start": 6.76,
+   "end": 6.92,
+   "text": "line"
+  },
+  {
+   "start": 6.92,
+   "end": 7.48,
+   "text": "again."
+  },
+  {
+   "start": 7.84,
+   "end": 8.28,
+   "text": "Tagged"
+  },
+  {
+   "start": 8.28,
+   "end": 8.54,
+   "text": "false"
+  },
+  {
+   "start": 8.54,
+   "end": 8.86,
+   "text": "killer"
+  },
+  {
+   "start": 8.86,
+   "end": 9.22,
+   "text": "whales"
+  },
+  {
+   "start": 9.22,
+   "end": 9.54,
+   "text": "have"
+  },
+  {
+   "start": 9.54,
+   "end": 9.88,
+   "text": "travelled"
+  },
+  {
+   "start": 9.88,
+   "end": 11.32,
+   "text": "335"
+  },
+  {
+   "start": 11.32,
+   "end": 11.76,
+   "text": "kilometres"
+  },
+  {
+   "start": 11.76,
+   "end": 12.06,
+   "text": "in"
+  },
+  {
+   "start": 12.06,
+   "end": 12.24,
+   "text": "a"
+  },
+  {
+   "start": 12.24,
+   "end": 12.48,
+   "text": "single"
+  },
+  {
+   "start": 12.48,
+   "end": 13.1,
+   "text": "day."
+  },
+  {
+   "start": 13.4,
+   "end": 13.6,
+   "text": "Cutting"
+  },
+  {
+   "start": 13.6,
+   "end": 13.74,
+   "text": "the"
+  },
+  {
+   "start": 13.74,
+   "end": 13.88,
+   "text": "risk"
+  },
+  {
+   "start": 13.88,
+   "end": 14.14,
+   "text": "in"
+  },
+  {
+   "start": 14.14,
+   "end": 14.44,
+   "text": "half"
+  },
+  {
+   "start": 14.44,
+   "end": 14.68,
+   "text": "takes"
+  },
+  {
+   "start": 14.68,
+   "end": 14.86,
+   "text": "a"
+  },
+  {
+   "start": 14.86,
+   "end": 15.02,
+   "text": "move"
+  },
+  {
+   "start": 15.02,
+   "end": 15.34,
+   "text": "of"
+  },
+  {
+   "start": 15.34,
+   "end": 15.76,
+   "text": "400"
+  },
+  {
+   "start": 15.76,
+   "end": 16.36,
+   "text": "kilometres,"
+  },
+  {
+   "start": 16.36,
+   "end": 16.9,
+   "text": "or"
+  },
+  {
+   "start": 16.9,
+   "end": 17.38,
+   "text": "nine"
+  },
+  {
+   "start": 17.38,
+   "end": 17.76,
+   "text": "days"
+  },
+  {
+   "start": 17.76,
+   "end": 18.0,
+   "text": "with"
+  },
+  {
+   "start": 18.0,
+   "end": 18.16,
+   "text": "the"
+  },
+  {
+   "start": 18.16,
+   "end": 18.36,
+   "text": "line"
+  },
+  {
+   "start": 18.36,
+   "end": 18.56,
+   "text": "out"
+  },
+  {
+   "start": 18.56,
+   "end": 18.66,
+   "text": "of"
+  },
+  {
+   "start": 18.66,
+   "end": 18.84,
+   "text": "the"
+  },
+  {
+   "start": 18.84,
+   "end": 19.0,
+   "text": "water."
+  }
+ ],
+ "fallback": false
+}

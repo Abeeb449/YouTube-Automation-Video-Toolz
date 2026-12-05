@@ -1,0 +1,418 @@
+{
+ "duration": 23.12,
+ "cues": [
+  {
+   "start": 0.08,
+   "end": 3.06,
+   "text": "So is the false killer whale\nmore terrifying than you think?"
+  },
+  {
+   "start": 3.44,
+   "end": 6.22,
+   "text": "For anything that lives in the\nsea, the record answers yes."
+  },
+  {
+   "start": 6.7,
+   "end": 9.7,
+   "text": "This dolphin robs fishing\nboats in the dark and starts"
+  },
+  {
+   "start": 9.7,
+   "end": 12.38,
+   "text": "fights with the largest\ntoothed hunter on Earth."
+  },
+  {
+   "start": 12.94,
+   "end": 14.46,
+   "text": "People get an entry of their own."
+  },
+  {
+   "start": 14.74,
+   "end": 16.94,
+   "text": "The whale swims up and offers its food."
+  },
+  {
+   "start": 17.32,
+   "end": 20.34,
+   "text": "That choice belongs to the\nwhale every time, and it"
+  },
+  {
+   "start": 20.34,
+   "end": 23.04,
+   "text": "is the most unsettling\nfact on the whole list."
+  }
+ ],
+ "words": [
+  {
+   "start": 0.08,
+   "end": 0.08,
+   "text": "So"
+  },
+  {
+   "start": 0.08,
+   "end": 0.4,
+   "text": "is"
+  },
+  {
+   "start": 0.4,
+   "end": 0.66,
+   "text": "the"
+  },
+  {
+   "start": 0.66,
+   "end": 0.88,
+   "text": "false"
+  },
+  {
+   "start": 0.88,
+   "end": 1.16,
+   "text": "killer"
+  },
+  {
+   "start": 1.16,
+   "end": 1.4,
+   "text": "whale"
+  },
+  {
+   "start": 1.4,
+   "end": 1.86,
+   "text": "more"
+  },
+  {
+   "start": 1.86,
+   "end": 2.22,
+   "text": "terrifying"
+  },
+  {
+   "start": 2.22,
+   "end": 2.54,
+   "text": "than"
+  },
+  {
+   "start": 2.54,
+   "end": 2.68,
+   "text": "you"
+  },
+  {
+   "start": 2.68,
+   "end": 3.06,
+   "text": "think?"
+  },
+  {
+   "start": 3.44,
+   "end": 3.62,
+   "text": "For"
+  },
+  {
+   "start": 3.62,
+   "end": 3.94,
+   "text": "anything"
+  },
+  {
+   "start": 3.94,
+   "end": 4.12,
+   "text": "that"
+  },
+  {
+   "start": 4.12,
+   "end": 4.3,
+   "text": "lives"
+  },
+  {
+   "start": 4.3,
+   "end": 4.48,
+   "text": "in"
+  },
+  {
+   "start": 4.48,
+   "end": 4.6,
+   "text": "the"
+  },
+  {
+   "start": 4.6,
+   "end": 4.82,
+   "text": "sea,"
+  },
+  {
+   "start": 4.98,
+   "end": 5.1,
+   "text": "the"
+  },
+  {
+   "start": 5.1,
+   "end": 5.32,
+   "text": "record"
+  },
+  {
+   "start": 5.32,
+   "end": 5.72,
+   "text": "answers"
+  },
+  {
+   "start": 5.72,
+   "end": 6.22,
+   "text": "yes."
+  },
+  {
+   "start": 6.7,
+   "end": 6.9,
+   "text": "This"
+  },
+  {
+   "start": 6.9,
+   "end": 7.18,
+   "text": "dolphin"
+  },
+  {
+   "start": 7.18,
+   "end": 7.68,
+   "text": "robs"
+  },
+  {
+   "start": 7.68,
+   "end": 8.12,
+   "text": "fishing"
+  },
+  {
+   "start": 8.12,
+   "end": 8.38,
+   "text": "boats"
+  },
+  {
+   "start": 8.38,
+   "end": 8.58,
+   "text": "in"
+  },
+  {
+   "start": 8.58,
+   "end": 8.76,
+   "text": "the"
+  },
+  {
+   "start": 8.76,
+   "end": 8.96,
+   "text": "dark"
+  },
+  {
+   "start": 8.96,
+   "end": 9.5,
+   "text": "and"
+  },
+  {
+   "start": 9.5,
+   "end": 9.7,
+   "text": "starts"
+  },
+  {
+   "start": 9.7,
+   "end": 10.04,
+   "text": "fights"
+  },
+  {
+   "start": 10.04,
+   "end": 10.3,
+   "text": "with"
+  },
+  {
+   "start": 10.3,
+   "end": 10.56,
+   "text": "the"
+  },
+  {
+   "start": 10.56,
+   "end": 10.92,
+   "text": "largest"
+  },
+  {
+   "start": 10.92,
+   "end": 11.38,
+   "text": "toothed"
+  },
+  {
+   "start": 11.38,
+   "end": 11.72,
+   "text": "hunter"
+  },
+  {
+   "start": 11.72,
+   "end": 11.96,
+   "text": "on"
+  },
+  {
+   "start": 11.96,
+   "end": 12.38,
+   "text": "Earth."
+  },
+  {
+   "start": 12.94,
+   "end": 13.12,
+   "text": "People"
+  },
+  {
+   "start": 13.12,
+   "end": 13.36,
+   "text": "get"
+  },
+  {
+   "start": 13.36,
+   "end": 13.64,
+   "text": "an"
+  },
+  {
+   "start": 13.64,
+   "end": 13.82,
+   "text": "entry"
+  },
+  {
+   "start": 13.82,
+   "end": 14.06,
+   "text": "of"
+  },
+  {
+   "start": 14.06,
+   "end": 14.22,
+   "text": "their"
+  },
+  {
+   "start": 14.22,
+   "end": 14.46,
+   "text": "own."
+  },
+  {
+   "start": 14.74,
+   "end": 14.96,
+   "text": "The"
+  },
+  {
+   "start": 14.96,
+   "end": 15.16,
+   "text": "whale"
+  },
+  {
+   "start": 15.16,
+   "end": 15.48,
+   "text": "swims"
+  },
+  {
+   "start": 15.48,
+   "end": 15.9,
+   "text": "up"
+  },
+  {
+   "start": 15.9,
+   "end": 16.16,
+   "text": "and"
+  },
+  {
+   "start": 16.16,
+   "end": 16.34,
+   "text": "offers"
+  },
+  {
+   "start": 16.34,
+   "end": 16.66,
+   "text": "its"
+  },
+  {
+   "start": 16.66,
+   "end": 16.94,
+   "text": "food."
+  },
+  {
+   "start": 17.32,
+   "end": 17.52,
+   "text": "That"
+  },
+  {
+   "start": 17.52,
+   "end": 17.78,
+   "text": "choice"
+  },
+  {
+   "start": 17.78,
+   "end": 18.06,
+   "text": "belongs"
+  },
+  {
+   "start": 18.06,
+   "end": 18.36,
+   "text": "to"
+  },
+  {
+   "start": 18.36,
+   "end": 18.52,
+   "text": "the"
+  },
+  {
+   "start": 18.52,
+   "end": 18.72,
+   "text": "whale"
+  },
+  {
+   "start": 18.72,
+   "end": 19.22,
+   "text": "every"
+  },
+  {
+   "start": 19.22,
+   "end": 19.58,
+   "text": "time,"
+  },
+  {
+   "start": 19.58,
+   "end": 20.06,
+   "text": "and"
+  },
+  {
+   "start": 20.06,
+   "end": 20.34,
+   "text": "it"
+  },
+  {
+   "start": 20.34,
+   "end": 20.46,
+   "text": "is"
+  },
+  {
+   "start": 20.46,
+   "end": 20.66,
+   "text": "the"
+  },
+  {
+   "start": 20.66,
+   "end": 21.12,
+   "text": "most"
+  },
+  {
+   "start": 21.12,
+   "end": 21.66,
+   "text": "unsettling"
+  },
+  {
+   "start": 21.66,
+   "end": 21.98,
+   "text": "fact"
+  },
+  {
+   "start": 21.98,
+   "end": 22.22,
+   "text": "on"
+  },
+  {
+   "start": 22.22,
+   "end": 22.42,
+   "text": "the"
+  },
+  {
+   "start": 22.42,
+   "end": 22.66,
+   "text": "whole"
+  },
+  {
+   "start": 22.66,
+   "end": 23.04,
+   "text": "list."
+  }
+ ],
+ "fallback": false
+}

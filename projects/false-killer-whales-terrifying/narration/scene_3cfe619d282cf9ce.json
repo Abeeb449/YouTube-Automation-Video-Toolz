@@ -1,0 +1,108 @@
+{
+ "duration": 6.18,
+ "cues": [
+  {
+   "start": 0.08,
+   "end": 2.22,
+   "text": "Chasing a free fish is hard work."
+  },
+  {
+   "start": 2.54,
+   "end": 6.1,
+   "text": "Around Hawaii, these whales have\nfound fish that are already caught."
+  }
+ ],
+ "words": [
+  {
+   "start": 0.08,
+   "end": 0.3,
+   "text": "Chasing"
+  },
+  {
+   "start": 0.3,
+   "end": 0.6,
+   "text": "a"
+  },
+  {
+   "start": 0.6,
+   "end": 0.82,
+   "text": "free"
+  },
+  {
+   "start": 0.82,
+   "end": 1.06,
+   "text": "fish"
+  },
+  {
+   "start": 1.06,
+   "end": 1.4,
+   "text": "is"
+  },
+  {
+   "start": 1.4,
+   "end": 1.68,
+   "text": "hard"
+  },
+  {
+   "start": 1.68,
+   "end": 2.22,
+   "text": "work."
+  },
+  {
+   "start": 2.54,
+   "end": 2.7,
+   "text": "Around"
+  },
+  {
+   "start": 2.7,
+   "end": 3.16,
+   "text": "Hawaii,"
+  },
+  {
+   "start": 3.36,
+   "end": 3.64,
+   "text": "these"
+  },
+  {
+   "start": 3.64,
+   "end": 3.94,
+   "text": "whales"
+  },
+  {
+   "start": 3.94,
+   "end": 4.24,
+   "text": "have"
+  },
+  {
+   "start": 4.24,
+   "end": 4.5,
+   "text": "found"
+  },
+  {
+   "start": 4.5,
+   "end": 4.78,
+   "text": "fish"
+  },
+  {
+   "start": 4.78,
+   "end": 5.02,
+   "text": "that"
+  },
+  {
+   "start": 5.02,
+   "end": 5.34,
+   "text": "are"
+  },
+  {
+   "start": 5.34,
+   "end": 5.7,
+   "text": "already"
+  },
+  {
+   "start": 5.7,
+   "end": 6.1,
+   "text": "caught."
+  }
+ ],
+ "fallback": false
+}

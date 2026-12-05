@@ -1,0 +1,218 @@
+{
+ "duration": 12.6,
+ "cues": [
+  {
+   "start": 0.08,
+   "end": 2.96,
+   "text": "Nobody on those boats recorded\na dolphin being eaten."
+  },
+  {
+   "start": 2.96,
+   "end": 5.86,
+   "text": "Stomachs from more than eighty\nfalse killer whales have"
+  },
+  {
+   "start": 5.86,
+   "end": 8.8,
+   "text": "held fish and squid,\nwith no trace of dolphin."
+  },
+  {
+   "start": 9.44,
+   "end": 12.52,
+   "text": "So the purpose of those attacks\nis still an open question."
+  }
+ ],
+ "words": [
+  {
+   "start": 0.08,
+   "end": 0.32,
+   "text": "Nobody"
+  },
+  {
+   "start": 0.32,
+   "end": 0.58,
+   "text": "on"
+  },
+  {
+   "start": 0.58,
+   "end": 0.86,
+   "text": "those"
+  },
+  {
+   "start": 0.86,
+   "end": 0.86,
+   "text": "boats"
+  },
+  {
+   "start": 0.86,
+   "end": 1.42,
+   "text": "recorded"
+  },
+  {
+   "start": 1.42,
+   "end": 1.76,
+   "text": "a"
+  },
+  {
+   "start": 1.76,
+   "end": 2.02,
+   "text": "dolphin"
+  },
+  {
+   "start": 2.02,
+   "end": 2.52,
+   "text": "being"
+  },
+  {
+   "start": 2.52,
+   "end": 2.96,
+   "text": "eaten."
+  },
+  {
+   "start": 2.96,
+   "end": 3.48,
+   "text": "Stomachs"
+  },
+  {
+   "start": 3.48,
+   "end": 3.9,
+   "text": "from"
+  },
+  {
+   "start": 3.9,
+   "end": 4.04,
+   "text": "more"
+  },
+  {
+   "start": 4.04,
+   "end": 4.38,
+   "text": "than"
+  },
+  {
+   "start": 4.38,
+   "end": 4.64,
+   "text": "eighty"
+  },
+  {
+   "start": 4.64,
+   "end": 5.02,
+   "text": "false"
+  },
+  {
+   "start": 5.02,
+   "end": 5.28,
+   "text": "killer"
+  },
+  {
+   "start": 5.28,
+   "end": 5.62,
+   "text": "whales"
+  },
+  {
+   "start": 5.62,
+   "end": 5.86,
+   "text": "have"
+  },
+  {
+   "start": 5.86,
+   "end": 6.1,
+   "text": "held"
+  },
+  {
+   "start": 6.1,
+   "end": 6.48,
+   "text": "fish"
+  },
+  {
+   "start": 6.48,
+   "end": 6.78,
+   "text": "and"
+  },
+  {
+   "start": 6.78,
+   "end": 7.02,
+   "text": "squid,"
+  },
+  {
+   "start": 7.02,
+   "end": 7.62,
+   "text": "with"
+  },
+  {
+   "start": 7.62,
+   "end": 8.02,
+   "text": "no"
+  },
+  {
+   "start": 8.02,
+   "end": 8.26,
+   "text": "trace"
+  },
+  {
+   "start": 8.26,
+   "end": 8.5,
+   "text": "of"
+  },
+  {
+   "start": 8.5,
+   "end": 8.8,
+   "text": "dolphin."
+  },
+  {
+   "start": 9.44,
+   "end": 9.48,
+   "text": "So"
+  },
+  {
+   "start": 9.48,
+   "end": 9.9,
+   "text": "the"
+  },
+  {
+   "start": 9.9,
+   "end": 10.18,
+   "text": "purpose"
+  },
+  {
+   "start": 10.18,
+   "end": 10.4,
+   "text": "of"
+  },
+  {
+   "start": 10.4,
+   "end": 10.56,
+   "text": "those"
+  },
+  {
+   "start": 10.56,
+   "end": 10.88,
+   "text": "attacks"
+  },
+  {
+   "start": 10.88,
+   "end": 11.34,
+   "text": "is"
+  },
+  {
+   "start": 11.34,
+   "end": 11.54,
+   "text": "still"
+  },
+  {
+   "start": 11.54,
+   "end": 11.78,
+   "text": "an"
+  },
+  {
+   "start": 11.78,
+   "end": 12.0,
+   "text": "open"
+  },
+  {
+   "start": 12.0,
+   "end": 12.52,
+   "text": "question."
+  }
+ ],
+ "fallback": false
+}

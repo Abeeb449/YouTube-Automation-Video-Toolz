@@ -1,0 +1,273 @@
+{
+ "duration": 15.04,
+ "cues": [
+  {
+   "start": 0.08,
+   "end": 3.68,
+   "text": "Off the Kona coast of Hawaii,\na whale researcher finds a"
+  },
+  {
+   "start": 3.68,
+   "end": 6.84,
+   "text": "group of false killer whales\nand decides to join them."
+  },
+  {
+   "start": 7.12,
+   "end": 10.96,
+   "text": "He straps on a small air tank and\nslips over the side with his camera."
+  },
+  {
+   "start": 11.5,
+   "end": 14.96,
+   "text": "Everything on the record so far\nis now in the water with him."
+  }
+ ],
+ "words": [
+  {
+   "start": 0.08,
+   "end": 0.26,
+   "text": "Off"
+  },
+  {
+   "start": 0.26,
+   "end": 0.58,
+   "text": "the"
+  },
+  {
+   "start": 0.58,
+   "end": 0.9,
+   "text": "Kona"
+  },
+  {
+   "start": 0.9,
+   "end": 1.18,
+   "text": "coast"
+  },
+  {
+   "start": 1.18,
+   "end": 1.38,
+   "text": "of"
+  },
+  {
+   "start": 1.38,
+   "end": 1.84,
+   "text": "Hawaii,"
+  },
+  {
+   "start": 2.44,
+   "end": 2.44,
+   "text": "a"
+  },
+  {
+   "start": 2.44,
+   "end": 2.68,
+   "text": "whale"
+  },
+  {
+   "start": 2.68,
+   "end": 3.14,
+   "text": "researcher"
+  },
+  {
+   "start": 3.14,
+   "end": 3.48,
+   "text": "finds"
+  },
+  {
+   "start": 3.48,
+   "end": 3.68,
+   "text": "a"
+  },
+  {
+   "start": 3.68,
+   "end": 3.82,
+   "text": "group"
+  },
+  {
+   "start": 3.82,
+   "end": 4.18,
+   "text": "of"
+  },
+  {
+   "start": 4.18,
+   "end": 4.46,
+   "text": "false"
+  },
+  {
+   "start": 4.46,
+   "end": 4.82,
+   "text": "killer"
+  },
+  {
+   "start": 4.82,
+   "end": 5.2,
+   "text": "whales"
+  },
+  {
+   "start": 5.2,
+   "end": 5.72,
+   "text": "and"
+  },
+  {
+   "start": 5.72,
+   "end": 5.94,
+   "text": "decides"
+  },
+  {
+   "start": 5.94,
+   "end": 6.24,
+   "text": "to"
+  },
+  {
+   "start": 6.24,
+   "end": 6.44,
+   "text": "join"
+  },
+  {
+   "start": 6.44,
+   "end": 6.84,
+   "text": "them."
+  },
+  {
+   "start": 7.12,
+   "end": 7.34,
+   "text": "He"
+  },
+  {
+   "start": 7.34,
+   "end": 7.68,
+   "text": "straps"
+  },
+  {
+   "start": 7.68,
+   "end": 8.0,
+   "text": "on"
+  },
+  {
+   "start": 8.0,
+   "end": 8.22,
+   "text": "a"
+  },
+  {
+   "start": 8.22,
+   "end": 8.48,
+   "text": "small"
+  },
+  {
+   "start": 8.48,
+   "end": 8.76,
+   "text": "air"
+  },
+  {
+   "start": 8.76,
+   "end": 9.04,
+   "text": "tank"
+  },
+  {
+   "start": 9.04,
+   "end": 9.5,
+   "text": "and"
+  },
+  {
+   "start": 9.5,
+   "end": 9.66,
+   "text": "slips"
+  },
+  {
+   "start": 9.66,
+   "end": 9.9,
+   "text": "over"
+  },
+  {
+   "start": 9.9,
+   "end": 10.1,
+   "text": "the"
+  },
+  {
+   "start": 10.1,
+   "end": 10.28,
+   "text": "side"
+  },
+  {
+   "start": 10.28,
+   "end": 10.42,
+   "text": "with"
+  },
+  {
+   "start": 10.42,
+   "end": 10.6,
+   "text": "his"
+  },
+  {
+   "start": 10.6,
+   "end": 10.96,
+   "text": "camera."
+  },
+  {
+   "start": 11.5,
+   "end": 11.88,
+   "text": "Everything"
+  },
+  {
+   "start": 11.88,
+   "end": 12.14,
+   "text": "on"
+  },
+  {
+   "start": 12.14,
+   "end": 12.26,
+   "text": "the"
+  },
+  {
+   "start": 12.26,
+   "end": 12.52,
+   "text": "record"
+  },
+  {
+   "start": 12.52,
+   "end": 12.74,
+   "text": "so"
+  },
+  {
+   "start": 12.74,
+   "end": 12.98,
+   "text": "far"
+  },
+  {
+   "start": 12.98,
+   "end": 13.34,
+   "text": "is"
+  },
+  {
+   "start": 13.34,
+   "end": 13.54,
+   "text": "now"
+  },
+  {
+   "start": 13.54,
+   "end": 13.9,
+   "text": "in"
+  },
+  {
+   "start": 13.9,
+   "end": 14.06,
+   "text": "the"
+  },
+  {
+   "start": 14.06,
+   "end": 14.36,
+   "text": "water"
+  },
+  {
+   "start": 14.36,
+   "end": 14.7,
+   "text": "with"
+  },
+  {
+   "start": 14.7,
+   "end": 14.96,
+   "text": "him."
+  }
+ ],
+ "fallback": false
+}

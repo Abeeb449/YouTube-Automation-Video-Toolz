@@ -1,0 +1,373 @@
+{
+ "duration": 19.6,
+ "cues": [
+  {
+   "start": 0.08,
+   "end": 3.6,
+   "text": "One camera fixed to a line\nfilmed a whale in the act."
+  },
+  {
+   "start": 3.94,
+   "end": 6.84,
+   "text": "The animal slid in beside\nthe hooks, clicking, and"
+  },
+  {
+   "start": 6.84,
+   "end": 9.16,
+   "text": "pulled off three fish\nin about thirty seconds."
+  },
+  {
+   "start": 9.68,
+   "end": 12.48,
+   "text": "On deck, the crew learns\nof it later, when a hook"
+  },
+  {
+   "start": 12.48,
+   "end": 14.98,
+   "text": "can come up holding\nonly the head of a tuna."
+  },
+  {
+   "start": 15.6,
+   "end": 19.52,
+   "text": "A bad haul can cost the crew more than\nhalf of the best tuna on the line."
+  }
+ ],
+ "words": [
+  {
+   "start": 0.08,
+   "end": 0.26,
+   "text": "One"
+  },
+  {
+   "start": 0.26,
+   "end": 0.62,
+   "text": "camera"
+  },
+  {
+   "start": 0.62,
+   "end": 1.0,
+   "text": "fixed"
+  },
+  {
+   "start": 1.0,
+   "end": 1.26,
+   "text": "to"
+  },
+  {
+   "start": 1.26,
+   "end": 1.4,
+   "text": "a"
+  },
+  {
+   "start": 1.4,
+   "end": 1.7,
+   "text": "line"
+  },
+  {
+   "start": 1.7,
+   "end": 2.16,
+   "text": "filmed"
+  },
+  {
+   "start": 2.16,
+   "end": 2.6,
+   "text": "a"
+  },
+  {
+   "start": 2.6,
+   "end": 2.8,
+   "text": "whale"
+  },
+  {
+   "start": 2.8,
+   "end": 3.08,
+   "text": "in"
+  },
+  {
+   "start": 3.08,
+   "end": 3.36,
+   "text": "the"
+  },
+  {
+   "start": 3.36,
+   "end": 3.6,
+   "text": "act."
+  },
+  {
+   "start": 3.94,
+   "end": 4.14,
+   "text": "The"
+  },
+  {
+   "start": 4.14,
+   "end": 4.38,
+   "text": "animal"
+  },
+  {
+   "start": 4.38,
+   "end": 4.82,
+   "text": "slid"
+  },
+  {
+   "start": 4.82,
+   "end": 5.04,
+   "text": "in"
+  },
+  {
+   "start": 5.04,
+   "end": 5.26,
+   "text": "beside"
+  },
+  {
+   "start": 5.26,
+   "end": 5.54,
+   "text": "the"
+  },
+  {
+   "start": 5.54,
+   "end": 5.76,
+   "text": "hooks,"
+  },
+  {
+   "start": 6.26,
+   "end": 6.28,
+   "text": "clicking,"
+  },
+  {
+   "start": 6.28,
+   "end": 6.84,
+   "text": "and"
+  },
+  {
+   "start": 6.84,
+   "end": 7.02,
+   "text": "pulled"
+  },
+  {
+   "start": 7.02,
+   "end": 7.34,
+   "text": "off"
+  },
+  {
+   "start": 7.34,
+   "end": 7.66,
+   "text": "three"
+  },
+  {
+   "start": 7.66,
+   "end": 7.94,
+   "text": "fish"
+  },
+  {
+   "start": 7.94,
+   "end": 8.12,
+   "text": "in"
+  },
+  {
+   "start": 8.12,
+   "end": 8.3,
+   "text": "about"
+  },
+  {
+   "start": 8.3,
+   "end": 8.62,
+   "text": "thirty"
+  },
+  {
+   "start": 8.62,
+   "end": 9.16,
+   "text": "seconds."
+  },
+  {
+   "start": 9.68,
+   "end": 9.88,
+   "text": "On"
+  },
+  {
+   "start": 9.88,
+   "end": 10.18,
+   "text": "deck,"
+  },
+  {
+   "start": 10.48,
+   "end": 10.6,
+   "text": "the"
+  },
+  {
+   "start": 10.6,
+   "end": 10.8,
+   "text": "crew"
+  },
+  {
+   "start": 10.8,
+   "end": 11.06,
+   "text": "learns"
+  },
+  {
+   "start": 11.06,
+   "end": 11.16,
+   "text": "of"
+  },
+  {
+   "start": 11.16,
+   "end": 11.3,
+   "text": "it"
+  },
+  {
+   "start": 11.3,
+   "end": 11.62,
+   "text": "later,"
+  },
+  {
+   "start": 11.62,
+   "end": 12.0,
+   "text": "when"
+  },
+  {
+   "start": 12.0,
+   "end": 12.36,
+   "text": "a"
+  },
+  {
+   "start": 12.36,
+   "end": 12.48,
+   "text": "hook"
+  },
+  {
+   "start": 12.48,
+   "end": 12.74,
+   "text": "can"
+  },
+  {
+   "start": 12.74,
+   "end": 12.94,
+   "text": "come"
+  },
+  {
+   "start": 12.94,
+   "end": 13.14,
+   "text": "up"
+  },
+  {
+   "start": 13.14,
+   "end": 13.34,
+   "text": "holding"
+  },
+  {
+   "start": 13.34,
+   "end": 13.82,
+   "text": "only"
+  },
+  {
+   "start": 13.82,
+   "end": 14.12,
+   "text": "the"
+  },
+  {
+   "start": 14.12,
+   "end": 14.3,
+   "text": "head"
+  },
+  {
+   "start": 14.3,
+   "end": 14.56,
+   "text": "of"
+  },
+  {
+   "start": 14.56,
+   "end": 14.62,
+   "text": "a"
+  },
+  {
+   "start": 14.62,
+   "end": 14.98,
+   "text": "tuna."
+  },
+  {
+   "start": 15.6,
+   "end": 15.66,
+   "text": "A"
+  },
+  {
+   "start": 15.66,
+   "end": 15.84,
+   "text": "bad"
+  },
+  {
+   "start": 15.84,
+   "end": 16.18,
+   "text": "haul"
+  },
+  {
+   "start": 16.18,
+   "end": 16.44,
+   "text": "can"
+  },
+  {
+   "start": 16.44,
+   "end": 16.64,
+   "text": "cost"
+  },
+  {
+   "start": 16.64,
+   "end": 16.8,
+   "text": "the"
+  },
+  {
+   "start": 16.8,
+   "end": 16.94,
+   "text": "crew"
+  },
+  {
+   "start": 16.94,
+   "end": 17.16,
+   "text": "more"
+  },
+  {
+   "start": 17.16,
+   "end": 17.4,
+   "text": "than"
+  },
+  {
+   "start": 17.4,
+   "end": 17.76,
+   "text": "half"
+  },
+  {
+   "start": 17.76,
+   "end": 18.02,
+   "text": "of"
+  },
+  {
+   "start": 18.02,
+   "end": 18.24,
+   "text": "the"
+  },
+  {
+   "start": 18.24,
+   "end": 18.52,
+   "text": "best"
+  },
+  {
+   "start": 18.52,
+   "end": 18.86,
+   "text": "tuna"
+  },
+  {
+   "start": 18.86,
+   "end": 19.2,
+   "text": "on"
+  },
+  {
+   "start": 19.2,
+   "end": 19.24,
+   "text": "the"
+  },
+  {
+   "start": 19.24,
+   "end": 19.52,
+   "text": "line."
+  }
+ ],
+ "fallback": false
+}

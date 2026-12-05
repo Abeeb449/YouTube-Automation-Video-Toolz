@@ -1,0 +1,298 @@
+{
+ "duration": 17.74,
+ "cues": [
+  {
+   "start": 0.08,
+   "end": 3.58,
+   "text": "About 140 of the island whales\nare left, and the number"
+  },
+  {
+   "start": 3.58,
+   "end": 6.34,
+   "text": "falls by more than three\npercent every year."
+  },
+  {
+   "start": 6.68,
+   "end": 9.68,
+   "text": "A female raises one calf\nevery six or seven years,"
+  },
+  {
+   "start": 9.68,
+   "end": 12.92,
+   "text": "so each lost whale takes\na long time to replace."
+  },
+  {
+   "start": 13.62,
+   "end": 17.66,
+   "text": "Researchers found no new members at all\nin their last three years of surveys."
+  }
+ ],
+ "words": [
+  {
+   "start": 0.08,
+   "end": 0.38,
+   "text": "About"
+  },
+  {
+   "start": 0.38,
+   "end": 1.18,
+   "text": "140"
+  },
+  {
+   "start": 1.18,
+   "end": 1.48,
+   "text": "of"
+  },
+  {
+   "start": 1.48,
+   "end": 1.64,
+   "text": "the"
+  },
+  {
+   "start": 1.64,
+   "end": 1.82,
+   "text": "island"
+  },
+  {
+   "start": 1.82,
+   "end": 2.08,
+   "text": "whales"
+  },
+  {
+   "start": 2.08,
+   "end": 2.4,
+   "text": "are"
+  },
+  {
+   "start": 2.4,
+   "end": 2.62,
+   "text": "left,"
+  },
+  {
+   "start": 2.62,
+   "end": 3.18,
+   "text": "and"
+  },
+  {
+   "start": 3.18,
+   "end": 3.36,
+   "text": "the"
+  },
+  {
+   "start": 3.36,
+   "end": 3.58,
+   "text": "number"
+  },
+  {
+   "start": 3.58,
+   "end": 3.92,
+   "text": "falls"
+  },
+  {
+   "start": 3.92,
+   "end": 4.24,
+   "text": "by"
+  },
+  {
+   "start": 4.24,
+   "end": 4.54,
+   "text": "more"
+  },
+  {
+   "start": 4.54,
+   "end": 4.8,
+   "text": "than"
+  },
+  {
+   "start": 4.8,
+   "end": 5.42,
+   "text": "three"
+  },
+  {
+   "start": 4.8,
+   "end": 5.42,
+   "text": "percent"
+  },
+  {
+   "start": 5.42,
+   "end": 5.82,
+   "text": "every"
+  },
+  {
+   "start": 5.82,
+   "end": 6.34,
+   "text": "year."
+  },
+  {
+   "start": 6.68,
+   "end": 6.78,
+   "text": "A"
+  },
+  {
+   "start": 6.78,
+   "end": 7.0,
+   "text": "female"
+  },
+  {
+   "start": 7.0,
+   "end": 7.34,
+   "text": "raises"
+  },
+  {
+   "start": 7.34,
+   "end": 7.82,
+   "text": "one"
+  },
+  {
+   "start": 7.82,
+   "end": 8.14,
+   "text": "calf"
+  },
+  {
+   "start": 8.14,
+   "end": 8.46,
+   "text": "every"
+  },
+  {
+   "start": 8.46,
+   "end": 8.92,
+   "text": "six"
+  },
+  {
+   "start": 8.92,
+   "end": 9.08,
+   "text": "or"
+  },
+  {
+   "start": 9.08,
+   "end": 9.34,
+   "text": "seven"
+  },
+  {
+   "start": 9.34,
+   "end": 9.68,
+   "text": "years,"
+  },
+  {
+   "start": 9.68,
+   "end": 10.22,
+   "text": "so"
+  },
+  {
+   "start": 10.22,
+   "end": 10.56,
+   "text": "each"
+  },
+  {
+   "start": 10.56,
+   "end": 10.86,
+   "text": "lost"
+  },
+  {
+   "start": 10.86,
+   "end": 11.12,
+   "text": "whale"
+  },
+  {
+   "start": 11.12,
+   "end": 11.36,
+   "text": "takes"
+  },
+  {
+   "start": 11.36,
+   "end": 11.76,
+   "text": "a"
+  },
+  {
+   "start": 11.76,
+   "end": 12.1,
+   "text": "long"
+  },
+  {
+   "start": 12.1,
+   "end": 12.32,
+   "text": "time"
+  },
+  {
+   "start": 12.32,
+   "end": 12.52,
+   "text": "to"
+  },
+  {
+   "start": 12.52,
+   "end": 12.92,
+   "text": "replace."
+  },
+  {
+   "start": 13.62,
+   "end": 13.74,
+   "text": "Researchers"
+  },
+  {
+   "start": 13.74,
+   "end": 14.16,
+   "text": "found"
+  },
+  {
+   "start": 14.16,
+   "end": 14.64,
+   "text": "no"
+  },
+  {
+   "start": 14.64,
+   "end": 14.86,
+   "text": "new"
+  },
+  {
+   "start": 14.86,
+   "end": 15.14,
+   "text": "members"
+  },
+  {
+   "start": 15.14,
+   "end": 15.58,
+   "text": "at"
+  },
+  {
+   "start": 15.58,
+   "end": 15.78,
+   "text": "all"
+  },
+  {
+   "start": 15.78,
+   "end": 15.94,
+   "text": "in"
+  },
+  {
+   "start": 15.94,
+   "end": 16.06,
+   "text": "their"
+  },
+  {
+   "start": 16.06,
+   "end": 16.38,
+   "text": "last"
+  },
+  {
+   "start": 16.38,
+   "end": 16.76,
+   "text": "three"
+  },
+  {
+   "start": 16.76,
+   "end": 17.08,
+   "text": "years"
+  },
+  {
+   "start": 17.08,
+   "end": 17.24,
+   "text": "of"
+  },
+  {
+   "start": 17.24,
+   "end": 17.66,
+   "text": "surveys."
+  }
+ ],
+ "fallback": false
+}
