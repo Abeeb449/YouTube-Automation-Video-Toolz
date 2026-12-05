@@ -51,7 +51,21 @@ def _service():
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
 
 
-def upload(build_dir: Path, privacy: str | None = None) -> str:
+def _check_status(yt, vid: str, wanted: str) -> str:
+    """The privacy YouTube really gave the video. Uploads through the API from a Google Cloud project that YouTube has
+    not audited are kept private whatever was asked for; this is said plainly instead of being discovered later."""
+    items = yt.videos().list(part="status", id=vid).execute().get("items") or []
+    got = (items[0].get("status") or {}).get("privacyStatus", "unknown") if items else "unknown"
+    if wanted != "private" and got == "private":
+        warn(f"YouTube kept the video private although {wanted} was asked for. Videos uploaded through the API from a "
+             "Google Cloud project that YouTube has not audited stay private; the project needs YouTube's API audit "
+             "(https://support.google.com/youtube/contact/yt_api_form) before uploads can be unlisted, scheduled or public.")
+    return got
+
+
+def upload(build_dir: Path, privacy: str | None = None, publish_at: str | None = None) -> str:
+    """Upload the rendered video in build_dir (its manifest.json, video, thumbnail and captions).
+    publish_at (RFC 3339, e.g. 2026-12-10T15:00:00Z): the video stays private and YouTube makes it public then."""
     from googleapiclient.http import MediaFileUpload
 
     manifest = json.loads((build_dir / "manifest.json").read_text())
@@ -61,9 +75,10 @@ def upload(build_dir: Path, privacy: str | None = None) -> str:
         "privacyStatus": privacy or yt_cfg.get("privacy", "private"),
         "selfDeclaredMadeForKids": bool(yt_cfg.get("made_for_kids", False)),
     }
-    if yt_cfg.get("publish_at"):
+    when = publish_at or yt_cfg.get("publish_at")
+    if when:
         status["privacyStatus"] = "private"
-        status["publishAt"] = yt_cfg["publish_at"]
+        status["publishAt"] = when
     if "synthetic_media" in yt_cfg:
         status["containsSyntheticMedia"] = bool(yt_cfg["synthetic_media"])
     body = {
@@ -88,6 +103,8 @@ def upload(build_dir: Path, privacy: str | None = None) -> str:
             log(f"   upload {int(st.progress() * 100)}%")
     vid = resp["id"]
     log(f"Uploaded: https://youtu.be/{vid}")
+    got = _check_status(yt, vid, "scheduled" if when else status["privacyStatus"])
+    log(f"   YouTube status: {got}" + (f", to go public at {when}" if when and got == "private" else ""))
 
     if manifest.get("thumbnail"):
         try:
@@ -111,5 +128,38 @@ def upload(build_dir: Path, privacy: str | None = None) -> str:
                 "playlistId": yt_cfg["playlist_id"], "resourceId": {"kind": "youtube#video", "videoId": vid}}}).execute()
         except Exception as exc:  # noqa: BLE001
             warn(f"could not add to playlist: {exc}")
-    (build_dir / "youtube.json").write_text(json.dumps({"id": vid, "url": f"https://youtu.be/{vid}"}, indent=2))
+    (build_dir / "youtube.json").write_text(json.dumps({"id": vid, "url": f"https://youtu.be/{vid}", "privacy": got,
+                                                        **({"publish_at": when} if when else {})}, indent=2))
     return vid
+
+
+def test_upload(workdir: Path) -> str:
+    """Check the YouTube keys and what YouTube does with this project's uploads, without touching a real video: a
+    5-second test clip is uploaded as unlisted, its status read back, and the clip deleted again.
+    Returns the privacy YouTube gave it ("unlisted" = uploads are free to be unlisted or scheduled; "private" = the
+    Google Cloud project is not audited and every API upload stays private)."""
+    import subprocess
+
+    from googleapiclient.http import MediaFileUpload
+
+    yt = _service()
+    workdir.mkdir(parents=True, exist_ok=True)
+    clip = workdir / "ytauto-upload-test.mp4"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "testsrc=size=640x360:rate=30:duration=5",
+                    "-f", "lavfi", "-i", "sine=frequency=440:duration=5", "-shortest", "-c:v", "libx264", "-pix_fmt", "yuv420p",
+                    "-c:a", "aac", str(clip)], check=True)
+    body = {"snippet": {"title": "ytauto upload test (deleted automatically)", "description": "Upload test.", "categoryId": "22"},
+            "status": {"privacyStatus": "unlisted", "selfDeclaredMadeForKids": False}}
+    resp = yt.videos().insert(part="snippet,status", body=body, media_body=MediaFileUpload(str(clip), resumable=True)).execute()
+    vid = resp["id"]
+    log(f"Test clip uploaded (https://youtu.be/{vid}); the keys work.")
+    got = _check_status(yt, vid, "unlisted")
+    log(f"   YouTube gave it: {got}")
+    try:
+        yt.videos().delete(id=vid).execute()
+        log("   test clip deleted")
+    except Exception as exc:  # noqa: BLE001
+        warn(f"could not delete the test clip https://youtu.be/{vid}: delete it in YouTube Studio ({exc})")
+    if got == "unlisted":
+        log("Uploads from this project can be private, unlisted or scheduled.")
+    return got

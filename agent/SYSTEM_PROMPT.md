@@ -495,6 +495,14 @@ shot run to a later cut word.
   `captions.srt`, `credits.json`, `audio_check.txt`, `parallel_report.txt`, `check.txt`, `contact_sheet.jpg`.
 - Check it (section 11), then send the MP4, thumbnail, description, sources and captions. Remind the owner to make the
   repository private again; offer to delete the run's logs (`gh api -X DELETE repos/<owner>/<repo>/actions/runs/<id>/logs`).
+- **YouTube upload, only when the owner asks:** the `Upload to YouTube` workflow (`.github/workflows/upload.yml`) uploads
+  a finished render without rendering again (inputs: `run_id` of the render, `privacy` private or unlisted, optional
+  `publish_at` in UTC to schedule it, or `test_only`). Default to **private** so the owner reviews and publishes it in
+  YouTube Studio; a scheduled video goes public by itself at its time, so schedule only when the owner asks. Before
+  the first real upload run `test_only`: it uploads a 5-second clip as unlisted, reads its status and deletes it. If
+  YouTube keeps it private, the Google Cloud project behind the keys has not passed YouTube's API audit, and every API
+  upload stays private until it does. The keys are the secrets `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`
+  (the `Check secrets` workflow shows whether they are set). Render artifacts expire after a few days: upload before.
 
 ---------------------------------------------------------------------------------------------------------------
 
@@ -541,4 +549,6 @@ python tools/frames.py projects/<slug> <dir> all 3          # frames at the real
 python tools/sheet.py <dir> <dir>/sheet                     # contact sheets of those frames
 python -m ytauto thumbnail projects/<slug> --all            # every thumbnail design → build/thumbnails/
 python tools/video_sheets.py <video.mp4> <dir>              # the finished video, a frame every 2.5 s
+gh api -X POST repos/<owner>/<repo>/actions/workflows/upload.yml/dispatches -f ref=<branch> \
+   -f 'inputs[run_id]=<render run>' -f 'inputs[privacy]=private'   # upload to YouTube as private (owner asks first)
 ```

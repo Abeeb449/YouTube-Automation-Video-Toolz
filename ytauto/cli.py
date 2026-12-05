@@ -463,11 +463,23 @@ def cmd_cutout(a) -> int:
 
 
 def cmd_upload(a) -> int:
-    from .config import load_project
     from .youtube import upload
 
-    project = load_project(a.project)
-    upload(project.build_dir, a.privacy)
+    if a.dir:                       # a rendered video's folder (a downloaded render artifact): no project needed
+        build = Path(a.dir)
+    elif not a.project:
+        raise YtautoError("give the project folder, or --dir with a rendered video's folder")
+    else:
+        from .config import load_project
+        build = load_project(a.project).build_dir
+    upload(build, a.privacy, a.publish_at)
+    return 0
+
+
+def cmd_youtube_test(a) -> int:
+    from .youtube import test_upload
+
+    test_upload(Path(a.workdir))
     return 0
 
 
@@ -593,9 +605,15 @@ def main(argv: list[str] | None = None) -> int:
     p.set_defaults(fn=cmd_cutout)
 
     p = sp.add_parser("upload", help="upload a rendered project to YouTube")
-    p.add_argument("project")
+    p.add_argument("project", nargs="?", help="the project folder (its build/ is uploaded)")
+    p.add_argument("--dir", help="instead of a project: a rendered video's folder (manifest.json, video, thumbnail, captions)")
     p.add_argument("--privacy", choices=["private", "unlisted", "public"])
+    p.add_argument("--publish-at", dest="publish_at", help="schedule: stays private, goes public at this time (e.g. 2026-12-10T15:00:00Z)")
     p.set_defaults(fn=cmd_upload)
+
+    p = sp.add_parser("youtube-test", help="check the YouTube keys: upload a 5-second clip as unlisted, read its status, delete it")
+    p.add_argument("--workdir", default="build/youtube-test")
+    p.set_defaults(fn=cmd_youtube_test)
 
     p = sp.add_parser("youtube-auth", help="one-time OAuth to get a YouTube refresh token")
     p.add_argument("--client-secrets", required=True)

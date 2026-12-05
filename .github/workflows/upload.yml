@@ -1,0 +1,91 @@
+# Upload a video that has already been rendered to YouTube, without rendering it again: as PRIVATE (only you see it;
+# you publish it yourself in YouTube Studio when you are happy with it), UNLISTED (anyone with the link), or
+# SCHEDULED (it stays private and YouTube makes it public at the time you give). Title, description, tags, category,
+# thumbnail and captions come from the render; "made for kids" is no and the video is declared as containing
+# synthetic media (AI voice, generated pictures), as YouTube asks.
+#
+# "test only" checks the keys first: a 5-second clip is uploaded as unlisted, its status read back and the clip
+# deleted. If YouTube keeps it private, the Google Cloud project behind the keys has not passed YouTube's API audit,
+# and every upload through the API stays private until it does (https://support.google.com/youtube/contact/yt_api_form).
+name: Upload to YouTube
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "The render run whose video to upload: the number at the end of its page address (…/actions/runs/NUMBER). Not needed for 'test only'."
+        required: false
+        default: ""
+      privacy:
+        description: "private = only you can see it, you publish it yourself; unlisted = anyone with the link can see it"
+        type: choice
+        options: [private, unlisted]
+        default: private
+      publish_at:
+        description: "Optional, to schedule: the time YouTube makes it PUBLIC, in UTC, e.g. 2026-12-10T15:00:00Z (until then it is private). Leave empty to publish it yourself."
+        required: false
+        default: ""
+      test_only:
+        description: "Only test the keys: upload a 5-second clip as unlisted, read its status, delete it"
+        type: boolean
+        default: false
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      RUN_ID: ${{ inputs.run_id }}
+      PRIVACY: ${{ inputs.privacy }}
+      PUBLISH_AT: ${{ inputs.publish_at }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install the upload tools
+        run: pip install --quiet pyyaml google-api-python-client google-auth-oauthlib
+
+      - name: Test the keys
+        if: inputs.test_only
+        run: python -m ytauto youtube-test --workdir "$RUNNER_TEMP/youtube-test"
+
+      - name: Check the inputs
+        if: ${{ !inputs.test_only }}
+        run: |
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]] || { echo "::error::run_id must be the render run's number"; exit 1; }
+          if [ -n "$PUBLISH_AT" ]; then
+            [[ "$PUBLISH_AT" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}(:[0-9]{2})?Z$ ]] || {
+              echo "::error::publish_at must look like 2026-12-10T15:00:00Z (UTC)"; exit 1; }
+            [ "$(date -u -d "$PUBLISH_AT" +%s)" -gt "$(date -u +%s)" ] || { echo "::error::publish_at is in the past"; exit 1; }
+          fi
+
+      - name: Download the rendered video
+        if: ${{ !inputs.test_only }}
+        uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          pattern: "*-video"
+          path: rendered
+
+      - name: Upload
+        if: ${{ !inputs.test_only }}
+        run: |
+          manifest=$(find rendered -name manifest.json | head -1)
+          [ -n "$manifest" ] || { echo "::error::no rendered video found in run $RUN_ID (the artifact may have expired)"; exit 1; }
+          dir=$(dirname "$manifest")
+          python -m ytauto upload --dir "$dir" --privacy "$PRIVACY" ${PUBLISH_AT:+--publish-at "$PUBLISH_AT"}
+          {
+            echo "### Uploaded to YouTube"
+            python -c "import json,sys; d=json.load(open(sys.argv[1])); print(f\"- {d['url']}\"); print(f\"- status: {d['privacy']}\" + (f\", public at {d['publish_at']}\" if d.get('publish_at') else ''))" "$dir/youtube.json"
+          } >> "$GITHUB_STEP_SUMMARY"
