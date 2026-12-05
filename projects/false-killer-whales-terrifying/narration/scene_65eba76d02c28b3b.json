@@ -1,0 +1,308 @@
+{
+ "duration": 17.74,
+ "cues": [
+  {
+   "start": 0.08,
+   "end": 3.28,
+   "text": "The body behind those clicks\nis six metres long in a"
+  },
+  {
+   "start": 3.28,
+   "end": 6.54,
+   "text": "big male, about 20 feet,\nand heavier than a tonne."
+  },
+  {
+   "start": 6.54,
+   "end": 9.38,
+   "text": "Thick teeth shaped like\ncones fill the mouth."
+  },
+  {
+   "start": 9.8,
+   "end": 13.96,
+   "text": "Its skull looks so much like a killer\nwhale's that scientists borrowed the name."
+  },
+  {
+   "start": 14.44,
+   "end": 17.66,
+   "text": "The animal itself is a dolphin,\none of the largest on Earth."
+  }
+ ],
+ "words": [
+  {
+   "start": 0.08,
+   "end": 0.22,
+   "text": "The"
+  },
+  {
+   "start": 0.22,
+   "end": 0.5,
+   "text": "body"
+  },
+  {
+   "start": 0.5,
+   "end": 0.82,
+   "text": "behind"
+  },
+  {
+   "start": 0.82,
+   "end": 1.08,
+   "text": "those"
+  },
+  {
+   "start": 1.08,
+   "end": 1.32,
+   "text": "clicks"
+  },
+  {
+   "start": 1.32,
+   "end": 1.68,
+   "text": "is"
+  },
+  {
+   "start": 1.68,
+   "end": 2.18,
+   "text": "six"
+  },
+  {
+   "start": 2.18,
+   "end": 2.42,
+   "text": "metres"
+  },
+  {
+   "start": 2.42,
+   "end": 2.84,
+   "text": "long"
+  },
+  {
+   "start": 2.84,
+   "end": 3.04,
+   "text": "in"
+  },
+  {
+   "start": 3.04,
+   "end": 3.28,
+   "text": "a"
+  },
+  {
+   "start": 3.28,
+   "end": 3.48,
+   "text": "big"
+  },
+  {
+   "start": 3.48,
+   "end": 3.78,
+   "text": "male,"
+  },
+  {
+   "start": 3.92,
+   "end": 4.12,
+   "text": "about"
+  },
+  {
+   "start": 4.12,
+   "end": 4.58,
+   "text": "20"
+  },
+  {
+   "start": 4.58,
+   "end": 4.94,
+   "text": "feet,"
+  },
+  {
+   "start": 5.48,
+   "end": 5.54,
+   "text": "and"
+  },
+  {
+   "start": 5.54,
+   "end": 5.8,
+   "text": "heavier"
+  },
+  {
+   "start": 5.8,
+   "end": 6.06,
+   "text": "than"
+  },
+  {
+   "start": 6.06,
+   "end": 6.32,
+   "text": "a"
+  },
+  {
+   "start": 6.32,
+   "end": 6.54,
+   "text": "tonne."
+  },
+  {
+   "start": 6.54,
+   "end": 7.34,
+   "text": "Thick"
+  },
+  {
+   "start": 7.34,
+   "end": 7.72,
+   "text": "teeth"
+  },
+  {
+   "start": 7.72,
+   "end": 8.0,
+   "text": "shaped"
+  },
+  {
+   "start": 8.0,
+   "end": 8.36,
+   "text": "like"
+  },
+  {
+   "start": 8.36,
+   "end": 8.68,
+   "text": "cones"
+  },
+  {
+   "start": 8.68,
+   "end": 8.92,
+   "text": "fill"
+  },
+  {
+   "start": 8.92,
+   "end": 9.18,
+   "text": "the"
+  },
+  {
+   "start": 9.18,
+   "end": 9.38,
+   "text": "mouth."
+  },
+  {
+   "start": 9.8,
+   "end": 10.12,
+   "text": "Its"
+  },
+  {
+   "start": 10.12,
+   "end": 10.42,
+   "text": "skull"
+  },
+  {
+   "start": 10.42,
+   "end": 10.72,
+   "text": "looks"
+  },
+  {
+   "start": 10.72,
+   "end": 11.06,
+   "text": "so"
+  },
+  {
+   "start": 11.06,
+   "end": 11.28,
+   "text": "much"
+  },
+  {
+   "start": 11.28,
+   "end": 11.48,
+   "text": "like"
+  },
+  {
+   "start": 11.48,
+   "end": 11.64,
+   "text": "a"
+  },
+  {
+   "start": 11.64,
+   "end": 11.86,
+   "text": "killer"
+  },
+  {
+   "start": 11.86,
+   "end": 12.2,
+   "text": "whale's"
+  },
+  {
+   "start": 12.2,
+   "end": 12.68,
+   "text": "that"
+  },
+  {
+   "start": 12.68,
+   "end": 13.04,
+   "text": "scientists"
+  },
+  {
+   "start": 13.04,
+   "end": 13.48,
+   "text": "borrowed"
+  },
+  {
+   "start": 13.48,
+   "end": 13.7,
+   "text": "the"
+  },
+  {
+   "start": 13.7,
+   "end": 13.96,
+   "text": "name."
+  },
+  {
+   "start": 14.44,
+   "end": 14.62,
+   "text": "The"
+  },
+  {
+   "start": 14.62,
+   "end": 14.8,
+   "text": "animal"
+  },
+  {
+   "start": 14.8,
+   "end": 15.26,
+   "text": "itself"
+  },
+  {
+   "start": 15.26,
+   "end": 15.5,
+   "text": "is"
+  },
+  {
+   "start": 15.5,
+   "end": 15.7,
+   "text": "a"
+  },
+  {
+   "start": 15.7,
+   "end": 16.06,
+   "text": "dolphin,"
+  },
+  {
+   "start": 16.26,
+   "end": 16.44,
+   "text": "one"
+  },
+  {
+   "start": 16.44,
+   "end": 16.46,
+   "text": "of"
+  },
+  {
+   "start": 16.46,
+   "end": 16.8,
+   "text": "the"
+  },
+  {
+   "start": 16.8,
+   "end": 17.06,
+   "text": "largest"
+  },
+  {
+   "start": 17.06,
+   "end": 17.38,
+   "text": "on"
+  },
+  {
+   "start": 17.38,
+   "end": 17.66,
+   "text": "Earth."
+  }
+ ],
+ "fallback": false
+}

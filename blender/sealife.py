@@ -1421,6 +1421,198 @@ def build_giant_squid():
     return body, (-2.22, 2.0), "yaw"
 
 
+
+
+# ------------------------------------------------------------------------------------------ false killer whales: the six new animals
+def build_humpback():
+    """A humpback whale: a robust body, a broad head with small bumps (tubercles) on the rostrum,
+    very long pectoral fins (about a third of the body), a small hooked dorsal fin, a broad fluke,
+    and grooved skin under the throat. Dark above, pale below, with white on the pectoral fins."""
+    body = loft_body("humpback", [
+        (2.00, 0.05, 0, 0, 0), (1.92, 0.06, 0.10, 0.10, 0.09), (1.75, 0.08, 0.22, 0.20, 0.19),
+        (1.50, 0.10, 0.33, 0.30, 0.30), (1.10, 0.10, 0.40, 0.38, 0.40), (0.60, 0.08, 0.44, 0.44, 0.46),
+        (0.10, 0.06, 0.44, 0.46, 0.47), (-0.40, 0.05, 0.40, 0.42, 0.42), (-0.90, 0.04, 0.30, 0.32, 0.31),
+        (-1.30, 0.04, 0.18, 0.20, 0.19), (-1.60, 0.04, 0.10, 0.11, 0.10), (-1.80, 0.04, 0, 0, 0)])
+    black, grey, white = hexcol("#0c0e10"), hexcol("#3a4046"), hexcol("#d8d5cc")
+
+    def extra(s, col):
+        # throat grooves: pale lines running along the belly under the head
+        gx = s.m("ADD", s.x, s.m("MULTIPLY", s.z, 0.4))
+        step = 0.09
+        groove = s.inv(s.above(s.m("PINGPONG", gx, step / 2), step * 0.10, step * 0.07))
+        where = s.both(s.band(s.x, 0.9, 2.0, 0.05), s.inv(s.above(s.z, -0.18, 0.06)))
+        col = s.mix(s.m("MULTIPLY", s.both(groove, where), 0.7), col, grey)
+        return col
+    body.data.materials.append(_cape_skin("humpback_skin", black, black, hexcol("#23262a"),
+                                          [(-2.0, 0.42), (2.0, 0.42)], [(-2.0, -0.30), (0.0, -0.40), (2.0, -0.28)], 0.30, extra))
+    d = fin("dorsal", [(-0.30, 0.44), (-0.42, 0.58), (-0.58, 0.66), (-0.72, 0.62)],
+            [(-0.72, 0.43), (-0.70, 0.50), (-0.68, 0.58), (-0.72, 0.615)], 0.09, n=10)
+    # pectoral fins: very long, about a third of the body, with a knobbly leading edge
+    flip = _pair("flipper", [(1.15, 0.30, -0.20), (0.95, 0.62, -0.32), (0.70, 0.95, -0.42), (0.40, 1.18, -0.48), (0.15, 1.30, -0.50)],
+                 [(0.85, 0.30, -0.24), (0.65, 0.58, -0.35), (0.45, 0.88, -0.44), (0.20, 1.10, -0.49), (0.13, 1.28, -0.50)], 0.07, tip_thick=0.02)
+    fluke = _pair("fluke", [(-1.45, 0.05, 0.04), (-1.65, 0.30, 0.05), (-1.88, 0.55, 0.06), (-2.02, 0.62, 0.065)],
+                  [(-1.85, 0.0, 0.04), (-1.92, 0.22, 0.05), (-2.00, 0.48, 0.06), (-2.05, 0.60, 0.065)], 0.06)
+    _give([d] + fluke, plain("humpback_dark", black, rough=0.3))
+    _give(flip, plain("humpback_fin", hexcol("#1a1d20"), rough=0.3))
+    eye = plain("eye", hexcol("#020203"), rough=0.05)
+    for sd in (1, -1):
+        ball(f"eye{sd}", (1.45, 0.34 * sd, -0.02), 0.022, eye)
+    # tubercles: small bumps along the top of the rostrum
+    tub = plain("tubercle", hexcol("#c9c4b8"), rough=0.5)
+    for x, z in ((1.95, 0.10), (1.82, 0.13), (1.68, 0.16)):
+        for sd in (1, -1):
+            ball(f"tub{x}{sd}", (x, 0.10 * sd, z), 0.028, tub)
+    return body, (-2.05, 2.0), "pitch"
+
+
+def build_bottlenose():
+    """A common bottlenose dolphin: a grey body, a short distinct beak, a curved dorsal fin set
+    near the middle of the back, and a pale belly. No spots."""
+    body = loft_body("bottlenose", [
+        (2.00, -0.03, 0, 0, 0), (1.94, -0.03, 0.04, 0.035, 0.03), (1.82, -0.03, 0.06, 0.055, 0.05),
+        (1.66, -0.02, 0.09, 0.10, 0.085), (1.50, 0.0, 0.16, 0.20, 0.16), (1.15, 0.01, 0.24, 0.29, 0.24),
+        (0.70, 0.01, 0.28, 0.33, 0.29), (0.20, 0.01, 0.27, 0.32, 0.28), (-0.30, 0.02, 0.215, 0.27, 0.24),
+        (-0.80, 0.03, 0.13, 0.20, 0.18), (-1.20, 0.03, 0.07, 0.13, 0.11), (-1.50, 0.03, 0.045, 0.07, 0.06),
+        (-1.62, 0.03, 0, 0, 0)])
+    cape, flank, belly = hexcol("#4a545c"), hexcol("#7d8890"), hexcol("#d3d8da")
+    body.data.materials.append(_cape_skin("bottlenose_skin", cape, flank, belly,
+                                          [(-1.6, 0.10), (-0.6, 0.14), (0.0, 0.02), (0.6, 0.14), (1.4, 0.12), (2.0, 0.04)],
+                                          [(-1.6, -0.06), (-0.8, -0.16), (0.0, -0.20), (0.8, -0.18), (1.5, -0.10), (2.0, -0.05)], 0.3))
+    d = fin("dorsal", [(0.32, 0.30), (0.18, 0.48), (0.0, 0.64), (-0.20, 0.74), (-0.34, 0.76)],
+            [(-0.16, 0.31), (-0.15, 0.45), (-0.20, 0.58), (-0.27, 0.69), (-0.34, 0.755)], 0.07, n=12)
+    flip = _pair("flipper", [(1.02, 0.22, -0.15), (0.92, 0.38, -0.25), (0.78, 0.50, -0.33), (0.64, 0.56, -0.38)],
+                 [(0.82, 0.22, -0.19), (0.72, 0.36, -0.28), (0.66, 0.48, -0.35), (0.63, 0.55, -0.38)], 0.05, tip_thick=0.02)
+    fluke = _pair("fluke", [(-1.32, 0.04, 0.035), (-1.50, 0.20, 0.04), (-1.68, 0.36, 0.045), (-1.82, 0.42, 0.05)],
+                  [(-1.66, 0.0, 0.035), (-1.72, 0.15, 0.04), (-1.80, 0.30, 0.045), (-1.85, 0.41, 0.05)], 0.045)
+    _give([d] + flip + fluke, plain("bottlenose_dark", cape, rough=0.3))
+    eye = plain("eye", hexcol("#020203"), rough=0.05)
+    for sd in (1, -1):
+        ball(f"eye{sd}", (1.50, 0.19 * sd, 0.02), 0.017, eye)
+    return body, (-1.85, 2.0), "pitch"
+
+
+def build_yellowfin():
+    """A yellowfin tuna: a deep torpedo body, metallic blue-black above and silver below, a yellow
+    stripe along the flank, a long sickle-shaped second dorsal fin and anal fin in yellow, small
+    yellow finlets along the tail stock, and a deeply forked tail."""
+    s = Skin("yellowfin_skin", 0.22)
+    back, belly = hexcol("#1d3a5c"), hexcol("#dfe4e6")
+    col = s.mix(s.above(s.z, 0.02, 0.06), belly, back)
+    stripe = s.both(s.band(s.z, -0.08, 0.06, 0.04), s.band(s.x, -1.2, 1.5, 0.2))
+    col = s.mix(s.m("MULTIPLY", stripe, 0.75), col, hexcol("#e8c33a"))
+    skin = s.finish(col, bump=0.01, bump_scale=120.0)
+    body = loft_body("yellowfin", [(2.00, 0.0, 0, 0, 0), (1.90, -0.01, 0.05, 0.07, 0.07), (1.60, 0.0, 0.15, 0.24, 0.24),
+                                   (1.00, 0.0, 0.22, 0.36, 0.34), (0.30, 0.0, 0.22, 0.35, 0.32), (-0.40, 0.0, 0.16, 0.26, 0.24),
+                                   (-1.10, 0.0, 0.07, 0.11, 0.11), (-1.45, 0.0, 0.04, 0.05, 0.05), (-1.55, 0.0, 0, 0, 0)])
+    body.data.materials.append(skin)
+    yellow = plain("yellowfin_yellow", hexcol("#e8c33a"), rough=0.3)
+    fins = [fin("d1", [(0.95, 0.34), (0.80, 0.54), (0.55, 0.50)], [(0.30, 0.34), (0.35, 0.42), (0.50, 0.49)], 0.02, n=6),
+            fin("d2", [(0.10, 0.32), (-0.10, 0.62), (-0.35, 0.78), (-0.55, 0.70)], [(-0.45, 0.28), (-0.42, 0.42), (-0.40, 0.60), (-0.52, 0.68)], 0.02, n=8),
+            fin("an", [(-0.05, -0.30), (-0.20, -0.58), (-0.42, -0.72), (-0.60, -0.64)], [(-0.50, -0.26), (-0.48, -0.38), (-0.46, -0.54), (-0.57, -0.62)], 0.02, n=8),
+            fin("tU", [(-1.42, 0.04), (-1.70, 0.36), (-1.98, 0.58)], [(-1.58, 0.02), (-1.70, 0.18), (-2.00, 0.56)], 0.02, n=7),
+            fin("tL", [(-1.42, -0.04), (-1.70, -0.36), (-1.98, -0.58)], [(-1.58, -0.02), (-1.70, -0.18), (-2.00, -0.56)], 0.02, n=7)]
+    for k in range(5):                  # yellow finlets above and below the tail stock
+        x = -0.55 - k * 0.17
+        for sg in (1, -1):
+            fins.append(fin(f"fl{k}{sg}", [(x, sg * (0.20 - 0.025 * k)), (x - 0.05, sg * (0.27 - 0.03 * k))],
+                            [(x - 0.10, sg * (0.18 - 0.025 * k)), (x - 0.07, sg * (0.26 - 0.03 * k))], 0.012, n=3))
+    _give(fins, yellow)
+    pect = _pair("pect", [(1.10, 0.20, -0.02), (0.92, 0.32, -0.08), (0.70, 0.38, -0.12)], [(0.92, 0.20, -0.06), (0.80, 0.30, -0.10), (0.68, 0.37, -0.12)], 0.015, n=5)
+    _give(pect, plain("yellowfin_fin", hexcol("#3d5a5a"), rough=0.3))
+    eye = plain("eye", hexcol("#050607"), rough=0.05)
+    for sd in (1, -1):
+        ball(f"eye{sd}", (1.62, 0.14 * sd, 0.08), 0.05, eye)
+    return body, (-2.0, 2.0), "yaw"
+
+
+def build_swordfish():
+    """A broadbill swordfish, about three metres: a long flat bill in front of a dark torpedo body,
+    a tall first dorsal fin, no pelvic fins, a deeply forked tail, dark brown-black above and pale below."""
+    s = Skin("swordfish_skin", 0.3)
+    back, belly = hexcol("#2b2620"), hexcol("#cfc9bd")
+    col = s.mix(s.above(s.z, 0.0, 0.06), belly, back)
+    skin = s.finish(col, bump=0.01, bump_scale=120.0)
+    # the bill: a flat blade from the nose of the body (x 1.1) to the tip (x 2.0)
+    bill = loft_body("swordbill", [(2.00, 0.0, 0, 0, 0), (1.85, 0.0, 0.055, 0.012, 0.012), (1.55, 0.0, 0.085, 0.018, 0.018),
+                                   (1.30, 0.0, 0.10, 0.025, 0.025), (1.10, 0.0, 0.10, 0.03, 0.03)], ring=12, rings=16)
+    bill.data.materials.append(skin)
+    body = loft_body("swordfish", [(1.15, 0.0, 0.10, 0.03, 0.03), (1.05, 0.0, 0.16, 0.20, 0.20),
+                                   (0.60, 0.0, 0.22, 0.32, 0.30), (0.0, 0.0, 0.22, 0.34, 0.32), (-0.60, 0.0, 0.17, 0.26, 0.24),
+                                   (-1.10, 0.0, 0.08, 0.12, 0.12), (-1.45, 0.0, 0.04, 0.05, 0.05), (-1.55, 0.0, 0, 0, 0)])
+    body.data.materials.append(skin)
+    dark = plain("swordfish_dark", back, rough=0.3)
+    fins = [fin("d1", [(0.75, 0.32), (0.55, 0.72), (0.25, 0.78), (0.05, 0.55)], [(-0.10, 0.30), (-0.05, 0.42), (0.0, 0.52), (0.03, 0.54)], 0.03, n=8),
+            fin("d2", [(-0.55, 0.26), (-0.65, 0.38), (-0.80, 0.36)], [(-0.85, 0.22), (-0.83, 0.30), (-0.82, 0.35)], 0.02, n=5),
+            fin("an", [(-0.55, -0.24), (-0.65, -0.36), (-0.80, -0.34)], [(-0.85, -0.20), (-0.83, -0.28), (-0.82, -0.33)], 0.02, n=5),
+            fin("tU", [(-1.42, 0.04), (-1.70, 0.36), (-1.98, 0.58)], [(-1.58, 0.02), (-1.70, 0.18), (-2.00, 0.56)], 0.02, n=7),
+            fin("tL", [(-1.42, -0.04), (-1.70, -0.36), (-1.98, -0.58)], [(-1.58, -0.02), (-1.70, -0.18), (-2.00, -0.56)], 0.02, n=7)]
+    _give(fins, dark)
+    pect = _pair("pect", [(0.95, 0.20, -0.05), (0.75, 0.34, -0.14), (0.55, 0.40, -0.20)], [(0.78, 0.20, -0.08), (0.65, 0.32, -0.16), (0.53, 0.39, -0.20)], 0.02, n=5)
+    _give(pect, dark)
+    eye = plain("eye", hexcol("#050607"), rough=0.05)
+    for sd in (1, -1):
+        ball(f"eye{sd}", (1.05, 0.17 * sd, 0.04), 0.05, eye)
+    return body, (-2.0, 2.0), "yaw"
+
+
+def build_mahiMahi():
+    """A mahi-mahi (dolphinfish): a deep, laterally flattened body with a steep blunt forehead,
+    a dorsal fin running almost the whole length of the back, a forked tail, bright green and gold
+    with blue spots on the flank and a yellow belly."""
+    s = Skin("mahi_skin", 0.25)
+    back, belly = hexcol("#1f7a4d"), hexcol("#e8c33a")
+    col = s.mix(s.above(s.z, 0.05, 0.08), belly, back)
+    spots = s.both(s.above(s.noise(14.0, 1.0), 0.68, 0.04), s.band(s.z, -0.05, 0.35, 0.05))
+    col = s.mix(s.m("MULTIPLY", spots, 0.8), col, hexcol("#2b6cb0"))
+    skin = s.finish(col, bump=0.01, bump_scale=120.0)
+    body = loft_body("mahi", [(2.00, 0.05, 0, 0, 0), (1.90, 0.04, 0.06, 0.10, 0.10), (1.70, 0.03, 0.14, 0.28, 0.28),
+                              (1.20, 0.03, 0.20, 0.44, 0.44), (0.60, 0.03, 0.21, 0.50, 0.50), (0.0, 0.03, 0.19, 0.46, 0.45),
+                              (-0.60, 0.03, 0.14, 0.34, 0.33), (-1.10, 0.03, 0.08, 0.18, 0.17), (-1.42, 0.03, 0.04, 0.08, 0.08),
+                              (-1.52, 0.03, 0, 0, 0)])
+    body.data.materials.append(skin)
+    green = plain("mahi_green", hexcol("#1f7a4d"), rough=0.3)
+    fins = [fin("dorsal", [(1.55, 0.42), (0.90, 0.55), (0.10, 0.58), (-0.70, 0.50), (-1.05, 0.38)],
+                      [(-1.10, 0.30), (-0.75, 0.40), (0.05, 0.48), (0.85, 0.46), (1.50, 0.40)], 0.025, n=10),
+            fin("anal", [(-0.10, -0.42), (-0.40, -0.58), (-0.75, -0.52)], [(-0.80, -0.30), (-0.75, -0.42), (-0.72, -0.50)], 0.02, n=6),
+            fin("tU", [(-1.40, 0.06), (-1.66, 0.34), (-1.92, 0.60)], [(-1.60, 0.02), (-1.72, 0.20), (-1.94, 0.58)], 0.025, n=7),
+            fin("tL", [(-1.40, -0.02), (-1.66, -0.30), (-1.92, -0.56)], [(-1.60, 0.02), (-1.72, -0.16), (-1.94, -0.54)], 0.025, n=7)]
+    _give(fins, green)
+    pect = _pair("pect", [(1.10, 0.18, -0.08), (0.92, 0.32, -0.20), (0.70, 0.38, -0.30)], [(0.88, 0.18, -0.12), (0.76, 0.30, -0.24), (0.68, 0.37, -0.30)], 0.018, n=5)
+    _give(pect, green)
+    eye = plain("eye", hexcol("#050607"), rough=0.05)
+    for sd in (1, -1):
+        ball(f"eye{sd}", (1.62, 0.15 * sd, 0.12), 0.05, eye)
+    return body, (-1.95, 2.0), "yaw"
+
+
+def build_salmon():
+    """A salmon in its ocean phase: a streamlined silver body, dark blue-grey above, a small adipose
+    fin between the dorsal fin and the tail, a forked tail, and small dark spots on the back."""
+    s = Skin("salmon_skin", 0.25)
+    back, belly = hexcol("#3a4a52"), hexcol("#dfe4e6")
+    col = s.mix(s.above(s.z, 0.02, 0.06), belly, back)
+    spots = s.both(s.above(s.noise(18.0, 1.0), 0.70, 0.04), s.above(s.z, 0.10, 0.05))
+    col = s.mix(s.m("MULTIPLY", spots, 0.85), col, hexcol("#1c262b"))
+    skin = s.finish(col, bump=0.01, bump_scale=120.0)
+    body = loft_body("salmon", [(2.00, 0.0, 0, 0, 0), (1.90, -0.01, 0.05, 0.07, 0.07), (1.60, 0.0, 0.15, 0.22, 0.22),
+                                (1.00, 0.0, 0.22, 0.32, 0.30), (0.30, 0.0, 0.22, 0.33, 0.30), (-0.40, 0.0, 0.16, 0.24, 0.22),
+                                (-1.10, 0.0, 0.07, 0.10, 0.10), (-1.45, 0.0, 0.04, 0.05, 0.05), (-1.55, 0.0, 0, 0, 0)])
+    body.data.materials.append(skin)
+    grey = plain("salmon_fin", hexcol("#4a5a62"), rough=0.3)
+    fins = [fin("d1", [(0.95, 0.30), (0.80, 0.50), (0.55, 0.46)], [(0.30, 0.30), (0.35, 0.38), (0.50, 0.45)], 0.02, n=6),
+            fin("adipose", [(-0.55, 0.26), (-0.62, 0.36), (-0.72, 0.34)], [(-0.75, 0.22), (-0.73, 0.30), (-0.72, 0.33)], 0.015, n=4),
+            fin("an", [(-0.05, -0.27), (-0.15, -0.42), (-0.30, -0.40)], [(-0.40, -0.23), (-0.38, -0.31), (-0.32, -0.39)], 0.02, n=6),
+            fin("tU", [(-1.42, 0.04), (-1.70, 0.36), (-1.98, 0.58)], [(-1.58, 0.02), (-1.70, 0.18), (-2.00, 0.56)], 0.02, n=7),
+            fin("tL", [(-1.42, -0.04), (-1.70, -0.36), (-1.98, -0.58)], [(-1.58, -0.02), (-1.70, -0.18), (-2.00, -0.56)], 0.02, n=7)]
+    _give(fins, grey)
+    pect = _pair("pect", [(1.10, 0.20, -0.02), (0.92, 0.32, -0.08), (0.70, 0.38, -0.12)], [(0.92, 0.20, -0.06), (0.80, 0.30, -0.10), (0.68, 0.37, -0.12)], 0.015, n=5)
+    _give(pect, grey)
+    eye = plain("eye", hexcol("#050607"), rough=0.05)
+    for sd in (1, -1):
+        ball(f"eye{sd}", (1.62, 0.13 * sd, 0.08), 0.05, eye)
+    return body, (-2.0, 2.0), "yaw"
+
+
 BUILDERS = {
     "spermWhale": build_sperm, "spermWhaleFemale": lambda: build_sperm(head=0.8),
     "spermWhaleScarred": lambda: build_sperm(scars=True), "spermWhaleGape": lambda: build_sperm(gape=32.0),
@@ -1435,4 +1627,6 @@ BUILDERS = {
     "pygmyKillerGape": lambda: build_feresa(gape=True),
     "pilotWhale": build_pilot_whale, "falseKiller": build_false_killer, "spottedDolphin": build_spotted_dolphin,
     "squid": build_squid, "mackerel": build_mackerel, "feresaSkull": build_feresa_skull,
+    "humpback": build_humpback, "bottlenose": build_bottlenose, "yellowfin": build_yellowfin,
+    "swordfish": build_swordfish, "mahiMahi": build_mahiMahi, "salmon": build_salmon,
 }

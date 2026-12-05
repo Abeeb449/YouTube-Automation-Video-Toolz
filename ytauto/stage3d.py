@@ -23,6 +23,7 @@ MODELS = ("greatWhite", "orca", "orcaMale", "orcaPort", "orcaStarboard", "seveng
           "pygmyKiller", "pygmyKillerScarred", "pygmyKillerBitten", "pygmyKillerBones", "pygmyKillerGape", "pilotWhale", "falseKiller",
           "spottedDolphin", "squid", "mackerel", "feresaSkull",
           "spermWhale", "spermWhaleFemale", "spermWhaleScarred", "spermWhaleGape", "spermWhaleOrgans", "spermWhaleBones", "giantSquid",
+          "humpback", "bottlenose", "yellowfin", "swordfish", "mahiMahi", "salmon",
           # the same animals with fewer triangles, for shots with many of them at once
           "greatWhiteLo", "sevengillLo", "bronzeWhalerLo", "pygmyKillerLo", "spottedDolphinLo", "squidLo", "mackerelLo",
           "spermWhaleLo", "spermWhaleFemaleLo", "orcaLo", "orcaMaleLo")

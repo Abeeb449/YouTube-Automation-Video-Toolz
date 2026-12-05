@@ -1,0 +1,5614 @@
+# False Killer Whales Are Way More Terrifying Than You Think
+# Written by direct.py from script.txt (the narration is the script, word for word). Change the shots in
+# direct.py and run it again; this file is what gets rendered.
+preset: ocean
+title: False Killer Whales Are Way More Terrifying Than You Think
+description: False Killer Whales Are Way More Terrifying Than You Think
+tags:
+- false killer whale
+- Pseudorca crassidens
+- killer whale
+- ocean
+- deep sea
+- whale documentary
+- Hawaii
+- Beast Atlas
+sources:
+- 'Robin Baird, 2025: do false killer whales kill other dolphins? (Cascadia Research)'
+- 'Scripps Institution of Oceanography: video of a false killer whale at a longline'
+- 'Fader and others, 2021: fish theft in the Hawaii longline fishery (NOAA)'
+- 'Bayless and others, 2017: listening for false killer whales on longlines (NOAA)'
+- Study of fish losses in the Hawaii tuna longline fishery (PMC)
+- 'International Whaling Commission journal: how whale-damaged fish look on a hook'
+- 'Marine Mammal Commission, 2019 meeting: weak hooks and how often they bend'
+- 'NOAA: Hawaii deep-set longline report 2024, hooks and sets and Nature Index: 400 kilometres or nine days'
+- 'NOAA Fisheries: false killer whale species page'
+- 'NOAA Fisheries, August 2025: the Hawaiian population is declining'
+- 'Honolulu Civil Beat, August 2025: trending toward extinction'
+- 'Insider, via Yahoo: the Costa Rica diver video and Robin Baird on fish sharing'
+- 'ORCA: the 1984 Kona encounter'
+- 'William Drumm, underwater photographer: meeting false killer whales'
+- 'Harnish and others, 2024: fishing injuries on Hawaiian false killer whales'
+- 'Honolulu Civil Beat: 44 of 153 whales injured by fishing gear'
+- 'Badger and others, 2025: decline of the Hawaiian population'
+- 'Marine Mammal Commission: Hawaiian false killer whales'
+- 'NPR: the Tasmania stranding, February 2025'
+- 'Smithsonian Magazine: the Tasmania stranding'
+- 'Wikipedia: false killer whale (speed and dive depth cross-check)'
+thumbnail:
+  text: KILLER OR FRIEND?
+  use: killer-or-friend
+  designs:
+    killer-or-friend:
+      look: noir
+      scheme: brand
+      headline: KILLER|OR|FRIEND?
+      accent: OR
+      text:
+        at: right
+        width: 0.5
+        x: 0.965
+      photo:
+        file: thumbnail/false-killer-whale.jpg
+        side: left
+        width: 0.72
+      dust: false
+    would-you-take-it:
+      look: noir
+      scheme: brand
+      headline: WOULD YOU|TAKE IT?
+      accent: TAKE IT?
+      text:
+        at: right
+        width: 0.5
+        x: 0.965
+      photo:
+        file: thumbnail/false-killer-whale.jpg
+        side: left
+        width: 0.72
+      dust: false
+    feed-the-hunter:
+      look: noir
+      scheme: brand
+      headline: FEED THE|HUNTER?
+      accent: HUNTER?
+      text:
+        at: right
+        width: 0.5
+        x: 0.965
+      photo:
+        file: thumbnail/false-killer-whale.jpg
+        side: left
+        width: 0.72
+      dust: false
+  credits:
+  - 'False killer whale: U.S. Navy, Wikimedia Commons (public domain) - https://commons.wikimedia.org/wiki/File:False_killer_whale.jpg'
+youtube:
+  privacy: private
+  category_id: 15
+  synthetic_media: true
+settings:
+  padding: 0.55
+  voice:
+    delivery: told
+    instruct: 'A gripping true-story documentary narrator: a low, serious voice with quiet suspense and tension. Steady, flowing and
+      natural, at a brisk storytelling pace. Never stretch a word and never pause in the middle of a sentence.'
+  style: documentary
+  tone: suspense
+  music:
+    source: incompetech
+    generate: true
+    mood: dark
+    volume: 0.5
+    duck: 0.4
+  broll:
+    mode: photo-first
+scenes:
+- text: Seen from a boat, a false killer whale looks like a large, dark dolphin. It comes close to people, and it swims for years beside
+    bottlenose dolphins as if it were one of them. Observers at sea have also written down what this animal has been seen attacking.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: &id002
+        kind: surface
+        sky: day
+        swell: 0.3
+        sun:
+        - 0.3
+        - 0.62
+        - 0.72
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -9
+          - -0.7
+          - -3
+        - u: 1
+          p:
+          - 7
+          - -0.7
+          - -2
+      - id: b1
+        model: bottlenose
+        length: 3.0
+        path:
+        - u: 0
+          p:
+          - -6
+          - -0.6
+          - 1.5
+        - u: 1
+          p:
+          - 9
+          - -0.6
+          - 2
+      - id: b2
+        model: bottlenose
+        length: 2.8
+        path:
+        - u: 0
+          p:
+          - -11
+          - -0.8
+          - -6
+        - u: 1
+          p:
+          - 4
+          - -0.8
+          - -5
+      camera:
+      - u: 0
+        pos:
+        - -8
+        - 1.6
+        - 8
+        look:
+        - -2
+        - 0
+        - -3
+        fov: 38
+      - u: 1
+        pos:
+        - -4
+        - 1.5
+        - 7
+        look:
+        - 1
+        - 0
+        - -2.5
+        fov: 38
+      gfx:
+      - type: tag
+        at: boat
+        anchor:
+          prop: boat
+        text: Research boat
+        sub: off Hawaii
+        dir: ne
+      - type: tag
+        at: bottlenose
+        anchor:
+          actor: b1
+          point: head
+        text: Bottlenose dolphins
+        sub: swim beside them for years
+        dir: ne
+      props:
+      - kind: boat
+        id: boat
+        pos:
+        - 5
+        - 0
+        - -11
+        heading: 200
+        length: 9.0
+        crew: 2
+  - remotion: Shot3D
+    props:
+      env: &id001
+        kind: sea
+        depth: 0.3
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -10
+          - -3
+          - 0
+        - u: 1
+          p:
+          - 10
+          - -3
+          - 0
+      camera:
+      - u: 0
+        pos:
+        - -2.0
+        - 0.6
+        - 6.5
+        rel: w
+        look: w
+        fov: 38
+      - u: 1
+        pos:
+        - 2.0
+        - 0.4
+        - 6.0
+        rel: w
+        look: w
+        fov: 38
+      gfx:
+      - type: line
+        at: attacking
+        text: Observers have written down what it attacks
+        hi: attacking
+    cut: attacking
+- text: Their record begins with fish. Further down, it holds a full-grown dolphin and the calf of a humpback whale. Near the bottom
+    sits the largest toothed hunter on Earth.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id001
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -10
+          - -3
+          - 0
+        - u: 1
+          p:
+          - 10
+          - -3
+          - 0
+      - id: t1
+        model: yellowfin
+        length: 1.8
+        path:
+        - u: 0
+          p:
+          - -4
+          - -2.5
+          - 3
+        - u: 1
+          p:
+          - 6
+          - -2.5
+          - 3
+      camera:
+      - u: 0
+        pos:
+        - -8
+        - -2.2
+        - 8
+        look:
+        - -1
+        - -3
+        - 0
+        fov: 40
+      - u: 1
+        pos:
+        - -4
+        - -2.2
+        - 7
+        look:
+        - 2
+        - -3
+        - 0
+        fov: 40
+      gfx:
+      - type: rows
+        at: record
+        title: The record, so far
+        side: right
+        y: 0.16
+        w: 620
+        rows:
+        - k: First
+          v: fish
+        - k: Then
+          v: a full-grown dolphin
+        - k: Then
+          v: a humpback calf
+        - k: Then
+          v: the largest toothed hunter
+    cut: fish
+  - remotion: Shot3D
+    props:
+      env: *id001
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -10
+          - -3
+          - 0
+        - u: 1
+          p:
+          - 10
+          - -3
+          - 0
+      - id: d1
+        model: bottlenose
+        length: 3.0
+        path:
+        - u: 0
+          p:
+          - -2
+          - -2.8
+          - 2
+        - u: 1
+          p:
+          - 2
+          - -2.8
+          - 2
+      camera:
+      - u: 0
+        pos:
+        - -6
+        - -2.0
+        - 8
+        look:
+        - 0
+        - -3
+        - 0
+        fov: 36
+      - u: 1
+        pos:
+        - -3
+        - -2.0
+        - 7
+        look:
+        - 0
+        - -3
+        - 0
+        fov: 36
+      gfx:
+      - type: line
+        at: dolphin
+        text: Further down, it holds a full-grown dolphin
+        hi: full-grown dolphin
+    cut: dolphin
+  - remotion: Shot3D
+    props:
+      env: *id001
+      cast:
+      - id: c
+        model: humpback
+        length: 4.0
+        path:
+        - u: 0
+          p:
+          - -10
+          - -3.5
+          - -2
+        - u: 1
+          p:
+          - 8
+          - -3.5
+          - -2
+      - id: m
+        model: humpback
+        length: 14.0
+        path:
+        - u: 0
+          p:
+          - -13
+          - -4
+          - -7
+        - u: 1
+          p:
+          - 5
+          - -4
+          - -7
+      camera:
+      - u: 0
+        pos:
+        - -8
+        - -2.6
+        - 9
+        look:
+        - -1
+        - -3.5
+        - -3
+        fov: 42
+      - u: 1
+        pos:
+        - -4
+        - -2.6
+        - 8
+        look:
+        - 1
+        - -3.5
+        - -3
+        fov: 42
+      gfx:
+      - type: line
+        at: calf
+        text: And the calf of a humpback whale
+        hi: humpback whale
+    cut: calf
+  - remotion: Shot3D
+    props:
+      env: &id003
+        kind: sea
+        depth: 0.7
+      cast:
+      - id: s
+        model: spermWhale
+        length: 16.0
+        path:
+        - u: 0
+          p:
+          - -14
+          - -6
+          - -4
+        - u: 1
+          p:
+          - 12
+          - -6
+          - -4
+      camera:
+      - u: 0
+        pos:
+        - -10
+        - -4.5
+        - 10
+        look:
+        - 0
+        - -6
+        - -4
+        fov: 40
+      - u: 1
+        pos:
+        - -6
+        - -4.5
+        - 9
+        look:
+        - 2
+        - -6
+        - -4
+        fov: 40
+      gfx:
+      - type: tag
+        at: hunter
+        anchor:
+          actor: s
+          point: head
+        text: The largest toothed hunter
+        sub: on Earth
+        dir: ne
+    cut: hunter
+- text: One day off Hawaii, a man got into the water beside a whole pack of them. What the pack did with him is the final entry, and
+    nothing higher on the list prepares you for it.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id002
+      cast:
+      - id: g0
+        model: falseKiller
+        length: 4.93
+        path:
+        - u: 0
+          p:
+          - -6.5
+          - -0.8
+          - 3.0
+        - u: 0.5
+          p:
+          - -11.0
+          - -0.65
+          - 2.2
+        - u: 1
+          p:
+          - -15.5
+          - -0.8
+          - 3.3
+      - id: g1
+        model: falseKiller
+        length: 5.32
+        path:
+        - u: 0
+          p:
+          - -7.36
+          - -0.41
+          - -6.15
+        - u: 0.5
+          p:
+          - -2.86
+          - -0.26
+          - -5.35
+        - u: 1
+          p:
+          - 1.64
+          - -0.41
+          - -5.85
+      - id: g2
+        model: falseKiller
+        length: 5.71
+        path:
+        - u: 0
+          p:
+          - 9.78
+          - -0.03
+          - -0.3
+        - u: 0.5
+          p:
+          - 5.28
+          - 0.12
+          - -1.1
+        - u: 1
+          p:
+          - 0.78
+          - -0.03
+          - 0.0
+      - id: g3
+        model: falseKiller
+        length: 6.1
+        path:
+        - u: 0
+          p:
+          - -13.08
+          - -0.54
+          - 5.55
+        - u: 0.5
+          p:
+          - -8.58
+          - -0.39
+          - 6.35
+        - u: 1
+          p:
+          - -4.08
+          - -0.54
+          - 5.85
+      - id: g4
+        model: falseKiller
+        length: 5.14
+        path:
+        - u: 0
+          p:
+          - 4.06
+          - -0.15
+          - -3.6
+        - u: 0.5
+          p:
+          - -0.44
+          - -0.0
+          - -4.4
+        - u: 1
+          p:
+          - -4.94
+          - -0.15
+          - -3.3
+      - id: g5
+        model: falseKiller
+        length: 5.53
+        path:
+        - u: 0
+          p:
+          - 3.2
+          - -0.67
+          - 2.25
+        - u: 0.5
+          p:
+          - 7.7
+          - -0.52
+          - 3.05
+        - u: 1
+          p:
+          - 12.2
+          - -0.67
+          - 2.55
+      camera:
+      - u: 0
+        pos:
+        - -10
+        - 2.0
+        - 9
+        look:
+        - 0
+        - 0
+        - -2
+        fov: 40
+      - u: 1
+        pos:
+        - -6
+        - 1.8
+        - 8
+        look:
+        - 1
+        - 0
+        - -2
+        fov: 40
+      gfx:
+      - type: tag
+        at: Hawaii
+        anchor:
+          prop: boat
+        text: Off Hawaii
+        sub: one day
+        dir: ne
+      props:
+      - kind: boat
+        id: boat
+        pos:
+        - 6
+        - 0
+        - -12
+        heading: 190
+        length: 9.0
+        crew: 2
+  - remotion: Shot3D
+    props:
+      env: *id001
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -12
+          - -3
+          - -2
+        - u: 1
+          p:
+          - 10
+          - -3
+          - -2
+      - id: w2
+        model: falseKiller
+        length: 5.2
+        path:
+        - u: 0
+          p:
+          - -10
+          - -5
+          - -6
+        - u: 1
+          p:
+          - 12
+          - -5
+          - -6
+      camera:
+      - u: 0
+        pos:
+        - -8
+        - -2.4
+        - 8
+        look:
+        - 0
+        - -3.5
+        - -3
+        fov: 40
+      - u: 1
+        pos:
+        - -4
+        - -2.4
+        - 7
+        look:
+        - 1
+        - -3.5
+        - -3
+        fov: 40
+      gfx:
+      - type: dim
+        at: final
+        to: 0.32
+      - type: title
+        at: final
+        lines:
+        - The final entry
+        size: 150
+    cut: final
+- chapter: The First Entry
+  text: Off the Hawaiian island of Lanai, a photographer caught two false killer whales with a swordfish held between them. The fish
+    was about three metres long, close to the length of a small car. A grown swordfish is among the fastest fish in the sea, and the
+    whales had caught it.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id002
+      cast:
+      - id: w1
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -8
+          - -0.7
+          - -2
+        - u: 1
+          p:
+          - 6
+          - -0.7
+          - -2
+      - id: w2
+        model: falseKiller
+        length: 5.4
+        path:
+        - u: 0
+          p:
+          - -9
+          - -0.9
+          - -5
+        - u: 1
+          p:
+          - 5
+          - -0.9
+          - -5
+      - id: s
+        model: swordfish
+        length: 3.0
+        path:
+        - u: 0
+          p:
+          - -6
+          - -0.8
+          - -1
+        - u: 1
+          p:
+          - 8
+          - -0.8
+          - -1
+      camera:
+      - u: 0
+        pos:
+        - -7
+        - 1.6
+        - 8
+        look:
+        - 0
+        - -0.5
+        - -2
+        fov: 38
+      - u: 1
+        pos:
+        - -4
+        - 1.5
+        - 7
+        look:
+        - 1
+        - -0.5
+        - -2
+        fov: 38
+      gfx:
+      - type: chapter
+        at: 0.25
+        n: '01'
+        text: The First Entry
+      - type: tag
+        at: swordfish
+        anchor:
+          actor: s
+          point: head
+        text: A broadbill swordfish
+        sub: about three metres long
+        dir: ne
+      - type: measure
+        at: three
+        from:
+          world:
+          - -0.0
+          - 0.03
+          - 1.25
+        to:
+          world:
+          - 0.0
+          - 0.03
+          - -1.75
+        value: 3
+        unit: ' m'
+        'off': 0
+        label: about three metres
+      props:
+      - kind: boat
+        id: boat
+        pos:
+        - 7
+        - 0
+        - -12
+        heading: 180
+        length: 9.0
+        crew: 1
+      photo:
+        photo: assets/false-killer-whales-swordfish.jpg
+        focus:
+        - 0.5
+        - 0.5
+        zoom:
+        - 1.0
+        - 1.08
+        pan: 1
+      enter: dip
+  - remotion: Shot3D
+    props:
+      env: *id002
+      cast:
+      - id: w1
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -8
+          - -0.7
+          - -2
+        - u: 1
+          p:
+          - 6
+          - -0.7
+          - -2
+      - id: w2
+        model: falseKiller
+        length: 5.4
+        path:
+        - u: 0
+          p:
+          - -9
+          - -0.9
+          - -5
+        - u: 1
+          p:
+          - 5
+          - -0.9
+          - -5
+      - id: s
+        model: swordfish
+        length: 3.0
+        path:
+        - u: 0
+          p:
+          - -6
+          - -0.8
+          - -1
+        - u: 1
+          p:
+          - 8
+          - -0.8
+          - -1
+      camera:
+      - u: 0
+        pos:
+        - -4
+        - 1.2
+        - 6
+        look:
+        - 0
+        - -0.6
+        - -1
+        fov: 32
+      - u: 1
+        pos:
+        - -2
+        - 1.1
+        - 5
+        look:
+        - 1
+        - -0.6
+        - -1
+        fov: 32
+      gfx:
+      - type: tag
+        at: swordfish
+        anchor:
+          actor: s
+          point: head
+        text: Held between them
+        dir: ne
+      photo:
+        photo: assets/false-killer-whales-swordfish.jpg
+        focus:
+        - 0.65
+        - 0.45
+        zoom:
+        - 1.08
+        - 1.25
+        pan: -1
+- text: Tuna and mahi-mahi are caught the same way. The whale chases at close to 30 kilometres an hour, about 18 miles an hour, and
+    it can follow a fish 500 metres down. Almost no sunlight reaches that depth, so the hunter works by sound. It fires sharp clicks
+    into the dark and reads the echoes that bounce back off its prey.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id002
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -12
+          - -0.7
+          - -2
+        - u: 1
+          p:
+          - 10
+          - -0.7
+          - -2
+      - id: t1
+        model: yellowfin
+        length: 1.8
+        path:
+        - u: 0
+          p:
+          - -8
+          - -0.6
+          - 1
+        - u: 1
+          p:
+          - 12
+          - -0.6
+          - 1
+      - id: m1
+        model: mahiMahi
+        length: 1.2
+        path:
+        - u: 0
+          p:
+          - -10
+          - -0.8
+          - -4
+        - u: 1
+          p:
+          - 8
+          - -0.8
+          - -4
+      camera:
+      - u: 0
+        pos:
+        - -9
+        - 1.8
+        - 9
+        look:
+        - -2
+        - 0
+        - -2
+        fov: 40
+      - u: 1
+        pos:
+        - -5
+        - 1.6
+        - 8
+        look:
+        - 1
+        - 0
+        - -2
+        fov: 40
+      gfx:
+      - type: line
+        at: tuna
+        text: Tuna and mahi-mahi are caught the same way
+        hi: caught the same way
+  - remotion: Shot3D
+    props:
+      env: *id002
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -12
+          - -0.7
+          - -2
+        - u: 1
+          p:
+          - 10
+          - -0.7
+          - -2
+      - id: t1
+        model: yellowfin
+        length: 1.8
+        path:
+        - u: 0
+          p:
+          - -8
+          - -0.6
+          - 1
+        - u: 1
+          p:
+          - 12
+          - -0.6
+          - 1
+      camera:
+      - u: 0
+        pos:
+        - -2.0
+        - 0.6
+        - 6.5
+        rel: w
+        look: w
+        fov: 38
+      - u: 1
+        pos:
+        - 2.0
+        - 0.4
+        - 6.0
+        rel: w
+        look: w
+        fov: 38
+      gfx:
+      - type: count
+        at: '30'
+        to: 30
+        suffix: ' km/h'
+        kicker: chases at close to
+        label: about 18 miles an hour
+        x: 0.78
+        y: 0.6
+        size: 150
+    cut: '30'
+  - remotion: Shot3D
+    props:
+      env: *id003
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -8
+          - -4
+          - 0
+        - u: 1
+          p:
+          - 8
+          - -9
+          - -6
+      camera:
+      - u: 0
+        pos:
+        - -6
+        - -3.5
+        - 9
+        look:
+        - 0
+        - -5
+        - -2
+        fov: 42
+      - u: 1
+        pos:
+        - -3
+        - -4.5
+        - 8
+        look:
+        - 1
+        - -7
+        - -4
+        fov: 42
+      gfx:
+      - type: depth
+        at: '500'
+        from: 0
+        to: 500
+        label: metres down
+      - type: tag
+        at: clicks
+        anchor:
+          actor: w
+          point: head
+        text: Sharp clicks
+        sub: read the echoes off its prey
+        dir: ne
+    cut: '500'
+- text: The body behind those clicks is six metres long in a big male, about 20 feet, and heavier than a tonne. Thick teeth shaped like
+    cones fill the mouth. Its skull looks so much like a killer whale's that scientists borrowed the name. The animal itself is a dolphin,
+    one of the largest on Earth.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: &id004
+        kind: studio
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 0
+        pose: still
+      camera:
+      - u: 0
+        pos:
+        - -4
+        - 1.2
+        - 7
+        look:
+        - 0
+        - 0
+        - 0
+        fov: 38
+      - u: 1
+        pos:
+        - -2
+        - 1.1
+        - 6
+        look:
+        - 0
+        - 0
+        - 0
+        fov: 38
+      gfx:
+      - type: measure
+        at: six
+        from:
+          world:
+          - -3.0
+          - 0.03
+          - 0.75
+        to:
+          world:
+          - 3.0
+          - 0.03
+          - 0.75
+        value: 6
+        unit: ' m'
+        'off': 0
+        label: six metres in a big male
+      - type: line
+        at: tonne
+        text: Heavier than a tonne
+        hi: a tonne
+  - remotion: Shot3D
+    props:
+      env: *id004
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 0
+        pose: still
+      camera:
+      - u: 0
+        pos:
+        - 2.6
+        - 0.6
+        - 2.2
+        look:
+        - 3.2
+        - 0.1
+        - 0
+        fov: 30
+      - u: 1
+        pos:
+        - 2.4
+        - 0.55
+        - 1.9
+        look:
+        - 3.2
+        - 0.1
+        - 0
+        fov: 30
+      gfx:
+      - type: tag
+        at: teeth
+        anchor:
+          actor: w
+          point: jaw
+        text: Thick teeth
+        sub: shaped like cones
+        dir: se
+    cut: teeth
+  - remotion: Shot3D
+    props:
+      env: *id004
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 0
+        pose: still
+      camera:
+      - u: 0
+        pos:
+        - 2.2
+        - 1.0
+        - 3.0
+        look:
+        - 2.8
+        - 0.6
+        - 0
+        fov: 32
+      - u: 1
+        pos:
+        - 1.8
+        - 0.9
+        - 2.6
+        look:
+        - 2.8
+        - 0.6
+        - 0
+        fov: 32
+      gfx:
+      - type: tag
+        at: skull
+        anchor:
+          actor: w
+          point: head
+        text: A skull like a killer whale's
+        sub: so scientists borrowed the name
+        dir: ne
+      - type: line
+        at: dolphin
+        text: The animal itself is a dolphin
+        hi: a dolphin
+    cut: skull
+- text: After the kill comes the first odd thing on the record. The hunter holds the fish and waits. Other whales swim over, and the
+    catch travels from mouth to mouth around the group before the hunter takes a first bite. Some of those whales arrive from far off.
+    A group of forty or fifty spreads across tens of kilometres of sea, and their calls keep every member in touch. Keep the sharing
+    habit in mind, because it returns later in a place nobody expected.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id001
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -8
+          - -3
+          - 0
+        - u: 1
+          p:
+          - 6
+          - -3
+          - 0
+      - id: t1
+        model: yellowfin
+        length: 1.8
+        path:
+        - u: 0
+          p:
+          - -6
+          - -2.8
+          - 1.5
+        - u: 1
+          p:
+          - 4
+          - -2.8
+          - 1.5
+      camera:
+      - u: 0
+        pos:
+        - -6
+        - -2.2
+        - 8
+        look:
+        - 0
+        - -3
+        - 0
+        fov: 40
+      - u: 1
+        pos:
+        - -3
+        - -2.2
+        - 7
+        look:
+        - 1
+        - -3
+        - 0
+        fov: 40
+      gfx:
+      - type: tag
+        at: mouth
+        anchor:
+          actor: w
+          point: jaw
+        text: Holds the fish and waits
+        dir: ne
+  - remotion: Shot3D
+    props:
+      env: *id001
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -8
+          - -3
+          - 0
+        - u: 1
+          p:
+          - 6
+          - -3
+          - 0
+      - id: w2
+        model: falseKiller
+        length: 5.4
+        path:
+        - u: 0
+          p:
+          - -4
+          - -3.5
+          - -4
+        - u: 1
+          p:
+          - 8
+          - -3.5
+          - -4
+      - id: t1
+        model: yellowfin
+        length: 1.8
+        path:
+        - u: 0
+          p:
+          - -6
+          - -2.8
+          - 1.5
+        - u: 1
+          p:
+          - 4
+          - -2.8
+          - 1.5
+      camera:
+      - u: 0
+        pos:
+        - -6
+        - -2.2
+        - 8
+        look:
+        - 0
+        - -3
+        - 0
+        fov: 40
+      - u: 1
+        pos:
+        - -3
+        - -2.2
+        - 7
+        look:
+        - 1
+        - -3
+        - 0
+        fov: 40
+      gfx:
+      - type: line
+        at: mouth
+        text: The catch travels from mouth to mouth
+        hi: mouth to mouth
+    cut: mouth
+  - remotion: Shot3D
+    props:
+      env:
+        kind: aerial
+        water: blue
+      cast:
+      - id: g0
+        model: falseKiller
+        length: 4.93
+        path:
+        - u: 0
+          p:
+          - -6.5
+          - -0.8
+          - 3.0
+        - u: 0.5
+          p:
+          - -11.0
+          - -0.65
+          - 2.2
+        - u: 1
+          p:
+          - -15.5
+          - -0.8
+          - 3.3
+      - id: g1
+        model: falseKiller
+        length: 5.32
+        path:
+        - u: 0
+          p:
+          - -7.36
+          - -0.41
+          - -6.15
+        - u: 0.5
+          p:
+          - -2.86
+          - -0.26
+          - -5.35
+        - u: 1
+          p:
+          - 1.64
+          - -0.41
+          - -5.85
+      - id: g2
+        model: falseKiller
+        length: 5.71
+        path:
+        - u: 0
+          p:
+          - 9.78
+          - -0.03
+          - -0.3
+        - u: 0.5
+          p:
+          - 5.28
+          - 0.12
+          - -1.1
+        - u: 1
+          p:
+          - 0.78
+          - -0.03
+          - 0.0
+      - id: g3
+        model: falseKiller
+        length: 6.1
+        path:
+        - u: 0
+          p:
+          - -13.08
+          - -0.54
+          - 5.55
+        - u: 0.5
+          p:
+          - -8.58
+          - -0.39
+          - 6.35
+        - u: 1
+          p:
+          - -4.08
+          - -0.54
+          - 5.85
+      - id: g4
+        model: falseKiller
+        length: 5.14
+        path:
+        - u: 0
+          p:
+          - 4.06
+          - -0.15
+          - -3.6
+        - u: 0.5
+          p:
+          - -0.44
+          - -0.0
+          - -4.4
+        - u: 1
+          p:
+          - -4.94
+          - -0.15
+          - -3.3
+      - id: g5
+        model: falseKiller
+        length: 5.53
+        path:
+        - u: 0
+          p:
+          - 3.2
+          - -0.67
+          - 2.25
+        - u: 0.5
+          p:
+          - 7.7
+          - -0.52
+          - 3.05
+        - u: 1
+          p:
+          - 12.2
+          - -0.67
+          - 2.55
+      - id: g6
+        model: falseKiller
+        length: 5.92
+        path:
+        - u: 0
+          p:
+          - -1.66
+          - -0.28
+          - -6.9
+        - u: 0.5
+          p:
+          - -6.16
+          - -0.13
+          - -7.7
+        - u: 1
+          p:
+          - -10.66
+          - -0.28
+          - -6.6
+      camera:
+      - u: 0
+        pos:
+        - -14
+        - 46
+        - 2
+        look:
+        - 0
+        - 0
+        - 0
+        fov: 46
+      - u: 1
+        pos:
+        - -10
+        - 42
+        - 2
+        look:
+        - 2
+        - 0
+        - 0
+        fov: 46
+      gfx:
+      - type: count
+        at: forty
+        to: 40
+        suffix: –50
+        kicker: a group of
+        label: whales
+        x: 0.78
+        y: 0.6
+        size: 150
+      - type: line
+        at: sharing
+        text: Keep the sharing habit in mind
+        hi: sharing habit
+    cut: forty
+- text: Chasing a free fish is hard work. Around Hawaii, these whales have found fish that are already caught.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id002
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -10
+          - -0.7
+          - -2
+        - u: 1
+          p:
+          - 8
+          - -0.7
+          - -2
+      camera:
+      - u: 0
+        pos:
+        - -8
+        - 1.6
+        - 8
+        look:
+        - -1
+        - 0
+        - -2
+        fov: 38
+      - u: 1
+        pos:
+        - -5
+        - 1.5
+        - 7
+        look:
+        - 1
+        - 0
+        - -2
+        fov: 38
+      gfx:
+      - type: line
+        at: hard
+        text: Chasing a free fish is hard work
+        hi: hard work
+  - remotion: Shot3D
+    props:
+      env: *id002
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -12
+          - -0.7
+          - -3
+        - u: 1
+          p:
+          - 6
+          - -0.7
+          - -3
+      camera:
+      - u: 0
+        pos:
+        - -9
+        - 2.0
+        - 9
+        look:
+        - -2
+        - 0
+        - -3
+        fov: 40
+      - u: 1
+        pos:
+        - -6
+        - 1.8
+        - 8
+        look:
+        - 0
+        - 0
+        - -3
+        fov: 40
+      gfx:
+      - type: tag
+        at: caught
+        anchor:
+          prop: boat
+        text: Fish that are already caught
+        sub: a working boat
+        dir: ne
+      props:
+      - kind: boat
+        id: boat
+        pos:
+        - 8
+        - 0
+        - -12
+        heading: 170
+        length: 9.0
+        crew: 2
+    cut: caught
+- chapter: The Second Entry
+  text: A tuna boat from Hawaii sets one line that can stretch for sixty kilometres. Close to three thousand baited hooks hang from
+    it in deep water. When the crew starts winding the line back in, tuna are hooked along its whole length, and that is when the false
+    killer whales arrive. Sound recorders tied to these lines pick up their clicks and whistles most often during the haul. The whales
+    appear to know what a working boat sounds like.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env:
+        kind: map
+        map:
+          bbox: &id005
+          - - -160.4
+            - 18.6
+          - - -154.6
+            - 22.4
+          pins:
+          - lon: -156.05
+            lat: 19.62
+            label: Kona
+          routes:
+          - from:
+            - -156.5
+            - 19.9
+            to:
+            - -155.8
+            - 20.6
+            label: the line
+      cast: []
+      camera:
+      - u: 0
+        over:
+        - -157.3
+        - 20.7
+        dist: 900
+        tilt: 55
+        bearing: 0
+        fov: 34
+      - u: 1
+        over:
+        - -157.0
+        - 20.4
+        dist: 600
+        tilt: 45
+        bearing: -6
+        fov: 34
+      gfx:
+      - type: chapter
+        at: 0.25
+        n: '02'
+        text: The Second Entry
+      - type: tag
+        at: sixty
+        anchor:
+          geo:
+          - -156.05
+          - 19.62
+          h: 1.4
+        text: One line
+        sub: can stretch sixty kilometres
+        dir: ne
+      - type: count
+        at: three
+        to: 3000
+        suffix: ''
+        kicker: close to
+        label: baited hooks
+        x: 0.78
+        y: 0.6
+        size: 150
+      enter: dip
+  - remotion: Shot3D
+    props:
+      env: *id002
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -12
+          - -0.7
+          - -4
+        - u: 1
+          p:
+          - 6
+          - -0.7
+          - -4
+      - id: w2
+        model: falseKiller
+        length: 5.4
+        path:
+        - u: 0
+          p:
+          - -9
+          - -0.9
+          - -7
+        - u: 1
+          p:
+          - 9
+          - -0.9
+          - -7
+      camera:
+      - u: 0
+        pos:
+        - -9
+        - 1.8
+        - 9
+        look:
+        - -2
+        - 0
+        - -4
+        fov: 40
+      - u: 1
+        pos:
+        - -5
+        - 1.6
+        - 8
+        look:
+        - 1
+        - 0
+        - -4
+        fov: 40
+      gfx:
+      - type: tag
+        at: hooks
+        anchor:
+          prop: longline
+        text: Baited hooks
+        sub: hang in deep water
+        dir: ne
+      - type: tag
+        at: haul
+        anchor:
+          prop: hydrophones
+        text: Clicks and whistles
+        sub: most often during the haul
+        dir: sw
+      props:
+      - kind: boat
+        id: boat
+        pos:
+        - 8
+        - 0
+        - -13
+        heading: 160
+        length: 9.0
+        crew: 2
+      - kind: longline
+        id: longline
+        pos:
+        - 0
+        - -3
+        - -4
+        heading: 85
+        length: 60
+      - kind: hydrophones
+        id: hydrophones
+        pos:
+        - -6
+        - 0
+        - 2
+        depth: 14
+        n: 4
+    cut: hooks
+  - remotion: Shot3D
+    props:
+      env: *id001
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -10
+          - -3
+          - 0
+        - u: 1
+          p:
+          - 10
+          - -3
+          - 0
+      camera:
+      - u: 0
+        pos:
+        - -2.0
+        - 0.6
+        - 6.5
+        rel: w
+        look: w
+        fov: 38
+      - u: 1
+        pos:
+        - 2.0
+        - 0.4
+        - 6.0
+        rel: w
+        look: w
+        fov: 38
+      gfx:
+      - type: line
+        at: sounds
+        text: The whales appear to know what a working boat sounds like
+        hi: working boat
+    cut: sounds
+- text: One camera fixed to a line filmed a whale in the act. The animal slid in beside the hooks, clicking, and pulled off three fish
+    in about thirty seconds. On deck, the crew learns of it later, when a hook can come up holding only the head of a tuna. A bad haul
+    can cost the crew more than half of the best tuna on the line.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id003
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -9
+          - -5
+          - -2
+        - u: 1
+          p:
+          - 7
+          - -5
+          - -2
+      camera:
+      - u: 0
+        pos:
+        - -7
+        - -4.0
+        - 8
+        look:
+        - 0
+        - -5
+        - -2
+        fov: 40
+      - u: 1
+        pos:
+        - -4
+        - -4.2
+        - 7
+        look:
+        - 1
+        - -5
+        - -2
+        fov: 40
+      gfx:
+      - type: tag
+        at: camera
+        anchor:
+          prop: longline
+        text: One camera, fixed to the line
+        sub: filmed a whale in the act
+        dir: ne
+      props:
+      - kind: longline
+        id: longline
+        pos:
+        - 0
+        - -4
+        - -3
+        heading: 80
+        length: 40
+      - kind: camrig
+        id: camrig
+        pos:
+        - -6
+        - -4
+        - 2
+  - remotion: Shot3D
+    props:
+      env: *id003
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -9
+          - -5
+          - -2
+        - u: 1
+          p:
+          - 7
+          - -5
+          - -2
+      - id: t1
+        model: yellowfin
+        length: 1.8
+        path:
+        - u: 0
+          p:
+          - -4
+          - -4.5
+          - 1
+        - u: 1
+          p:
+          - 2
+          - -4.5
+          - 1
+      - id: t2
+        model: yellowfin
+        length: 1.7
+        path:
+        - u: 0
+          p:
+          - -5
+          - -5.5
+          - -3
+        - u: 1
+          p:
+          - 1
+          - -5.5
+          - -3
+      camera:
+      - u: 0
+        pos:
+        - -7
+        - -4.0
+        - 8
+        look:
+        - 0
+        - -5
+        - -2
+        fov: 40
+      - u: 1
+        pos:
+        - -4
+        - -4.2
+        - 7
+        look:
+        - 1
+        - -5
+        - -2
+        fov: 40
+      gfx:
+      - type: count
+        at: three
+        to: 3
+        suffix: ' fish'
+        kicker: pulled off
+        label: in about thirty seconds
+        x: 0.78
+        y: 0.6
+        size: 150
+      props:
+      - kind: longline
+        id: longline
+        pos:
+        - 0
+        - -4
+        - -3
+        heading: 80
+        length: 40
+  - remotion: Shot3D
+    props:
+      env: *id001
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -10
+          - -3
+          - 0
+        - u: 1
+          p:
+          - 10
+          - -3
+          - 0
+      camera:
+      - u: 0
+        pos:
+        - -8
+        - -2.2
+        - 8
+        look:
+        - -1
+        - -3
+        - 0
+        fov: 40
+      - u: 1
+        pos:
+        - -5
+        - -2.2
+        - 7
+        look:
+        - 1
+        - -3
+        - 0
+        fov: 40
+      gfx:
+      - type: tag
+        at: head
+        anchor:
+          prop: hook
+        text: A hook comes up holding only the head
+        sub: of a tuna
+        dir: ne
+      - type: line
+        at: half
+        text: 'A bad haul: more than half the best tuna gone'
+        hi: more than half
+      props:
+      - kind: hook
+        id: hook
+        pos:
+        - 0
+        - -2.5
+        - 0
+    cut: head
+- text: Running away rarely helps. After losing fish, a boat usually moves about 46 kilometres before it sets the line again. Tagged
+    false killer whales have travelled 335 kilometres in a single day. Cutting the risk in half takes a move of 400 kilometres, or nine
+    days with the line out of the water.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env:
+        kind: map
+        map:
+          bbox: *id005
+          pins:
+          - lon: -156.05
+            lat: 19.62
+            label: Kona
+          routes:
+          - from:
+            - -156.5
+            - 19.9
+            to:
+            - -155.9
+            - 20.8
+            label: 46 km
+      cast: []
+      camera:
+      - u: 0
+        over:
+        - -157.3
+        - 20.7
+        dist: 900
+        tilt: 55
+        bearing: 0
+        fov: 34
+      - u: 1
+        over:
+        - -157.0
+        - 20.4
+        dist: 600
+        tilt: 45
+        bearing: -6
+        fov: 34
+      gfx:
+      - type: measure
+        at: '46'
+        from:
+          world:
+          - -4
+          - 0
+          - 0
+        to:
+          world:
+          - 41
+          - 0
+          - -2
+        value: 46
+        decimals: 0
+        unit: ' km'
+        label: the boat moves
+  - remotion: Shot3D
+    props:
+      env: *id001
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -12
+          - -3
+          - 0
+        - u: 1
+          p:
+          - 12
+          - -3
+          - 0
+      camera:
+      - u: 0
+        pos:
+        - -2.0
+        - 0.6
+        - 6.5
+        rel: w
+        look: w
+        fov: 38
+      - u: 1
+        pos:
+        - 2.0
+        - 0.4
+        - 6.0
+        rel: w
+        look: w
+        fov: 38
+      gfx:
+      - type: count
+        at: '335'
+        to: 335
+        suffix: ' km'
+        kicker: tagged whales travelled
+        label: in a single day
+        x: 0.78
+        y: 0.6
+        size: 150
+    cut: '335'
+  - remotion: Shot3D
+    props:
+      env:
+        kind: map
+        map:
+          bbox: *id005
+          pins:
+          - lon: -156.05
+            lat: 19.62
+            label: Kona
+      cast: []
+      camera:
+      - u: 0
+        over:
+        - -157.3
+        - 20.7
+        dist: 900
+        tilt: 55
+        bearing: 0
+        fov: 34
+      - u: 1
+        over:
+        - -157.0
+        - 20.4
+        dist: 700
+        tilt: 50
+        bearing: -4
+        fov: 34
+      gfx:
+      - type: rows
+        at: '400'
+        title: Cutting the risk in half
+        side: right
+        y: 0.16
+        w: 620
+        rows:
+        - k: Move
+          v: 400 kilometres
+        - k: Or wait
+          v: nine days with the line out
+    cut: '400'
+- text: This dolphin has learned the routine of a fishing boat, and it can keep pace with one for hours. Taking fish from people has
+    a price, and this story will come back to it. Before that, the record moves on to the whale's own relatives.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id002
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -12
+          - -0.7
+          - -4
+        - u: 1
+          p:
+          - 8
+          - -0.7
+          - -4
+      camera:
+      - u: 0
+        pos:
+        - -9
+        - 1.8
+        - 9
+        look:
+        - -2
+        - 0
+        - -4
+        fov: 40
+      - u: 1
+        pos:
+        - -5
+        - 1.6
+        - 8
+        look:
+        - 1
+        - 0
+        - -4
+        fov: 40
+      gfx:
+      - type: line
+        at: routine
+        text: It has learned the routine of a fishing boat
+        hi: routine
+      props:
+      - kind: boat
+        id: boat
+        pos:
+        - 6
+        - 0
+        - -12
+        heading: 170
+        length: 9.0
+        crew: 2
+  - remotion: Shot3D
+    props:
+      env: *id002
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -11
+          - -0.7
+          - -2
+        - u: 1
+          p:
+          - 9
+          - -0.7
+          - -2
+      - id: b1
+        model: bottlenose
+        length: 3.0
+        path:
+        - u: 0
+          p:
+          - -7
+          - -0.6
+          - 2
+        - u: 1
+          p:
+          - 11
+          - -0.6
+          - 2
+      camera:
+      - u: 0
+        pos:
+        - -8
+        - 1.6
+        - 8
+        look:
+        - -1
+        - 0
+        - -2
+        fov: 38
+      - u: 1
+        pos:
+        - -4
+        - 1.5
+        - 7
+        look:
+        - 1
+        - 0
+        - -2
+        fov: 38
+      gfx:
+      - type: tag
+        at: hours
+        anchor:
+          actor: w
+          point: head
+        text: Keeps pace with a boat
+        sub: for hours
+        dir: ne
+      - type: line
+        at: relatives
+        text: Before that, the record moves on to its own relatives
+        hi: relatives
+    cut: hours
+- chapter: The Third Entry
+  text: Around Hawaii, false killer whales are easy neighbours. They swim among seven other kinds of dolphin and small whale. Bottlenose
+    dolphins try to pull fish from their mouths, and a smaller species trails behind to eat the scraps. The scientist who has followed
+    these whales for more than twenty years has never seen them turn on any of those animals.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id002
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -10
+          - -0.7
+          - -2
+        - u: 1
+          p:
+          - 8
+          - -0.7
+          - -2
+      - id: b1
+        model: bottlenose
+        length: 3.0
+        path:
+        - u: 0
+          p:
+          - -6
+          - -0.6
+          - 2
+        - u: 1
+          p:
+          - 10
+          - -0.6
+          - 2
+      - id: b2
+        model: bottlenose
+        length: 2.8
+        path:
+        - u: 0
+          p:
+          - -12
+          - -0.8
+          - -5
+        - u: 1
+          p:
+          - 4
+          - -0.8
+          - -5
+      camera:
+      - u: 0
+        pos:
+        - -8
+        - 1.6
+        - 8
+        look:
+        - -1
+        - 0
+        - -2
+        fov: 40
+      - u: 1
+        pos:
+        - -4
+        - 1.5
+        - 7
+        look:
+        - 1
+        - 0
+        - -2
+        fov: 40
+      gfx:
+      - type: chapter
+        at: 0.25
+        n: '03'
+        text: The Third Entry
+      - type: tag
+        at: seven
+        anchor:
+          actor: b1
+          point: head
+        text: Seven other kinds
+        sub: of dolphin and small whale
+        dir: ne
+      enter: dip
+  - remotion: Shot3D
+    props:
+      env: *id001
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -8
+          - -3
+          - 0
+        - u: 1
+          p:
+          - 6
+          - -3
+          - 0
+      - id: b1
+        model: bottlenose
+        length: 3.0
+        path:
+        - u: 0
+          p:
+          - -4
+          - -2.6
+          - 2
+        - u: 1
+          p:
+          - 6
+          - -2.6
+          - 2
+      - id: t1
+        model: yellowfin
+        length: 1.8
+        path:
+        - u: 0
+          p:
+          - -5
+          - -2.8
+          - 0
+        - u: 1
+          p:
+          - 5
+          - -2.8
+          - 0
+      camera:
+      - u: 0
+        pos:
+        - -6
+        - -2.2
+        - 8
+        look:
+        - 0
+        - -3
+        - 0
+        fov: 40
+      - u: 1
+        pos:
+        - -3
+        - -2.2
+        - 7
+        look:
+        - 1
+        - -3
+        - 0
+        fov: 40
+      gfx:
+      - type: tag
+        at: Bottlenose
+        anchor:
+          actor: b1
+          point: head
+        text: Bottlenose dolphins
+        sub: try to pull fish from their mouths
+        dir: ne
+      - type: count
+        at: twenty
+        to: 20
+        suffix: +
+        kicker: the scientist has followed them for more than
+        label: years, and never seen them turn
+        x: 0.78
+        y: 0.6
+        size: 130
+    cut: Bottlenose
+- text: Tuna crews in the eastern Pacific saw another side. Their boats used to close huge nets around schools of dolphins to reach
+    the tuna swimming underneath. Afterwards the crews opened the nets to let the dolphins go, and false killer whales charged in among
+    them. An observer on one boat watched a whale burst out of the sea with a full-grown dolphin held crosswise in its mouth. That dolphin
+    was still struggling.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id002
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -12
+          - -0.7
+          - -4
+        - u: 1
+          p:
+          - 8
+          - -0.7
+          - -4
+      - id: d1
+        model: bottlenose
+        length: 3.0
+        path:
+        - u: 0
+          p:
+          - -6
+          - -0.6
+          - 0
+        - u: 1
+          p:
+          - 10
+          - -0.6
+          - 0
+      - id: d2
+        model: bottlenose
+        length: 2.8
+        path:
+        - u: 0
+          p:
+          - -8
+          - -0.8
+          - -7
+        - u: 1
+          p:
+          - 6
+          - -0.8
+          - -7
+      camera:
+      - u: 0
+        pos:
+        - -10
+        - 3.0
+        - 12
+        look:
+        - 0
+        - 0
+        - -3
+        fov: 44
+      - u: 1
+        pos:
+        - -7
+        - 2.6
+        - 11
+        look:
+        - 1
+        - 0
+        - -3
+        fov: 44
+      gfx:
+      - type: tag
+        at: nets
+        anchor:
+          prop: seine
+        text: Huge nets closed around dolphins
+        sub: to reach the tuna underneath
+        dir: ne
+      props:
+      - kind: boat
+        id: boat
+        pos:
+        - 10
+        - 0
+        - -14
+        heading: 200
+        length: 14
+        crew: 3
+      - kind: seine
+        id: seine
+        pos:
+        - 0
+        - 0
+        - -3
+        radius: 18
+        depth: 10
+  - remotion: Shot3D
+    props:
+      env: *id002
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -12
+          - -0.7
+          - -3
+        - u: 1
+          p:
+          - 8
+          - -0.7
+          - -3
+      - id: d1
+        model: bottlenose
+        length: 3.0
+        path:
+        - u: 0
+          p:
+          - -8
+          - -0.6
+          - 2
+        - u: 1
+          p:
+          - 10
+          - -0.6
+          - 2
+      camera:
+      - u: 0
+        pos:
+        - -9
+        - 1.8
+        - 9
+        look:
+        - -1
+        - 0
+        - -2
+        fov: 40
+      - u: 1
+        pos:
+        - -5
+        - 1.6
+        - 8
+        look:
+        - 1
+        - 0
+        - -2
+        fov: 40
+      gfx:
+      - type: line
+        at: burst
+        text: A whale burst out of the sea
+        hi: burst out of the sea
+    cut: burst
+  - remotion: Shot3D
+    props:
+      env: *id001
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -8
+          - -3
+          - 0
+        - u: 1
+          p:
+          - 6
+          - -3
+          - 0
+      - id: d1
+        model: bottlenose
+        length: 3.0
+        path:
+        - u: 0
+          p:
+          - -2
+          - -2.8
+          - 2
+        - u: 1
+          p:
+          - 2
+          - -2.8
+          - 2
+      camera:
+      - u: 0
+        pos:
+        - -5
+        - -2.0
+        - 7
+        look:
+        - 0
+        - -3
+        - 0
+        fov: 34
+      - u: 1
+        pos:
+        - -3
+        - -2.0
+        - 6.5
+        look:
+        - 0
+        - -3
+        - 0
+        fov: 34
+      gfx:
+      - type: tag
+        at: dolphin
+        anchor:
+          actor: d1
+          point: head
+        text: A full-grown dolphin
+        sub: held crosswise, still struggling
+        dir: ne
+      - type: line
+        at: struggling
+        text: That dolphin was still struggling
+        hi: still struggling
+    cut: dolphin
+- text: Nobody on those boats recorded a dolphin being eaten. Stomachs from more than eighty false killer whales have held fish and
+    squid, with no trace of dolphin. So the purpose of those attacks is still an open question.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id004
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        pos:
+        - 0
+        - 0
+        - 0
+        heading: 0
+        pose: still
+      camera:
+      - u: 0
+        pos:
+        - -4
+        - 1.2
+        - 7
+        look:
+        - 0
+        - 0
+        - 0
+        fov: 38
+      - u: 1
+        pos:
+        - -2
+        - 1.1
+        - 6
+        look:
+        - 0
+        - 0
+        - 0
+        fov: 38
+      gfx:
+      - type: rows
+        at: Stomachs
+        title: What the stomachs held
+        side: right
+        y: 0.16
+        w: 620
+        rows:
+        - k: Stomachs examined
+          v: more than 80
+        - k: Held
+          v: fish and squid
+        - k: Dolphin found
+          v: none
+  - remotion: Shot3D
+    props:
+      env: *id001
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -10
+          - -3
+          - 0
+        - u: 1
+          p:
+          - 10
+          - -3
+          - 0
+      camera:
+      - u: 0
+        pos:
+        - -8
+        - -2.2
+        - 8
+        look:
+        - -1
+        - -3
+        - 0
+        fov: 40
+      - u: 1
+        pos:
+        - -5
+        - -2.2
+        - 7
+        look:
+        - 1
+        - -3
+        - 0
+        fov: 40
+      gfx:
+      - type: dim
+        at: question
+        to: 0.3
+      - type: title
+        at: question
+        lines:
+        - Why attack, then?
+        size: 130
+    cut: question
+- text: Dolphins are small beside the next two names on the record. Both of them are whales.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id001
+      cast:
+      - id: c
+        model: humpback
+        length: 4.0
+        path:
+        - u: 0
+          p:
+          - -10
+          - -3.5
+          - -2
+        - u: 1
+          p:
+          - 8
+          - -3.5
+          - -2
+      - id: m
+        model: humpback
+        length: 14.0
+        path:
+        - u: 0
+          p:
+          - -13
+          - -4
+          - -7
+        - u: 1
+          p:
+          - 5
+          - -4
+          - -7
+      camera:
+      - u: 0
+        pos:
+        - -8
+        - -2.6
+        - 9
+        look:
+        - -1
+        - -3.5
+        - -3
+        fov: 42
+      - u: 1
+        pos:
+        - -4
+        - -2.6
+        - 8
+        look:
+        - 1
+        - -3.5
+        - -3
+        fov: 42
+      gfx:
+      - type: tag
+        at: whales
+        anchor:
+          actor: m
+          point: head
+        text: Both of them are whales
+        dir: ne
+  - remotion: Shot3D
+    props:
+      env: *id003
+      cast:
+      - id: s
+        model: spermWhale
+        length: 16.0
+        path:
+        - u: 0
+          p:
+          - -14
+          - -6
+          - -4
+        - u: 1
+          p:
+          - 12
+          - -6
+          - -4
+      - id: s2
+        model: spermWhaleFemale
+        length: 11.0
+        path:
+        - u: 0
+          p:
+          - -12
+          - -7
+          - -8
+        - u: 1
+          p:
+          - 10
+          - -7
+          - -8
+      camera:
+      - u: 0
+        pos:
+        - -10
+        - -4.5
+        - 10
+        look:
+        - 0
+        - -6
+        - -4
+        fov: 40
+      - u: 1
+        pos:
+        - -6
+        - -4.5
+        - 9
+        look:
+        - 2
+        - -6
+        - -4
+        fov: 40
+      gfx:
+      - type: line
+        at: whales
+        text: Both of them are whales
+        hi: whales
+    cut: whales
+- chapter: The Giants
+  text: A humpback whale calf is about four metres long at birth and weighs close to a tonne. Its mother stays close beside it. Off
+    Hawaii, false killer whales were once seen attacking a calf anyway. Early reports said the calf was probably killed, and a witness
+    later said nobody could be sure.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id001
+      cast:
+      - id: c
+        model: humpback
+        length: 4.0
+        path:
+        - u: 0
+          p:
+          - -10
+          - -3.5
+          - -2
+        - u: 1
+          p:
+          - 8
+          - -3.5
+          - -2
+      - id: m
+        model: humpback
+        length: 14.0
+        path:
+        - u: 0
+          p:
+          - -13
+          - -4
+          - -7
+        - u: 1
+          p:
+          - 5
+          - -4
+          - -7
+      camera:
+      - u: 0
+        pos:
+        - -8
+        - -2.6
+        - 9
+        look:
+        - -1
+        - -3.5
+        - -3
+        fov: 42
+      - u: 1
+        pos:
+        - -4
+        - -2.6
+        - 8
+        look:
+        - 1
+        - -3.5
+        - -3
+        fov: 42
+      gfx:
+      - type: chapter
+        at: 0.25
+        n: '04'
+        text: The Giants
+      - type: measure
+        at: four
+        from:
+          world:
+          - -0.0
+          - 0.03
+          - 0.75
+        to:
+          world:
+          - 0.0
+          - 0.03
+          - -3.25
+        value: 4
+        unit: ' m'
+        'off': 0
+        label: born about four metres long
+      - type: tag
+        at: mother
+        anchor:
+          actor: m
+          point: head
+        text: Its mother stays close
+        dir: ne
+      enter: dip
+  - remotion: Shot3D
+    props:
+      env: *id001
+      cast:
+      - id: c
+        model: humpback
+        length: 4.0
+        path:
+        - u: 0
+          p:
+          - -9
+          - -3.5
+          - 0
+        - u: 1
+          p:
+          - 7
+          - -3.5
+          - 0
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -12
+          - -3
+          - -4
+        - u: 1
+          p:
+          - 6
+          - -3
+          - -4
+      - id: w2
+        model: falseKiller
+        length: 5.4
+        path:
+        - u: 0
+          p:
+          - -10
+          - -4
+          - -8
+        - u: 1
+          p:
+          - 8
+          - -4
+          - -8
+      camera:
+      - u: 0
+        pos:
+        - -8
+        - -2.6
+        - 9
+        look:
+        - -1
+        - -3.5
+        - -2
+        fov: 42
+      - u: 1
+        pos:
+        - -4
+        - -2.6
+        - 8
+        look:
+        - 1
+        - -3.5
+        - -2
+        fov: 42
+      gfx:
+      - type: line
+        at: probably
+        text: 'Early reports: the calf was probably killed'
+        hi: probably killed
+      - type: line
+        at: sure
+        text: 'A witness later: nobody could be sure'
+        hi: nobody could be sure
+    cut: probably
+- text: Near the Galápagos Islands, the target was bigger again. Sperm whales are the largest toothed hunters alive, and one adult outweighs
+    ten false killer whales. A group of false killer whales went at a family of them all the same. Nobody knows the reason. The attackers
+    may have been hunting, or they may have been trying to force the sperm whales to give up their food. Every sperm whale survived.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env:
+        kind: globe
+        map: {}
+      cast: []
+      camera:
+      - u: 0
+        pos:
+        - -20
+        - 10
+        - 30
+        look:
+        - 0
+        - 0
+        - 0
+        fov: 40
+      - u: 1
+        pos:
+        - -12
+        - 8
+        - 24
+        look:
+        - 0
+        - 0
+        - 0
+        fov: 40
+      gfx:
+      - type: stamp
+        at: Galápagos
+        text: Near the Galápagos Islands
+    cut: Galápagos
+  - remotion: Shot3D
+    props:
+      env:
+        kind: map
+        map:
+          bbox:
+          - - -92.5
+            - -2.5
+          - - -88.5
+            - 1.5
+          pins:
+          - lon: -90.5
+            lat: -0.7
+            at: Galápagos
+      cast: []
+      camera:
+      - u: 0
+        over:
+        - -91.2
+        - -1.0
+        dist: 600
+        tilt: 50
+        bearing: 0
+        fov: 34
+      - u: 1
+        over:
+        - -90.8
+        - -0.7
+        dist: 420
+        tilt: 44
+        bearing: -5
+        fov: 34
+      gfx:
+      - type: count
+        at: ten
+        to: 10
+        suffix: ×
+        kicker: one adult outweighs
+        label: false killer whales
+        x: 0.78
+        y: 0.6
+        size: 150
+      - type: line
+        at: survived
+        text: Every sperm whale survived
+        hi: survived
+  - remotion: Shot3D
+    props:
+      env: *id003
+      cast:
+      - id: s1
+        model: spermWhale
+        length: 16.0
+        path:
+        - u: 0
+          p:
+          - -14
+          - -6
+          - -4
+        - u: 1
+          p:
+          - 12
+          - -6
+          - -4
+      - id: s2
+        model: spermWhaleFemale
+        length: 11.0
+        path:
+        - u: 0
+          p:
+          - -11
+          - -7
+          - -9
+        - u: 1
+          p:
+          - 11
+          - -7
+          - -9
+      - id: s3
+        model: spermWhale
+        length: 14.0
+        path:
+        - u: 0
+          p:
+          - -16
+          - -8
+          - -12
+        - u: 1
+          p:
+          - 8
+          - -8
+          - -12
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -6
+          - -5
+          - 0
+        - u: 1
+          p:
+          - 14
+          - -5
+          - 0
+      - id: w2
+        model: falseKiller
+        length: 5.4
+        path:
+        - u: 0
+          p:
+          - -9
+          - -6
+          - -6
+        - u: 1
+          p:
+          - 11
+          - -6
+          - -6
+      camera:
+      - u: 0
+        pos:
+        - -11
+        - -4.5
+        - 11
+        look:
+        - 0
+        - -6
+        - -5
+        fov: 42
+      - u: 1
+        pos:
+        - -6
+        - -4.5
+        - 10
+        look:
+        - 2
+        - -6
+        - -5
+        fov: 42
+      gfx:
+      - type: tag
+        at: family
+        anchor:
+          actor: s2
+          point: head
+        text: A family of sperm whales
+        sub: attacked and left bleeding
+        dir: ne
+    cut: family
+- text: Each name on this record is bigger than the one before it. The final entry is one man, with a camera and a small air tank.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id002
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -10
+          - -0.7
+          - -3
+        - u: 1
+          p:
+          - 8
+          - -0.7
+          - -3
+      - id: w2
+        model: falseKiller
+        length: 5.4
+        path:
+        - u: 0
+          p:
+          - -12
+          - -0.9
+          - -6
+        - u: 1
+          p:
+          - 6
+          - -0.9
+          - -6
+      camera:
+      - u: 0
+        pos:
+        - -8
+        - 1.6
+        - 8
+        look:
+        - -1
+        - 0
+        - -3
+        fov: 40
+      - u: 1
+        pos:
+        - -4
+        - 1.5
+        - 7
+        look:
+        - 1
+        - 0
+        - -3
+        fov: 40
+      gfx:
+      - type: tag
+        at: man
+        anchor:
+          prop: diver
+        text: One man
+        sub: with a camera and a small air tank
+        dir: ne
+      props:
+      - kind: boat
+        id: boat
+        pos:
+        - 6
+        - 0
+        - -12
+        heading: 190
+        length: 9.0
+        crew: 2
+      - kind: person
+        id: diver
+        pos:
+        - 4.5
+        - 0.9
+        - -10.5
+        heading: 180
+        pose: reach
+  - remotion: Shot3D
+    props:
+      env: *id001
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -10
+          - -3
+          - 0
+        - u: 1
+          p:
+          - 10
+          - -3
+          - 0
+      camera:
+      - u: 0
+        pos:
+        - -8
+        - -2.2
+        - 8
+        look:
+        - -1
+        - -3
+        - 0
+        fov: 40
+      - u: 1
+        pos:
+        - -5
+        - -2.2
+        - 7
+        look:
+        - 1
+        - -3
+        - 0
+        fov: 40
+      gfx:
+      - type: dim
+        at: final
+        to: 0.32
+      - type: title
+        at: final
+        lines:
+        - The final entry
+        size: 150
+    cut: final
+- chapter: The Last Entry
+  text: Off the Kona coast of Hawaii, a whale researcher finds a group of false killer whales and decides to join them. He straps on
+    a small air tank and slips over the side with his camera. Everything on the record so far is now in the water with him.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env:
+        kind: map
+        map:
+          bbox: *id005
+          pins:
+          - lon: -156.05
+            lat: 19.62
+            at: Kona
+      cast: []
+      camera:
+      - u: 0
+        over:
+        - -157.3
+        - 20.7
+        dist: 900
+        tilt: 55
+        bearing: 0
+        fov: 34
+      - u: 1
+        over:
+        - -156.6
+        - 19.9
+        dist: 400
+        tilt: 42
+        bearing: -5
+        fov: 34
+      gfx:
+      - type: chapter
+        at: 0.25
+        n: '05'
+        text: The Last Entry
+      - type: stamp
+        at: Kona
+        text: Off the Kona coast
+        sub: Hawaii
+      enter: dip
+  - remotion: Shot3D
+    props:
+      env: *id002
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -10
+          - -0.7
+          - -3
+        - u: 1
+          p:
+          - 8
+          - -0.7
+          - -3
+      camera:
+      - u: 0
+        pos:
+        - -8
+        - 1.6
+        - 8
+        look:
+        - -1
+        - 0
+        - -3
+        fov: 40
+      - u: 1
+        pos:
+        - -4
+        - 1.5
+        - 7
+        look:
+        - 1
+        - 0
+        - -3
+        fov: 40
+      gfx:
+      - type: tag
+        at: camera
+        anchor:
+          prop: diver
+        text: Camera in hand
+        sub: a small air tank
+        dir: ne
+      props:
+      - kind: boat
+        id: boat
+        pos:
+        - 6
+        - 0
+        - -12
+        heading: 190
+        length: 9.0
+        crew: 1
+      - kind: person
+        id: diver
+        pos:
+        - 4.5
+        - 0.9
+        - -10.5
+        heading: 180
+        pose: stand
+    cut: camera
+- text: Their calls reach him first. Two whales pass under his fins, whistling as they go. A third turns out of the blue and heads straight
+    for him at speed. Something large hangs from its jaws.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id001
+      cast:
+      - id: w1
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -14
+          - -5
+          - -4
+        - u: 1
+          p:
+          - 8
+          - -4
+          - -2
+      - id: w2
+        model: falseKiller
+        length: 5.4
+        path:
+        - u: 0
+          p:
+          - -12
+          - -7
+          - -8
+        - u: 1
+          p:
+          - 10
+          - -6
+          - -6
+      camera:
+      - u: 0
+        pos:
+        - -2
+        - -3.2
+        - 4
+        look:
+        - 2
+        - -4
+        - -6
+        fov: 40
+      - u: 1
+        pos:
+        - 0
+        - -3.0
+        - 3
+        look:
+        - 4
+        - -4.5
+        - -4
+        fov: 40
+      gfx:
+      - type: tag
+        at: fins
+        anchor:
+          actor: w1
+          point: head
+        text: Two whales pass under his fins
+        dir: ne
+  - remotion: Shot3D
+    props:
+      env: *id001
+      cast:
+      - id: w3
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -16
+          - -5
+          - -10
+        - u: 1
+          p:
+          - 2
+          - -3.5
+          - 4
+      - id: t1
+        model: yellowfin
+        length: 1.8
+        path:
+        - u: 0
+          p:
+          - -14
+          - -4.6
+          - -9
+        - u: 1
+          p:
+          - 3
+          - -3.3
+          - 4.5
+      camera:
+      - u: 0
+        pos:
+        - -2
+        - -3.2
+        - 4
+        look:
+        - 0
+        - -4
+        - -6
+        fov: 40
+      - u: 1
+        pos:
+        - 0
+        - -3.0
+        - 3.5
+        look:
+        - 1
+        - -3.4
+        - 2
+        fov: 40
+      gfx:
+      - type: tag
+        at: third
+        anchor:
+          actor: w3
+          point: head
+        text: A third turns out of the blue
+        sub: heads straight for him
+        dir: ne
+      - type: tag
+        at: jaws
+        anchor:
+          actor: w3
+          point: jaw
+        text: Something large hangs from its jaws
+        dir: se
+    cut: third
+- text: About two metres from his mask, the whale stops. It opens its mouth and lets go of what it is carrying. The thing is most of
+    a yellowfin tuna, about 45 kilograms of fish, or 100 pounds. Slowly the tuna drifts across the gap until the man takes hold of it.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id001
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -6
+          - -3
+          - -2
+        - u: 1
+          p:
+          - -1
+          - -3
+          - 1
+      - id: t1
+        model: yellowfin
+        length: 1.8
+        path:
+        - u: 0
+          p:
+          - -4
+          - -2.8
+          - -1.5
+        - u: 1
+          p:
+          - 0.5
+          - -2.8
+          - 1.2
+      camera:
+      - u: 0
+        pos:
+        - -2
+        - -2.6
+        - 4.5
+        look:
+        - 0
+        - -3
+        - 0
+        fov: 38
+      - u: 1
+        pos:
+        - -1
+        - -2.5
+        - 4
+        look:
+        - 0
+        - -3
+        - 0.5
+        fov: 38
+      gfx:
+      - type: measure
+        at: two
+        from:
+          world:
+          - 0
+          - -3
+          - 4.5
+        to:
+          world:
+          - -1
+          - -3
+          - 1
+        value: 2
+        decimals: 0
+        unit: ' m'
+        label: from his mask
+  - remotion: Shot3D
+    props:
+      env: *id001
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -1
+          - -3
+          - 1
+        - u: 1
+          p:
+          - 0
+          - -3
+          - 2
+      - id: t1
+        model: yellowfin
+        length: 1.8
+        path:
+        - u: 0
+          p:
+          - 0.5
+          - -2.8
+          - 1.2
+        - u: 1
+          p:
+          - 0.8
+          - -2.8
+          - 3.5
+      camera:
+      - u: 0
+        pos:
+        - -1
+        - -2.5
+        - 4
+        look:
+        - 0
+        - -3
+        - 1
+        fov: 36
+      - u: 1
+        pos:
+        - -0.5
+        - -2.5
+        - 4.5
+        look:
+        - 0
+        - -3
+        - 2
+        fov: 36
+      gfx:
+      - type: tag
+        at: mouth
+        anchor:
+          actor: w
+          point: jaw
+        text: It opens its mouth
+        sub: and lets go
+        dir: ne
+      - type: count
+        at: '45'
+        to: 45
+        suffix: ' kg'
+        kicker: most of a yellowfin tuna
+        label: about 100 pounds
+        x: 0.78
+        y: 0.6
+        size: 150
+    cut: mouth
+- text: Bubbles stream from the whale. It swims a short way off, then returns and waits beside him. He pushes the fish back. The whale
+    carries it to the others, and the group eats it together.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id001
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - 0
+          - -3
+          - 2
+        - u: 1
+          p:
+          - 10
+          - -3
+          - -4
+      camera:
+      - u: 0
+        pos:
+        - -1
+        - -2.5
+        - 4.5
+        look:
+        - 0
+        - -3
+        - 1
+        fov: 38
+      - u: 1
+        pos:
+        - 0
+        - -2.5
+        - 4
+        look:
+        - 2
+        - -3
+        - -1
+        fov: 38
+      gfx:
+      - type: tag
+        at: Bubbles
+        anchor:
+          prop: bubbles
+        text: Bubbles stream from the whale
+        dir: ne
+      props:
+      - kind: bubbles
+        id: bubbles
+        pos:
+        - 1
+        - -3
+        - 2
+        n: 120
+  - remotion: Shot3D
+    props:
+      env: *id001
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - 10
+          - -3
+          - -4
+        - u: 1
+          p:
+          - -2
+          - -3
+          - 1
+      - id: w2
+        model: falseKiller
+        length: 5.4
+        path:
+        - u: 0
+          p:
+          - -12
+          - -4
+          - -6
+        - u: 1
+          p:
+          - -1
+          - -3.5
+          - 0
+      - id: w3
+        model: falseKiller
+        length: 5.2
+        path:
+        - u: 0
+          p:
+          - -14
+          - -5
+          - -8
+        - u: 1
+          p:
+          - -3
+          - -4
+          - -2
+      camera:
+      - u: 0
+        pos:
+        - 0
+        - -2.5
+        - 5
+        look:
+        - -1
+        - -3
+        - -1
+        fov: 40
+      - u: 1
+        pos:
+        - -1
+        - -2.5
+        - 4.5
+        look:
+        - 0
+        - -3
+        - 0
+        fov: 40
+      gfx:
+      - type: tag
+        at: returns
+        anchor:
+          actor: w
+          point: head
+        text: It returns and waits beside him
+        dir: ne
+      - type: line
+        at: together
+        text: The group eats it together
+        hi: together
+    cut: returns
+- text: That was the habit from the start of this video. The diver received the catch the same way another false killer whale would.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id001
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -8
+          - -3
+          - 0
+        - u: 1
+          p:
+          - 8
+          - -3
+          - 0
+      - id: w2
+        model: falseKiller
+        length: 5.4
+        path:
+        - u: 0
+          p:
+          - -10
+          - -4.5
+          - -5
+        - u: 1
+          p:
+          - 6
+          - -4.5
+          - -5
+      camera:
+      - u: 0
+        pos:
+        - -7
+        - -2.2
+        - 8
+        look:
+        - 0
+        - -3
+        - -2
+        fov: 40
+      - u: 1
+        pos:
+        - -4
+        - -2.2
+        - 7
+        look:
+        - 1
+        - -3
+        - -2
+        fov: 40
+      gfx:
+      - type: line
+        at: habit
+        text: The habit from the start of this video
+        hi: habit
+  - remotion: Shot3D
+    props:
+      env: *id002
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -10
+          - -0.7
+          - -2
+        - u: 1
+          p:
+          - 8
+          - -0.7
+          - -2
+      camera:
+      - u: 0
+        pos:
+        - -8
+        - 1.6
+        - 8
+        look:
+        - -1
+        - 0
+        - -2
+        fov: 38
+      - u: 1
+        pos:
+        - -5
+        - 1.5
+        - 7
+        look:
+        - 1
+        - 0
+        - -2
+        fov: 38
+      gfx:
+      - type: tag
+        at: diver
+        anchor:
+          actor: w
+          point: head
+        text: One of its own
+        sub: is not a fish
+        dir: ne
+    cut: diver
+- text: Other people have had the same treatment. A lone false killer whale off Canada caught salmon and carried them to people in small
+    boats. Two men watched it drop a salmon beside their boat, then snatch the fish back as it started to sink. Divers off Costa Rica
+    filmed one that stopped in front of them and turned circles, blowing bubbles.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env:
+        kind: map
+        map:
+          bbox:
+          - - -129.0
+            - 45.0
+          - - -120.0
+            - 53.0
+          pins:
+          - lon: -125.5
+            lat: 49.0
+            label: British Columbia
+      cast: []
+      camera:
+      - u: 0
+        over:
+        - -126.0
+        - 49.0
+        dist: 700
+        tilt: 50
+        bearing: 0
+        fov: 34
+      - u: 1
+        over:
+        - -125.3
+        - 49.2
+        dist: 450
+        tilt: 44
+        bearing: -5
+        fov: 34
+      gfx:
+      - type: tag
+        at: Canada
+        anchor:
+          geo:
+          - -125.5
+          - 49.0
+          h: 1.4
+        text: A lone whale off Canada
+        dir: ne
+  - remotion: Shot3D
+    props:
+      env: *id001
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -10
+          - -3
+          - -2
+        - u: 1
+          p:
+          - 8
+          - -3
+          - -2
+      - id: s1
+        model: salmon
+        length: 0.8
+        path:
+        - u: 0
+          p:
+          - -4
+          - -2.8
+          - 0
+        - u: 1
+          p:
+          - 4
+          - -2.8
+          - 0
+      camera:
+      - u: 0
+        pos:
+        - -7
+        - -2.2
+        - 8
+        look:
+        - 0
+        - -3
+        - -1
+        fov: 38
+      - u: 1
+        pos:
+        - -4
+        - -2.2
+        - 7
+        look:
+        - 1
+        - -3
+        - -1
+        fov: 38
+      gfx:
+      - type: tag
+        at: salmon
+        anchor:
+          actor: s1
+          point: head
+        text: A salmon, dropped and snatched back
+        sub: as it sank
+        dir: ne
+    cut: salmon
+  - remotion: Shot3D
+    props:
+      env: *id002
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -10
+          - -0.7
+          - -2
+        - u: 1
+          p:
+          - 8
+          - -0.7
+          - -2
+      - id: w2
+        model: falseKiller
+        length: 5.4
+        path:
+        - u: 0
+          p:
+          - -12
+          - -0.9
+          - -6
+        - u: 1
+          p:
+          - 6
+          - -0.9
+          - -6
+      camera:
+      - u: 0
+        pos:
+        - -8
+        - 1.6
+        - 8
+        look:
+        - -1
+        - 0
+        - -2
+        fov: 40
+      - u: 1
+        pos:
+        - -4
+        - 1.5
+        - 7
+        look:
+        - 1
+        - 0
+        - -2
+        fov: 40
+      gfx:
+      - type: tag
+        at: Costa
+        anchor:
+          prop: boat
+        text: Divers off Costa Rica
+        sub: turning circles, blowing bubbles
+        dir: ne
+      props:
+      - kind: boat
+        id: boat
+        pos:
+        - 7
+        - 0
+        - -12
+        heading: 200
+        length: 9.0
+        crew: 2
+      - kind: bubbles
+        id: bubbles
+        pos:
+        - 0
+        - -1
+        - -1
+        n: 100
+- text: People who meet a pack underwater describe the same order of events. The group arrives together out of open water. Then the
+    whales come in one at a time, and each holds the diver's eye before it moves away.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id002
+      cast:
+      - id: g0
+        model: falseKiller
+        length: 4.93
+        path:
+        - u: 0
+          p:
+          - -6.5
+          - -0.8
+          - 3.0
+        - u: 0.5
+          p:
+          - -11.0
+          - -0.65
+          - 2.2
+        - u: 1
+          p:
+          - -15.5
+          - -0.8
+          - 3.3
+      - id: g1
+        model: falseKiller
+        length: 5.32
+        path:
+        - u: 0
+          p:
+          - -7.36
+          - -0.41
+          - -6.15
+        - u: 0.5
+          p:
+          - -2.86
+          - -0.26
+          - -5.35
+        - u: 1
+          p:
+          - 1.64
+          - -0.41
+          - -5.85
+      - id: g2
+        model: falseKiller
+        length: 5.71
+        path:
+        - u: 0
+          p:
+          - 9.78
+          - -0.03
+          - -0.3
+        - u: 0.5
+          p:
+          - 5.28
+          - 0.12
+          - -1.1
+        - u: 1
+          p:
+          - 0.78
+          - -0.03
+          - 0.0
+      - id: g3
+        model: falseKiller
+        length: 6.1
+        path:
+        - u: 0
+          p:
+          - -13.08
+          - -0.54
+          - 5.55
+        - u: 0.5
+          p:
+          - -8.58
+          - -0.39
+          - 6.35
+        - u: 1
+          p:
+          - -4.08
+          - -0.54
+          - 5.85
+      - id: g4
+        model: falseKiller
+        length: 5.14
+        path:
+        - u: 0
+          p:
+          - 4.06
+          - -0.15
+          - -3.6
+        - u: 0.5
+          p:
+          - -0.44
+          - -0.0
+          - -4.4
+        - u: 1
+          p:
+          - -4.94
+          - -0.15
+          - -3.3
+      camera:
+      - u: 0
+        pos:
+        - -10
+        - 2.0
+        - 9
+        look:
+        - 0
+        - 0
+        - -2
+        fov: 40
+      - u: 1
+        pos:
+        - -6
+        - 1.8
+        - 8
+        look:
+        - 1
+        - 0
+        - -2
+        fov: 40
+      gfx:
+      - type: line
+        at: arrives
+        text: The group arrives together
+        hi: arrives
+  - remotion: Shot3D
+    props:
+      env: *id001
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -8
+          - -3
+          - -1
+        - u: 1
+          p:
+          - 4
+          - -3
+          - 0
+      - id: w2
+        model: falseKiller
+        length: 5.4
+        path:
+        - u: 0
+          p:
+          - -10
+          - -4
+          - -5
+        - u: 1
+          p:
+          - 2
+          - -4
+          - -4
+      camera:
+      - u: 0
+        pos:
+        - -6
+        - -2.4
+        - 7
+        look:
+        - 0
+        - -3
+        - -1
+        fov: 38
+      - u: 1
+        pos:
+        - -3
+        - -2.4
+        - 6.5
+        look:
+        - 1
+        - -3
+        - -0.5
+        fov: 38
+      gfx:
+      - type: tag
+        at: eye
+        anchor:
+          actor: w
+          point: head
+        text: Each holds the diver's eye
+        sub: before it moves away
+        dir: ne
+    cut: eye
+- text: As far as the records show, no wild false killer whale has ever killed a person. Why a hunter like this feeds strangers has
+    an answer, and the same answer explains the worst thing that happens to these whales.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id001
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -10
+          - -3
+          - 0
+        - u: 1
+          p:
+          - 10
+          - -3
+          - 0
+      camera:
+      - u: 0
+        pos:
+        - -8
+        - -2.2
+        - 8
+        look:
+        - -1
+        - -3
+        - 0
+        fov: 40
+      - u: 1
+        pos:
+        - -5
+        - -2.2
+        - 7
+        look:
+        - 1
+        - -3
+        - 0
+        fov: 40
+      gfx:
+      - type: line
+        at: ever
+        text: No wild false killer whale has ever killed a person
+        hi: ever killed a person
+  - remotion: Shot3D
+    props:
+      env: *id002
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -10
+          - -0.7
+          - -2
+        - u: 1
+          p:
+          - 8
+          - -0.7
+          - -2
+      camera:
+      - u: 0
+        pos:
+        - -8
+        - 1.6
+        - 8
+        look:
+        - -1
+        - 0
+        - -2
+        fov: 38
+      - u: 1
+        pos:
+        - -5
+        - 1.5
+        - 7
+        look:
+        - 1
+        - 0
+        - -2
+        fov: 38
+      gfx:
+      - type: dim
+        at: answer
+        to: 0.3
+      - type: title
+        at: answer
+        lines:
+        - Why feed strangers?
+        size: 130
+    cut: answer
+- chapter: The Price
+  text: The plainest explanation comes from the pack itself. Food belongs to the whole group, and a hunter shows it by handing over
+    the catch. By that rule, the whale off Kona was treating a human as one of its own. An animal willing to take on a sperm whale met
+    a person and counted him as family.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id001
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -10
+          - -3
+          - 0
+        - u: 1
+          p:
+          - 8
+          - -3
+          - 0
+      - id: w2
+        model: falseKiller
+        length: 5.4
+        path:
+        - u: 0
+          p:
+          - -12
+          - -4.5
+          - -5
+        - u: 1
+          p:
+          - 6
+          - -4.5
+          - -5
+      camera:
+      - u: 0
+        pos:
+        - -8
+        - -2.2
+        - 8
+        look:
+        - -1
+        - -3
+        - -2
+        fov: 40
+      - u: 1
+        pos:
+        - -4
+        - -2.2
+        - 7
+        look:
+        - 1
+        - -3
+        - -2
+        fov: 40
+      gfx:
+      - type: chapter
+        at: 0.25
+        n: '06'
+        text: The Price
+      - type: line
+        at: belongs
+        text: Food belongs to the whole group
+        hi: belongs
+      enter: dip
+  - remotion: Shot3D
+    props:
+      env: *id001
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -10
+          - -3
+          - -2
+        - u: 1
+          p:
+          - 8
+          - -3
+          - -2
+      - id: t1
+        model: yellowfin
+        length: 1.8
+        path:
+        - u: 0
+          p:
+          - -4
+          - -2.8
+          - 0
+        - u: 1
+          p:
+          - 6
+          - -2.8
+          - 0
+      camera:
+      - u: 0
+        pos:
+        - -7
+        - -2.2
+        - 8
+        look:
+        - 0
+        - -3
+        - -1
+        fov: 40
+      - u: 1
+        pos:
+        - -4
+        - -2.2
+        - 7
+        look:
+        - 1
+        - -3
+        - -1
+        fov: 40
+      gfx:
+      - type: tag
+        at: Kona
+        anchor:
+          actor: w
+          point: head
+        text: The whale off Kona
+        sub: treated a human as one of its own
+        dir: ne
+    cut: Kona
+  - remotion: Shot3D
+    props:
+      env: *id003
+      cast:
+      - id: s
+        model: spermWhale
+        length: 16.0
+        path:
+        - u: 0
+          p:
+          - -14
+          - -6
+          - -4
+        - u: 1
+          p:
+          - 12
+          - -6
+          - -4
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -8
+          - -5
+          - 0
+        - u: 1
+          p:
+          - 10
+          - -5
+          - 0
+      - id: w2
+        model: falseKiller
+        length: 5.4
+        path:
+        - u: 0
+          p:
+          - -11
+          - -6
+          - -7
+        - u: 1
+          p:
+          - 7
+          - -6
+          - -7
+      camera:
+      - u: 0
+        pos:
+        - -10
+        - -4.5
+        - 10
+        look:
+        - 0
+        - -6
+        - -4
+        fov: 40
+      - u: 1
+        pos:
+        - -6
+        - -4.5
+        - 9
+        look:
+        - 2
+        - -6
+        - -4
+        fov: 40
+      gfx:
+      - type: tag
+        at: sperm
+        anchor:
+          actor: s
+          point: head
+        text: Willing to take on a sperm whale
+        sub: the largest toothed hunter
+        dir: ne
+    cut: sperm
+- text: Bonds that strong carry a cost. A whole group of 157 came ashore together on a remote beach in Tasmania in 2025, and every whale
+    died. The usual explanation is that one sick or lost animal swims into the shallows and the others follow it in.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env:
+        kind: map
+        map:
+          bbox:
+          - - 143.5
+            - -42.5
+          - - 146.5
+            - -40.0
+          pins:
+          - lon: 144.65
+            lat: -41.05
+            label: Arthur River
+      cast: []
+      camera:
+      - u: 0
+        over:
+        - 145.2
+        - -41.3
+        dist: 700
+        tilt: 50
+        bearing: 0
+        fov: 34
+      - u: 1
+        over:
+        - 144.9
+        - -41.2
+        dist: 420
+        tilt: 44
+        bearing: -5
+        fov: 34
+      gfx:
+      - type: count
+        at: '157'
+        to: 157
+        suffix: ''
+        kicker: a whole group came ashore
+        label: in Tasmania, February 2025
+        x: 0.78
+        y: 0.6
+        size: 150
+  - remotion: Shot3D
+    props:
+      env:
+        kind: beach
+        sky: overcast
+        sun:
+        - 0.4
+        - 0.7
+        - 0.6
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        pos:
+        - -3
+        - 0.4
+        - 0
+        heading: 20
+        pose: still
+      - id: w2
+        model: falseKiller
+        length: 5.4
+        pos:
+        - 2
+        - 0.4
+        - -3
+        heading: 160
+        pose: still
+      - id: w3
+        model: falseKiller
+        length: 5.2
+        pos:
+        - 0
+        - 0.4
+        - -7
+        heading: 90
+        pose: still
+      camera:
+      - u: 0
+        pos:
+        - -6
+        - 2.4
+        - 8
+        look:
+        - 0
+        - 0.5
+        - -2
+        fov: 42
+      - u: 1
+        pos:
+        - -4
+        - 2.2
+        - 7
+        look:
+        - 0
+        - 0.5
+        - -2
+        fov: 42
+      gfx:
+      - type: tag
+        at: shallows
+        anchor:
+          actor: w
+          point: head
+        text: One sick or lost animal
+        sub: swims into the shallows
+        dir: ne
+      props:
+      - kind: person
+        id: r1
+        pos:
+        - -5
+        - 0
+        - 4
+        heading: 40
+        pose: kneel
+      - kind: person
+        id: r2
+        pos:
+        - 4
+        - 0
+        - 3
+        heading: 320
+        pose: point
+    cut: shallows
+- text: Their taste for our fish costs them more. Around the main Hawaiian Islands, researchers know every false killer whale by the
+    shape of its back fin. Almost one in three carries scars from fishing gear. On the big tuna boats, the hooks are made weak on purpose,
+    so that a caught whale can bend one straight and swim away. In practice, only about one hook in ten has bent as planned.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id001
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -8
+          - -3
+          - 0
+        - u: 1
+          p:
+          - 6
+          - -3
+          - 0
+      camera:
+      - u: 0
+        pos:
+        - -5
+        - -2.0
+        - 7
+        look:
+        - 0
+        - -3
+        - 0
+        fov: 36
+      - u: 1
+        pos:
+        - -3
+        - -2.0
+        - 6.5
+        look:
+        - 0
+        - -3
+        - 0
+        fov: 36
+      gfx:
+      - type: tag
+        at: scars
+        anchor:
+          actor: w
+          point: head
+        text: Almost one in three carries scars
+        sub: from fishing gear
+        dir: ne
+      photo:
+        photo: assets/false-killer-whale-fin.jpg
+        focus:
+        - 0.5
+        - 0.4
+        zoom:
+        - 1.05
+        - 1.3
+        pan: -1
+  - remotion: Shot3D
+    props:
+      env: *id001
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -10
+          - -3
+          - 0
+        - u: 1
+          p:
+          - 8
+          - -3
+          - 0
+      camera:
+      - u: 0
+        pos:
+        - -8
+        - -2.2
+        - 8
+        look:
+        - -1
+        - -3
+        - 0
+        fov: 40
+      - u: 1
+        pos:
+        - -5
+        - -2.2
+        - 7
+        look:
+        - 1
+        - -3
+        - 0
+        fov: 40
+      gfx:
+      - type: line
+        at: weak
+        text: The hooks are made weak on purpose
+        hi: weak on purpose
+      - type: line
+        at: scars
+        text: Almost one in three carries scars from fishing gear
+        hi: scars from fishing gear
+    cut: weak
+  - remotion: Shot3D
+    props:
+      env: *id001
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -10
+          - -3
+          - 0
+        - u: 1
+          p:
+          - 8
+          - -3
+          - 0
+      camera:
+      - u: 0
+        pos:
+        - -8
+        - -2.2
+        - 8
+        look:
+        - -1
+        - -3
+        - 0
+        fov: 40
+      - u: 1
+        pos:
+        - -5
+        - -2.2
+        - 7
+        look:
+        - 1
+        - -3
+        - 0
+        fov: 40
+      gfx:
+      - type: count
+        at: ten
+        to: 1
+        suffix: ' in 10'
+        kicker: only about one hook in
+        label: has bent as planned
+        x: 0.78
+        y: 0.6
+        size: 150
+    cut: ten
+- text: About 140 of the island whales are left, and the number falls by more than three percent every year. A female raises one calf
+    every six or seven years, so each lost whale takes a long time to replace. Researchers found no new members at all in their last
+    three years of surveys.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env:
+        kind: map
+        map:
+          bbox: *id005
+          pins:
+          - lon: -156.05
+            lat: 19.62
+            label: Kona
+      cast: []
+      camera:
+      - u: 0
+        over:
+        - -157.3
+        - 20.7
+        dist: 900
+        tilt: 55
+        bearing: 0
+        fov: 34
+      - u: 1
+        over:
+        - -157.0
+        - 20.4
+        dist: 700
+        tilt: 50
+        bearing: -4
+        fov: 34
+      gfx:
+      - type: count
+        at: '140'
+        to: 140
+        suffix: ''
+        kicker: about
+        label: island whales are left
+        x: 0.78
+        y: 0.6
+        size: 150
+      - type: count
+        at: three
+        to: 3
+        suffix: '%'
+        kicker: the number falls by more than
+        label: every year
+        x: 0.78
+        y: 0.78
+        size: 120
+  - remotion: Shot3D
+    props:
+      env: *id002
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -10
+          - -0.7
+          - -2
+        - u: 1
+          p:
+          - 8
+          - -0.7
+          - -2
+      camera:
+      - u: 0
+        pos:
+        - -8
+        - 1.6
+        - 8
+        look:
+        - -1
+        - 0
+        - -2
+        fov: 38
+      - u: 1
+        pos:
+        - -5
+        - 1.5
+        - 7
+        look:
+        - 1
+        - 0
+        - -2
+        fov: 38
+      gfx:
+      - type: line
+        at: three
+        text: No new members in three years
+        hi: three years
+    cut: three
+- chapter: Payoff
+  text: So is the false killer whale more terrifying than you think? For anything that lives in the sea, the record answers yes. This
+    dolphin robs fishing boats in the dark and starts fights with the largest toothed hunter on Earth. People get an entry of their
+    own. The whale swims up and offers its food. That choice belongs to the whale every time, and it is the most unsettling fact on
+    the whole list.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env:
+        kind: sea
+        depth: 0.55
+        water: night
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -10
+          - -1.0
+          - -2
+        - u: 1
+          p:
+          - 8
+          - -1.0
+          - -2
+      camera:
+      - u: 0
+        pos:
+        - -8
+        - 1.4
+        - 8
+        look:
+        - -1
+        - 0
+        - -2
+        fov: 40
+      - u: 1
+        pos:
+        - -5
+        - 1.3
+        - 7
+        look:
+        - 1
+        - 0
+        - -2
+        fov: 40
+      gfx:
+      - type: chapter
+        at: 0.25
+        n: '07'
+        text: Payoff
+      - type: title
+        at: terrifying
+        lines:
+        - More terrifying
+        - text: than you think?
+          accent: true
+        size: 150
+      - type: tag
+        at: dark
+        anchor:
+          prop: boat
+        text: Robs fishing boats in the dark
+        dir: ne
+      props:
+      - kind: boat
+        id: boat
+        pos:
+        - 7
+        - 0
+        - -12
+        heading: 180
+        length: 9.0
+        crew: 1
+      enter: dip
+  - remotion: Shot3D
+    props:
+      env: *id003
+      cast:
+      - id: s
+        model: spermWhale
+        length: 16.0
+        path:
+        - u: 0
+          p:
+          - -14
+          - -6
+          - -4
+        - u: 1
+          p:
+          - 12
+          - -6
+          - -4
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -8
+          - -5
+          - 0
+        - u: 1
+          p:
+          - 10
+          - -5
+          - 0
+      camera:
+      - u: 0
+        pos:
+        - -10
+        - -4.5
+        - 10
+        look:
+        - 0
+        - -6
+        - -4
+        fov: 40
+      - u: 1
+        pos:
+        - -6
+        - -4.5
+        - 9
+        look:
+        - 2
+        - -6
+        - -4
+        fov: 40
+      gfx:
+      - type: tag
+        at: fights
+        anchor:
+          actor: s
+          point: head
+        text: Starts fights with the largest toothed hunter
+        dir: ne
+    cut: fights
+  - remotion: Shot3D
+    props:
+      env: *id001
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -6
+          - -3
+          - 0
+        - u: 1
+          p:
+          - 4
+          - -3
+          - 0
+      - id: t1
+        model: yellowfin
+        length: 1.8
+        path:
+        - u: 0
+          p:
+          - -3
+          - -2.8
+          - 1
+        - u: 1
+          p:
+          - 5
+          - -2.8
+          - 1
+      camera:
+      - u: 0
+        pos:
+        - -5
+        - -2.2
+        - 7
+        look:
+        - 0
+        - -3
+        - 0
+        fov: 38
+      - u: 1
+        pos:
+        - -3
+        - -2.2
+        - 6.5
+        look:
+        - 1
+        - -3
+        - 0
+        fov: 38
+      gfx:
+      - type: tag
+        at: offers
+        anchor:
+          actor: w
+          point: head
+        text: The whale swims up and offers its food
+        dir: ne
+    cut: offers
+- text: Hawaii now asks people to stay 50 yards away from these animals. Keeping that distance is the kindest thing a person can give
+    back.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id002
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -10
+          - -0.7
+          - -2
+        - u: 1
+          p:
+          - 8
+          - -0.7
+          - -2
+      camera:
+      - u: 0
+        pos:
+        - -8
+        - 1.6
+        - 8
+        look:
+        - -1
+        - 0
+        - -2
+        fov: 38
+      - u: 1
+        pos:
+        - -5
+        - 1.5
+        - 7
+        look:
+        - 1
+        - 0
+        - -2
+        fov: 38
+      gfx:
+      - type: measure
+        at: '50'
+        from:
+          world:
+          - -4
+          - 0
+          - 0
+        to:
+          world:
+          - 41
+          - 0
+          - 0
+        value: 50
+        decimals: 0
+        unit: ' yd'
+        label: stay away
+  - remotion: Shot3D
+    props:
+      env: *id002
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -10
+          - -0.7
+          - -3
+        - u: 1
+          p:
+          - 8
+          - -0.7
+          - -3
+      - id: w2
+        model: falseKiller
+        length: 5.4
+        path:
+        - u: 0
+          p:
+          - -12
+          - -0.9
+          - -6
+        - u: 1
+          p:
+          - 6
+          - -0.9
+          - -6
+      camera:
+      - u: 0
+        pos:
+        - -8
+        - 1.6
+        - 8
+        look:
+        - -1
+        - 0
+        - -3
+        fov: 40
+      - u: 1
+        pos:
+        - -5
+        - 1.5
+        - 7
+        look:
+        - 1
+        - 0
+        - -3
+        fov: 40
+      gfx:
+      - type: line
+        at: kindest
+        text: Keeping that distance is the kindest thing
+        hi: kindest
+    cut: kindest
+- text: Here is one for the comments. If a one-tonne dolphin swam up and held out a tuna, would you take it? Subscribe for more animals
+    like this one.
+  visuals:
+  - remotion: Shot3D
+    props:
+      env: *id001
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -8
+          - -3
+          - -1
+        - u: 1
+          p:
+          - 6
+          - -3
+          - -1
+      - id: t1
+        model: yellowfin
+        length: 1.8
+        path:
+        - u: 0
+          p:
+          - -3
+          - -2.8
+          - 0
+        - u: 1
+          p:
+          - 5
+          - -2.8
+          - 0
+      camera:
+      - u: 0
+        pos:
+        - -6
+        - -2.4
+        - 7
+        look:
+        - 0
+        - -3
+        - 0
+        fov: 38
+      - u: 1
+        pos:
+        - -3
+        - -2.4
+        - 6.5
+        look:
+        - 1
+        - -3
+        - 0
+        fov: 38
+      gfx:
+      - type: dim
+        at: take
+        to: 0.32
+      - type: title
+        at: take
+        lines:
+        - Would you take it?
+        size: 150
+    cut: take
+  - remotion: Shot3D
+    props:
+      env: *id001
+      cast:
+      - id: w
+        model: falseKiller
+        length: 5.6
+        path:
+        - u: 0
+          p:
+          - -10
+          - -3
+          - 0
+        - u: 1
+          p:
+          - 10
+          - -3
+          - 0
+      - id: w2
+        model: falseKiller
+        length: 5.4
+        path:
+        - u: 0
+          p:
+          - -12
+          - -4.5
+          - -5
+        - u: 1
+          p:
+          - 8
+          - -4.5
+          - -5
+      camera:
+      - u: 0
+        pos:
+        - -8
+        - -2.2
+        - 8
+        look:
+        - -1
+        - -3
+        - -2
+        fov: 40
+      - u: 1
+        pos:
+        - -5
+        - -2.2
+        - 7
+        look:
+        - 1
+        - -3
+        - -2
+        fov: 40
+      gfx:
+      - type: title
+        at: Subscribe
+        lines:
+        - Subscribe
+        kicker: Beast Atlas
+        size: 150
+    cut: Subscribe

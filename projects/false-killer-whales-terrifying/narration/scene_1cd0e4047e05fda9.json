@@ -1,0 +1,168 @@
+{
+ "duration": 10.72,
+ "cues": [
+  {
+   "start": 0.08,
+   "end": 1.58,
+   "text": "Their record begins with fish."
+  },
+  {
+   "start": 2.12,
+   "end": 6.36,
+   "text": "Further down, it holds a full-grown\ndolphin and the calf of a humpback whale."
+  },
+  {
+   "start": 6.94,
+   "end": 10.64,
+   "text": "Near the bottom sits the\nlargest toothed hunter on Earth."
+  }
+ ],
+ "words": [
+  {
+   "start": 0.08,
+   "end": 0.3,
+   "text": "Their"
+  },
+  {
+   "start": 0.3,
+   "end": 0.58,
+   "text": "record"
+  },
+  {
+   "start": 0.58,
+   "end": 0.94,
+   "text": "begins"
+  },
+  {
+   "start": 0.94,
+   "end": 1.24,
+   "text": "with"
+  },
+  {
+   "start": 1.24,
+   "end": 1.58,
+   "text": "fish."
+  },
+  {
+   "start": 2.12,
+   "end": 2.24,
+   "text": "Further"
+  },
+  {
+   "start": 2.24,
+   "end": 2.72,
+   "text": "down,"
+  },
+  {
+   "start": 2.86,
+   "end": 2.96,
+   "text": "it"
+  },
+  {
+   "start": 2.96,
+   "end": 3.18,
+   "text": "holds"
+  },
+  {
+   "start": 3.18,
+   "end": 3.58,
+   "text": "a"
+  },
+  {
+   "start": 3.58,
+   "end": 3.98,
+   "text": "full-grown"
+  },
+  {
+   "start": 3.98,
+   "end": 4.48,
+   "text": "dolphin"
+  },
+  {
+   "start": 4.48,
+   "end": 4.88,
+   "text": "and"
+  },
+  {
+   "start": 4.88,
+   "end": 5.12,
+   "text": "the"
+  },
+  {
+   "start": 5.12,
+   "end": 5.32,
+   "text": "calf"
+  },
+  {
+   "start": 5.32,
+   "end": 5.56,
+   "text": "of"
+  },
+  {
+   "start": 5.56,
+   "end": 5.7,
+   "text": "a"
+  },
+  {
+   "start": 5.7,
+   "end": 6.06,
+   "text": "humpback"
+  },
+  {
+   "start": 6.06,
+   "end": 6.36,
+   "text": "whale."
+  },
+  {
+   "start": 6.94,
+   "end": 7.08,
+   "text": "Near"
+  },
+  {
+   "start": 7.08,
+   "end": 7.3,
+   "text": "the"
+  },
+  {
+   "start": 7.3,
+   "end": 7.66,
+   "text": "bottom"
+  },
+  {
+   "start": 7.66,
+   "end": 8.06,
+   "text": "sits"
+  },
+  {
+   "start": 8.06,
+   "end": 8.58,
+   "text": "the"
+  },
+  {
+   "start": 8.58,
+   "end": 9.0,
+   "text": "largest"
+  },
+  {
+   "start": 9.0,
+   "end": 9.4,
+   "text": "toothed"
+  },
+  {
+   "start": 9.4,
+   "end": 9.8,
+   "text": "hunter"
+  },
+  {
+   "start": 9.8,
+   "end": 10.22,
+   "text": "on"
+  },
+  {
+   "start": 10.22,
+   "end": 10.64,
+   "text": "Earth."
+  }
+ ],
+ "fallback": false
+}
