@@ -90,4 +90,12 @@ jobs:
           {
             echo "### Uploaded to YouTube"
             python -c "import json,sys; d=json.load(open(sys.argv[1])); print(f\"- {d['url']}\"); print(f\"- status: {d['privacy']}\" + (f\", public at {d['publish_at']}\" if d.get('publish_at') else ''))" "$dir/youtube.json"
+            if [ -s "$dir/sources.txt" ]; then
+              # YouTube's API cannot pin a comment, nor comment on a video that is not public yet: the owner pastes this
+              echo
+              echo "### Pinned comment: paste this under the video once it is public, then pin it"
+              echo '```'
+              cat "$dir/sources.txt"
+              echo '```'
+            fi
           } >> "$GITHUB_STEP_SUMMARY"

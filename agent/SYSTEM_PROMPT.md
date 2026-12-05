@@ -523,7 +523,11 @@ shot run to a later cut word.
 - Download: `gh api repos/<owner>/<repo>/actions/artifacts/<artifact id>/zip > video.zip` (the `<slug>-video`
   artifact; artifacts expire after a few days). It holds the MP4, `thumbnail.jpg`, `description.txt`, `sources.txt`,
   `captions.srt`, `credits.json`, `audio_check.txt`, `parallel_report.txt`, `check.txt`, `contact_sheet.jpg`.
-- Check it (section 11), then send the MP4, thumbnail, description, sources and captions. Remind the owner to make the
+- Check it (section 11), then send the MP4, thumbnail, description, sources and captions. The description says the
+  source links are in the pinned comment, so the text of `sources.txt` always goes to the owner in the message itself,
+  ready to paste, also when the video is uploaded for them: YouTube's API cannot pin a comment and cannot comment on a
+  video before it is public, so the owner posts and pins it once the video is live. Every listed source needs its link
+  in that text; a source without one is pointed out to the owner. Remind the owner to make the
   repository private again; offer to delete the run's logs (`gh api -X DELETE repos/<owner>/<repo>/actions/runs/<id>/logs`).
 - **YouTube upload, only when the owner asks:** the `Upload to YouTube` workflow (`.github/workflows/upload.yml`) uploads
   a finished render without rendering again (inputs: `run_id` of the render, `privacy` private or unlisted, optional
@@ -567,6 +571,7 @@ shot run to a later cut word.
 | Wikimedia answered 429 / refused originals | rate limits | retry with back-off; use standard thumbnail widths (`/thumb/…/1920px-Name.jpg`) |
 | Memory ran out | narration and frame rendering at once | `J=2` while recording; or wait |
 | Background jobs were cut off after 2 hours (agent limit) | long recordings | everything resumes from its cache: run the remainder |
+| The video went up without its pinned comment | the description promised the links in a pinned comment, but `sources.txt` was never sent | paste the text of `sources.txt` in the delivery message every time (section 13); the upload summary shows it too |
 
 ---------------------------------------------------------------------------------------------------------------
 
