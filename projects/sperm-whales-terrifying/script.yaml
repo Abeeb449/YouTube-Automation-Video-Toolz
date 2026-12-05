@@ -1406,7 +1406,7 @@ scenes:
         fov: 24
       gfx:
       - type: stamp
-        at: eight
+        at: It
         text: About 8 a.m.
         sub: whales sighted
       props:
@@ -2972,7 +2972,7 @@ scenes:
         dir: se
         out: Some
       - type: tag
-        at: front
+        at: in
         anchor:
           actor: x
           point: skull
@@ -3040,7 +3040,7 @@ scenes:
         text: A battering ram?
         hi: battering ram
       - type: tag
-        at: fight
+        at: when
         anchor:
           actor: m1
           point: head

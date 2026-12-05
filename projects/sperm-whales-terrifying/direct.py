@@ -323,7 +323,7 @@ d.P(3, [
     # whales blowing in the distance, about eight o'clock
     shot(SURF, [sw(f"w{i}", pos=[150 + 25 * i, W_Y, -60 + 30 * i], heading=150 + 10 * i, pose="still", lo=True, bob=0.3) for i in range(4)],
          cam((0, [1.2, 28, 0], [140, 0, -20], {"fov": 26}), (1, [1.2, 28, 0], [160, 0, -10], {"fov": 24})),
-         [stamp("eight", "About 8 a.m.", "whales sighted")],
+         [stamp("It", "About 8 a.m.", "whales sighted")],
          props=[blow("w0", "whales", "eight"), blow("w1", "whales+0.8"), blow("w2", "It"), blow("w3", "o'clock")], cut="saw"),
     # all three boats lowered
     shot(SURF, [],
@@ -486,11 +486,11 @@ d.P(3, [
          [measure("third", [2.7, 0.05, 3.2], [8.0, 0.05, 3.2], 5.3, label="about a third of its length", decimals=1, out="block"),
           tag("waxy+0.3", at("x", "spermaceti"), "Waxy oil", "the spermaceti organ", "ne", out="Some"),
           tag("tissue+0.3", at("x", "junk"), "Oil and tissue", "the junk", "se", out="Some"),
-          tag("front", at("x", "skull"), "The skull", None, "nw", out="Some")]),
+          tag("in", at("x", "skull"), "The skull", None, "nw", out="Some")]),
     # a battering ram?
     shot(OPEN, [sw("m1", [(0, [-16, -8, 0]), (1, [-3.6, -8, 0])], beat=1.6), sw("m2", [(0, [16, -8, 0.4]), (1, [3.6, -8, 0.4])], beat=1.6)],
          cam((0, [0, -6, 26], [0, -8, 0], {"fov": 40}), (1, [0, -6.5, 20], [0, -8, 0], {"fov": 40})),
-         [line("ram", "A battering ram?", "battering ram"), tag("fight", at("m1", "head"), "Males fighting", "over females", "nw")], cut="Some scientists"),
+         [line("ram", "A battering ram?", "battering ram"), tag("when", at("m1", "head"), "Males fighting", "over females", "nw")], cut="Some scientists"),
     # still controversial
     shot(OPEN, [sw("w", [(0, [-2, -6.6, -3]), (1, [5, -7, -4])], heading=20)],
          follow("w", [7, 0.5, 6], [5, 0.3, 5], fov=34, point="forehead"),
