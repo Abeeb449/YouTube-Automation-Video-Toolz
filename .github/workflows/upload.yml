@@ -57,7 +57,9 @@ jobs:
 
       - name: Test the keys
         if: inputs.test_only
-        run: python -m ytauto youtube-test --workdir "$RUNNER_TEMP/youtube-test"
+        run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null; }
+          python -m ytauto youtube-test --workdir "$RUNNER_TEMP/youtube-test"
 
       - name: Check the inputs
         if: ${{ !inputs.test_only }}
